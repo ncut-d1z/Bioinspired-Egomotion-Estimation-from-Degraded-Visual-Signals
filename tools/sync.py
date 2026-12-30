@@ -210,7 +210,7 @@ def table(pairs, core=False):
 
 def readme(rows, count):
     numbered = list(enumerate(rows,1))
-    first = ['b30','h01','h03','h29','b01','b10','b36','g19','g16','d39','d28','f28']
+    first = ['b30','h01','h03','h29','b01','b10','b36','f44','g33','g34','g24','g19','g16','d39','d28','f28']
     rank = {key:i for i,key in enumerate(first)}
     core = sorted(((i,r) for i,r in numbered if r['core']),
                   key=lambda p: (rank.get(p[1]['key'],100),

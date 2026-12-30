@@ -17,11 +17,77 @@
 
 若估计的二维光流能近似运动场，且 $C_i\mathbf d\ne0$，则沿垂直于 $C_i\mathbf d$ 的方向投影可以消去 $\mu_i$，每点通常保留一个标量约束。投影没有消除噪声。Simoncelli 等用分布表示光流的不确定性，Fermüller 等说明导数中的噪声可以带来系统偏差，MacLean 则分析了子空间估计的平移方向向光轴偏移的问题\cite{g05,g25,g23}。这给比较仿生方法和几何方法提出了共同标准。即使各局部速度的均值接近真值，非线性归一化、选择观测和求最小特征向量等步骤仍可能改变最终方向的均值。
 
+\reviewtopic{光流场的定性结构能约束哪些运动参数}
+\label{sec:qualitative}
+
+\textbf{原文提出的比较准则。} 局部速度估计有误时，观察者能否仍看出周围景物正在向外扩张？Verri 和 Poggio 在第 IV 节（第 495 页）固定物理时刻，把光滑的运动场与经平滑的光流场分别记作平面向量场 $\mathbf F$，考察辅助方程 $\mathrm d\mathbf p/\mathrm d\lambda=\mathbf F(\mathbf p)$ 的积分曲线\cite{f44}。这里 $\mathbf p=(x,y)^\mathsf T$，$\lambda$ 沿曲线变化，积分曲线不代表场景点跨帧的真实轨迹。作者建议比较两场零点（奇点）的数目、类型及大致位置。例如，向观察者平移的物体在可见区域内可能形成扩张中心。若中心靠近物体边界，跨边界平滑有可能改变这一结构。
+
+原文附录 B（第 496--497 页）借用平面动力系统的结构稳定性理论。一个扩张源会使附近轨迹发散，其源点类型却可以在扰动下保持。线性中心则不同，绕光轴纯旋转产生的圆周轨线只要叠加任意微弱的径向扩张，就变成向外的螺线。对整个区域讨论结构稳定性，还涉及鞍点连接与极限环等条件。即使结构稳定系统在某类向量场中构成开稠密集，也不能据此估计真实图像满足小扰动条件的概率。原文没有从亮度误差界推出两场在整个视场上拓扑等价，也没有给出保证等价的失焦半径或曝光时长。
+
+\textbf{局部稳定性的含义。} 本文用隐函数定理说明零点的类型与位置为何需要分开评价。设 $\mathbf F$ 与扰动 $\mathbf h$ 均为 $C^1$，且 $\mathbf F(\mathbf p_0)=0$。若 $M=D\mathbf F(\mathbf p_0)$ 的特征值实部均非零，则 $M$ 可逆。对 $(\mathbf F+\epsilon\mathbf h)(\mathbf p_\epsilon)=0$ 应用隐函数定理，在 $\mathbf p_0$ 附近存在唯一延续的零点，且
+\begin{equation}
+ \mathbf p_\epsilon=\mathbf p_0-\epsilon M^{-1}\mathbf h(\mathbf p_0)+o(\epsilon).
+ \label{eq:zero-shift}
+\end{equation}
+由特征值的连续性，足够小的 $C^1$ 扰动保留源、汇或鞍点这一局部分类。式~\eqref{eq:zero-shift} 同时说明，若 $M$ 的最小奇异值很小，某些方向的微小速度误差就能造成明显的位置偏差。平均速度误差小并不控制空间导数，式~\eqref{eq:sign-margin} 的逐点符号条件更不足以保证整个二维场的结构稳定。
+
+\textbf{后续研究中的区域检测。} Poggio、Verri 和 Torre 用格林公式把区域内的散度积分化为边界上的向外通量，把旋度积分化为沿边界的环量\cite{g33}。这样可以沿闭合曲线采样，省去区域内部的逐点求导。通量所需的法向是曲线的外法向，通常与图像亮度梯度方向不同。因此，仅把法向光流沿圆周相加，一般得不到通量。对仿射场，散度和旋度均为常数，固定面积上的两项积分对中心位置不敏感。这个性质有利于检测扩张，却限制了它在航向定位中的作用。
+
+\textbf{本文构造的航向反例。} 设相机只作平移，视野中为平行于像平面的静止平面，且 $v_z>0$，由式~\eqref{eq:field} 可得
+\begin{equation}
+ \mathbf u(\mathbf p)=a(\mathbf p-\mathbf e),\qquad
+ a=v_z/Z,\quad \mathbf e=(v_x/v_z,v_y/v_z)^\mathsf T,\quad
+ \mathbf d=\frac{(\mathbf e^\mathsf T,1)^\mathsf T}{\sqrt{1+\|\mathbf e\|^2}} .
+ \label{eq:foe}
+\end{equation}
+这里 $\mathbf e$ 是扩张中心。对任意固定区域 $\Omega$，向外通量为 $2a|\Omega|$，与 $\mathbf e$ 无关。图~\ref{fig:foe} 以 $\mathbf e=\mathbf 0$ 为真值，比较两种估计。若所有速度加倍，半径为 $0.25$ 的圆上每点的速度误差范数均为 $0.25a$，由零点恢复的航向却完全正确。若所有速度减去 $a(0.10,0)^\mathsf T$，每点误差减至 $0.10a$，通量与真值相同，航向反而偏离 $\arctan(0.10)\approx5.71^\circ$。三者都是扩张源。即使逐点误差一致减小，航向精度的排序也可能相反。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+    ray/.style={draw=black!38,line width=.35pt},
+    arrow/.style={-{Stealth[length=2mm,width=1.5mm]},draw=teal!55!black,line width=.85pt}]
+  \foreach \pos/\gain/\shift/\panel/\formula/\err in {
+     0/1/0/{(a) 真实运动场}/{a\mathbf p}/{0^\circ},
+     4.85/2/0/{(b) 速度加倍}/{2a\mathbf p}/{0^\circ},
+     9.7/1/.4/{(c) 中心右移}/{a(\mathbf p-\boldsymbol\delta)}/{5.71^\circ}}{
+   \begin{scope}[shift={(\pos,0)}]
+    \node at (0,2.38) {\panel};
+    \draw[black!47,dashed] (0,0) circle[radius=1.05cm];
+    \draw[black!68] (-.10,0)--(.10,0) (0,-.10)--(0,.10);
+    \foreach \theta in {15,45,...,345}{
+     \coordinate (sample) at (\theta:1.05);
+     \draw[ray] ({1.05*\shift},0)--(sample);
+     \draw[arrow] (sample)--++({.45*\gain*(cos(\theta)-\shift)},{.45*\gain*sin(\theta)});
+    }
+    \fill[blue!50!black] ({1.05*\shift},0) circle[radius=2pt];
+    \node at (0,-2.27) {$\formula$};
+    \node at (0,-2.83) {航向误差 $\err$};
+   \end{scope}
+  }
+ \end{tikzpicture}
+ \caption{纯平移时速度误差与航向误差的排序。虚线圆为同一组采样位置，箭头按相同比例绘制，实心点为各场零点。图（c）的十字为真实中心，$\boldsymbol\delta=(0.10,0)^\mathsf T$。本文按式~\eqref{eq:foe} 构造。}
+ \label{fig:foe}
+\end{figure}
+
+\textbf{固定失焦下的扩张中心。} 为检验上述几何例子能否直接用于模糊图像，本文进一步将式~\eqref{eq:foe} 代入式~\eqref{eq:res}。在归一化像平面上取方差为 $s(t)>0$ 的各向同性高斯核，仍假设理想图像沿运动场亮度恒常，忽略曝光积分和边界效应。此时 $\mathbf u(\mathbf p)-\mathbf u(\mathbf p-\mathbf y)=a\mathbf y$。利用 $\mathbf y h_t=-s\nabla h_t$ 对式~\eqref{eq:res} 中的积分分部积分，得到
+\begin{equation}
+ r_B=\tfrac12\dot s\,\Delta B
+    +a\!\int h_t(\mathbf y)\mathbf y^\mathsf T\nabla I(\mathbf p-\mathbf y)\,\mathrm d\mathbf y
+    =\bigl(\tfrac12\dot s-as\bigr)\Delta B .
+ \label{eq:expansion-blur}
+\end{equation}
+因此，即使 $\dot s=0$，固定失焦也可能使扩张图案偏离亮度恒常。在此固定核条件下，若在真实中心 $\mathbf e$ 处 $\nabla B\ne0$ 且 $\Delta B\ne0$，则真实速度为零，法向光流却为 $as\,\Delta B/\|\nabla B\|$。式~\eqref{eq:commute} 要求图像整体平移，相机沿光轴平移产生的是图像扩张。式~\eqref{eq:expansion-blur} 给出了两种运动在同一高斯模型下的区别，实际估计的中心会偏移多少还取决于空间汇聚方式。
+
+等深假设使通量易于计算。保持 $v_z>0$ 并放宽到逐点未知正深度后，只要旋转为零，任意正增益 $c_i$ 都可吸收到 $c_i\mu_i$ 中，各非零二维速度所在的直线仍通过同一有限极点。若旋转尚未分离，增益也会作用于 $A_i\boldsymbol\omega$，总运动场的零点一般不再是平移极点。这解释了为何不能把纯平移的结论直接用于行走时伴随转头的情形。
+
+\textbf{后续研究中的符号约束。} Fermüller 和 Aloimonos 将各处法向光流的正负号与全视场的几何模板比较，避开了先补全二维光流再寻找零点的步骤\cite{g24,g34}。在两位作者发表于 \textit{Science} 的车载序列示例中，平移方向和转轴各自的候选区域都包含真值\cite{g34}。该文第 1975 页图~5 中的 $97\%$ 是模板内匹配成功的像素比例阈值，不能解释为航向估计成功率。第 1976 页注 2 明确指出，符号信息留下了角速度的幅值自由度\cite{g34}。同一作者的算法在早期阶段用符号排除候选，后续再用定量观测估计旋转幅值\cite{g24}。这些结果说明候选范围可以缩小，仍需判断可行范围能否收缩到唯一的运动参数。
+
 \reviewtopic{法向光流与正深度的约束强度}
 
-Horn 与 Weldon 直接从亮度导数讨论纯旋转、纯平移和已知旋转等情形，Horn 随后概括了无需点对应的思路\cite{g19,g01}。Fermüller 和 Aloimonos 用法向光流逐步缩小可行运动集合；Hui 和 Chung 从法向光流构造运动和形状约束；Barranco 等把正深度相容性写入非线性目标，再借结构估计精化运动\cite{g24,g14,g16}。这条发展路线保留了局部亮度直接支持的投影分量，也把缺少的切向信息留给全局模型处理。
+Horn 与 Weldon 直接从亮度导数讨论纯旋转、纯平移和已知旋转等情形，Horn 随后概括了无需点对应的思路\cite{g19,g01}。Hui 和 Chung 从法向光流构造运动和形状约束，Barranco 等把正深度相容性写入非线性目标，再借结构估计精化运动\cite{g14,g16}。这条发展路线保留了局部亮度直接支持的投影分量，也把缺少的切向信息留给全局模型处理。
 
-在归一化像平面上，令 $\mathbf g_i=\nabla B_i\ne0$，$\mathbf n_i=\mathbf g_i/\|\mathbf g_i\|$。法向光流的几何预测为 $\mathbf n_i^\mathsf T\mathbf u_i$，由亮度导数得到的有符号估计值为 $\widehat v_{\mathrm n,i}=-\partial_t B_i/\|\mathbf g_i\|$。两者相等的条件是亮度沿场景点的投影轨迹保持恒常\cite{f29}。式~\eqref{eq:gauss} 给出了时变失焦破坏这一条件的例子。以下先在亮度恒常的理想模型下分析几何约束。记
+在归一化像平面上，令 $\mathbf g_i=\nabla B_i\ne0$，$\mathbf n_i=\mathbf g_i/\|\mathbf g_i\|$。法向光流的几何预测为 $\mathbf n_i^\mathsf T\mathbf u_i$，由亮度导数得到的有符号估计值为 $\widehat v_{\mathrm n,i}=-\partial_t B_i/\|\mathbf g_i\|$。由式~\eqref{eq:normal-discrepancy}，两者相等要求该时刻沿投影轨迹的亮度全导数为零\cite{f29,f44}。式~\eqref{eq:gauss} 给出了时变失焦破坏这一条件的例子。以下先在亮度恒常的理想模型下分析几何约束。记
 \begin{equation}
  a_i=\partial_t B_i+\mathbf g_i^\mathsf T A_i\boldsymbol\omega,\qquad
  b_i=\mathbf g_i^\mathsf T C_i\mathbf d .

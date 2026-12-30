@@ -23,7 +23,22 @@
  0=\frac{\mathrm d}{\mathrm dt} I(\mathbf x(t),t)
    =\partial_t I+\nabla I^\mathsf T\mathbf u .
 \]
-其中 $\partial_t I$ 描述固定像素处的亮度变化率，$\nabla I$ 描述亮度随空间位置的变化。两者共同给出关于速度的一个标量方程。对卷积求导并代入这一约束，可得
+其中 $\partial_t I$ 描述固定像素处的亮度变化率，$\nabla I$ 描述亮度随空间位置的变化。两者共同给出关于速度的一个标量方程。
+
+Verri 和 Poggio 在第 491 页式（2.1.3）至（2.1.5）区分了固定像素处的偏导数与沿投影轨迹的全导数\cite{f44}。用本文符号，令 $r_I=\partial_t I+\nabla I^\mathsf T\mathbf u$，$\mathbf n_I=\nabla I/\|\nabla I\|$。在 $\nabla I\ne0$ 处，把原文的向量投影写成有符号标量，可得
+\begin{equation}
+ \widehat v_{\mathrm n,I}-\mathbf n_I^\mathsf T\mathbf u
+ =-\frac{r_I}{\|\nabla I\|},\qquad
+ \widehat v_{\mathrm n,I}=-\frac{\partial_t I}{\|\nabla I\|}.
+ \label{eq:normal-discrepancy}
+\end{equation}
+因此，在该点该时刻，法向光流与运动场的法向分量相等当且仅当 $r_I=0$。在此前提下，对任意单位切向量 $\boldsymbol\tau\perp\nabla I$ 和标量 $c$，$\mathbf u+c\boldsymbol\tau$ 满足同一个亮度方程。要使完整二维光流与运动场相等，还须正确恢复切向分量。原文第 III 节以两场相同来概括某些情形。就第 493 页式（3.1.8）的证明范围而言，误差量是法向分量之差的绝对值，切向误差未进入该式。
+
+\textbf{反射与照明引起的偏差。} 原文第 493--495 页将误差追溯到场景辐亮度随空间位置、观察方向和表面法向的变化\cite{f44}。对持续可见的朗伯表面，在固定均匀照明下作纯平移，法向误差为零。若表面相对光源旋转，设反照率为 $\rho$，单位光照方向为 $\mathbf l$，单位表面法向为 $\mathbf N$，物体角速度为 $\boldsymbol\omega_{\rm obj}$，则受光处的 $r_I=\rho\,\mathbf l^\mathsf T(\boldsymbol\omega_{\rm obj}\times\mathbf N)$。转轴平行于光照方向时该项消失。这个效应取决于物体与光源的相对姿态，固定光照下只转动相机并不改变静止表面的入射角。有镜面反射时，透视投影下即使纯平移也可能改变观察方向，原文式（3.4.4）中的这项误差在正交投影极限下消失。
+
+原文第 491 和 494 页给出的球面例子分别展示了漏检与误检。反照率均匀的无纹理球绕过球心的轴自转，固定照明下各像素的亮度不变，球面材料点的投影却在移动。反过来，球与相机不动而光源移动，明暗图案可以移动，运动场处处为零\cite{f44}。两例在清晰成像下就成立。原文未将阴影和自阴影纳入一般反射模型。
+
+\textbf{从反射模型到失焦模型。} 为单独考察光学扩散，以下假定核覆盖的可见区域内处处有 $r_I=0$。本文对卷积求导并代入这一约束，得到
 \begin{align}
  \partial_t B(\mathbf x)+\mathbf u(\mathbf x)^\mathsf T\nabla B(\mathbf x)
  &= \bigl((\partial_t h_t)*I\bigr)(\mathbf x) \notag\\
@@ -33,7 +48,14 @@
 \end{align}
 式~\eqref{eq:res} 右端第一项是时间求导与时变卷积不可交换产生的差项。即使场景静止，核的变化也可能产生亮度残差。第二项则来自按局部速度求方向导数与空间卷积的次序差异。空间梯度本身与该卷积可交换，但核覆盖区域内的速度若不相同，就不能把各点速度统一替换为中心速度。因此，即使核固定，跨越运动边界的卷积也可能破坏亮度恒常。若核本身随空间位置变化，求空间导数时还会出现核的导数项，不能直接套用式~\eqref{eq:res}。
 
-当核覆盖区域内的速度相同，第二项消失。若 $h_t$ 为二维各向同性高斯核，每个坐标方向的方差均为 $s(t)$，利用 $\partial_s h=\Delta h/2$ 可得
+将式~\eqref{eq:normal-discrepancy} 中的 $I$ 换成 $B$，令 $r_B$ 为式~\eqref{eq:res} 的左端。由本文的残差分解可知，若
+\begin{equation}
+ |r_B|<|\nabla B^\mathsf T\mathbf u|,
+ \label{eq:sign-margin}
+\end{equation}
+则 $-\partial_t B$ 与 $\nabla B^\mathsf T\mathbf u$ 同号。此时法向光流保留了真实投影的符号，幅值仍可能有偏差。该充分条件依赖真实运动，只能用来解释误差或作离线检验。靠近扩张中心或运动近乎沿等亮度线时，右端可任意小，强梯度本身也不能保证符号可靠。
+
+当核覆盖区域内的速度相同时，式~\eqref{eq:res} 右端第二项消失。若 $h_t$ 为二维各向同性高斯核，每个坐标方向的方差均为 $s(t)$，利用 $\partial_s h=\Delta h/2$ 可得
 \begin{equation}
  \partial_t B+\nabla B^\mathsf T\mathbf u-\tfrac12\dot s\,\Delta B=0 .
  \label{eq:gauss}
