@@ -24,8 +24,17 @@ COLS = ('序号', '论文标题', '作者', '期刊/会议/出版社', '引用�
 
 def check_terminology(path, text):
     # Allow for source line breaks inside a Chinese term.
-    if re.search(r'法\s*向\s*流', text):
-        raise ValueError(f'{path} 请统一使用“法向光流”全称')
+    rules = (
+        (r'法\s*向\s*流', '请使用“法向光流”全称'),
+        (r'视\s*流', '请统一使用“光流”'),
+        (r'运\s*动\s*场(?!景)', '请按语境使用“光流场”或“位移场”'),
+    )
+    for pattern, advice in rules:
+        if re.search(pattern, text):
+            raise ValueError(f'{path} {advice}')
+    # Preserve the original spelling in bibliographic titles.
+    if path.endswith('.tex') and path != 'references.tex' and re.search(r'\boptical\s+flow\b', text, re.I):
+        raise ValueError(f'{path} 正文请统一使用 optic flow')
 
 
 def cited():
