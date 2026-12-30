@@ -1,0 +1,16 @@
+# TeX build products
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+*.bcf
+*.run.xml
+/main.pdf
+/build/
+__pycache__/
