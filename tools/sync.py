@@ -25,13 +25,22 @@ COLS = ('序号', '论文标题', '作者', '期刊/会议/出版社', '引用�
 def cited():
     src = (ROOT / 'main.tex').read_text(encoding='utf-8')
     parts = re.findall(r'\\input\{(sections/[^}]+)\}', src)
-    text = '\n'.join((ROOT / (p + '.tex')).read_text(encoding='utf-8') for p in parts)
-    plain = re.sub(r'(?<!\\)%[^\n]*', '', text)
+    sections = []
+    for part in parts:
+        source = (ROOT / (part + '.tex')).read_text(encoding='utf-8')
+        section = re.sub(r'(?<!\\)%[^\n]*', '', source)
+        # Use the full name in the abstract and definition, then the short name.
+        if part != 'sections/abstract':
+            body = section.replace('法向光流（下文简称法向流）', '', 1) if part == 'sections/introduction' else section
+            if '法向光流' in body:
+                raise ValueError(f'{part} 定义后请统一使用“法向流”')
+        sections.append(section)
+    plain = '\n'.join(sections)
     if re.search(r'\\(?:sub)?paragraph\b|\\nocite\b', plain):
         raise ValueError('不使用四级标题或隐式引用')
     keys = [k.strip() for group in re.findall(r'\\cite\{([^}]+)\}', plain)
             for k in group.split(',')]
-    if re.search(r'法向光流|散焦|离焦|\\hline\b', plain):
+    if re.search(r'散焦|离焦|\\hline\b', plain):
         raise ValueError('检查正文中的术语和三线表')
     labels = re.findall(r'\\label\{([^}]+)\}', plain)
     refs = set(re.findall(r'\\(?:eq)?ref\{([^}]+)\}', plain))

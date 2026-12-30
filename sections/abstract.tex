@@ -1,23 +1,15 @@
 % 中英文摘要共用同一组任务定义、证据边界与结论。
 \begingroup
-\small
+\linespread{1.1}\small
+\newcommand{\keywordfont}{\fontsize{9.75bp}{12bp}\selectfont}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3bp}
 \textbf{摘要}\quad
-\textbf{目的}\quad 失焦或运动模糊削弱局部纹理后，哪些视觉信号仍能约束相机运动？本文以标定单目相机的相邻两帧为比较基准，考察非零平移时的相对旋转与有向平移方向，共五个自由度。\par
-\textbf{方法}\quad 综合人类航向知觉、昆虫运动编码、视觉对应和几何恢复研究，分别考察直接估计对清晰图像、完整二维光流和长期场景结构的依赖。结合成像模型、逐点逆深度消元与已发表的配对实验，比较各路线保留的观测及附加假设。\par
-\textbf{结果}\quad 固定卷积可保留局部平移关系，时变失焦却能使静止边缘产生表观运动。宽场汇聚可以支持方向判断，能否定量测速仍取决于纹理和频带。对有限个满足严格正深度不等式的法向流观测，若逆深度逐点独立，则有一族连续变化的运动与观测相容。实验中，去模糊对关键点重复检测率和轨迹精度的影响因前端和序列而异。所分析的里程计实验缺少仅调整采样权重的对照组，无法分离复原与采样的交互作用。\par
-\textbf{结论}\quad 省去图像复原与省去二维光流需要分别检验。建议固定观测与计算预算，联合评价旋转误差、平移方向误差和有效输出率，分别统计完整输出、仅输出旋转和拒绝输出的比例。
-
-\textbf{关键词}\quad \cnKeywords
+视觉自运动估计，即依据图像变化推断观察者自身的转动与移动，常受人类与昆虫视觉启发：人在视野模糊时仍能判断前进方向，昆虫也能在弱光下调速与避障。然而，生物能够在模糊视野中顺利行动，并不意味着固定轨迹的相机也能仅凭退化图像准确恢复自身运动。本文综合人类知觉、昆虫视觉、成像模型、视觉跟踪与运动几何等方面的研究，以标定单目相机的相邻两帧为基准，考察失焦或运动模糊削弱图像细节后，哪些视觉线索仍能约束相机的相对旋转与平移方向。本文进一步比较不同技术路线，检验它们是否真正省去了清晰图像复原、完整的二维光流计算或长期场景建图。分析表明，生物系统的稳健表现往往借助了主动减速、视线稳定和其他感官的配合；对仅依赖图像变化的相机而言，常见模糊主要分为两类：失焦模糊源于成像光学的空间扩散，运动模糊则来自曝光期间相对运动引起的时间积分。其中，固定失焦虽可在理想条件下保留局部图像位移，却会削弱纹理细节、降低场景结构的分辨能力；时变失焦不仅与场景深度变化相互耦合，还会在静止物体的亮度边缘处诱发表观位移，直接干扰运动估计；运动模糊则在破坏局部对应的同时，于深度边界处混合不同景深的结构，其拖影虽携带部分曝光期间的轨迹线索，却难以单独确定运动方向。此外，预先去模糊也并未在不同方法与场景中稳定提升估计精度。本文还表明，若仅保留法向光流，在缺少局部场景结构共享或跨帧时序一致性约束时，仍无法唯一确定相机运动。总之，退化视觉下的自运动估计需要分清图像本身保留的信息与算法附加的假设，并在相同观测与计算条件下同时评价角误差、有效输出比例，以及系统判断何时仅能可靠估计旋转的能力。\par
+{\keywordfont\textbf{关键词}：\cnKeywords\par}
 
 \medskip
 \textbf{Abstract}\quad
-\textbf{Objective.} We ask which visual measurements still constrain camera motion when defocus or motion blur removes local texture. Our reference task uses two consecutive frames from a calibrated monocular camera. For nonzero translation, the target has five degrees of freedom, three for relative rotation and two for the oriented translation direction.\par
-\textbf{Methods.} We compare studies of human heading perception, insect motion coding, visual correspondence, and geometric recovery. We characterize direct estimation by asking whether it requires a latent sharp image, full two-component optical flow, or persistent scene structure. We examine these dependencies through image formation, elimination of pointwise inverse depths, and paired comparisons from published experiments.\par
-\textbf{Results.} Fixed convolution preserves a local translation under ideal conditions, whereas changing defocus can induce apparent motion at a stationary edge. Wide-field pooling can support direction judgements, but speed calibration depends on texture and bandwidth. For a finite set of normal-flow measurements satisfying strict positive-depth inequalities, independent inverse depths can admit a continuum of motions with identical residuals. The effects of deblurring on keypoint repeatability and trajectory accuracy vary across front ends and sequences. Without a reweighting-only condition, the odometry ablation we examined cannot isolate the interaction between restoration and sampling.\par
-\textbf{Conclusions.} Omitting image restoration and omitting full optical flow require separate tests. We propose reporting angular errors and coverage under matched observation and computation budgets, distinguishing full estimates, rotation-only estimates, and abstentions.
-
-\textbf{Keywords}\quad egomotion estimation, bio-inspired vision, normal flow, defocus, motion blur, identifiability
-\par
+Visual egomotion estimation, the recovery of an observer's own rotation and translation from changing images, often draws inspiration from humans and insects, which can still judge heading or avoid obstacles in blurred or dim vision. Acting effectively under poor vision, however, does not mean that a fixed-trajectory camera can recover its motion from degraded images alone. Drawing on research in human perception, insect vision, image formation, visual tracking, and motion geometry, this article examines which visual cues still constrain a calibrated monocular camera's relative rotation and translation direction across two consecutive frames when defocus or motion blur erodes fine detail. It furthermore compares existing approaches on whether they genuinely avoid restoring sharp images, computing full two-dimensional optical flow, or maintaining persistent scene maps. While biological robustness often relies on slowing down, stabilizing gaze, and non-visual senses, a camera relying on image changes alone faces two primary types of blur: defocus blur arising from optical spatial spreading, and motion blur resulting from temporal integration of relative motion during exposure. Fixed defocus preserves local image shifts under ideal conditions but attenuates fine texture, degrading detail in scene structure recovery; time-varying defocus couples with scene depth changes and induces apparent displacement at the luminance edges of stationary objects, directly confounding motion estimation; motion blur disrupts local correspondence and mixes structures of different depths across depth boundaries, and although its streaks carry partial trajectory cues during exposure, they cannot alone resolve motion direction. Moreover, prior deblurring does not consistently improve accuracy across methods and scenes. It is furthermore shown that keeping only normal optical flow cannot uniquely determine camera motion without shared local scene structure or cross-frame temporal consistency constraints. In conclusion, estimating self-motion from degraded visual signals requires separating what the images still preserve from what extra assumptions supply, and evaluating accuracy alongside output coverage and the ability to recognize when only rotation can be reliably reported.\par
+{\keywordfont\textbf{Keywords}: egomotion estimation, bio-inspired vision, normal optical flow, defocus, motion blur, identifiability\par}
 \endgroup
