@@ -7,6 +7,20 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,array}
 \usepackage{placeins}
 \usepackage{tikz}
+% 默认显示本轮摘要修订。clean.tex 接受全部改动，开题版不排摘要。
+\ifproposal\else
+  \ifdefined\AcceptAbstractChanges
+    \newcommand{\reviewDel}[1]{}
+    \newcommand{\reviewAdd}[1]{#1}
+  \else
+    \usepackage[normalem]{ulem}
+    \usepackage{xeCJKfntef}
+    \definecolor{reviewRed}{HTML}{B42328}
+    \definecolor{reviewGreen}{HTML}{00733E}
+    \newcommand{\reviewDel}[1]{\CJKsout[format=\color{reviewRed},textformat=\color{reviewRed}]{#1}\hskip.25em\relax}
+    \newcommand{\reviewAdd}[1]{\CJKunderline[format=\color{reviewGreen},textformat=\color{reviewGreen}]{#1}}
+  \fi
+\fi
 \usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage[nospace]{cite}
 \usepackage[hidelinks,unicode]{hyperref}
@@ -100,7 +114,11 @@
 {\centering\rmfamily\zihao{-4}\enTitle\par}
 \vspace{\baselineskip}
 \ifproposal\else
+\ifdefined\AcceptAbstractChanges\else
+  {\centering\small 摘要修订\quad\reviewDel{删减}\quad\reviewAdd{新增}\par}\smallskip
+\fi
 \input{sections/abstract}
+\ifdefined\AcceptAbstractChanges\else\clearpage\fi
 \fi
 \section{引言}
 \input{sections/introduction}

@@ -12,6 +12,7 @@
 *.bcf
 *.run.xml
 /main.pdf
+/clean.pdf
 /opening.pdf
 /build/
 __pycache__/

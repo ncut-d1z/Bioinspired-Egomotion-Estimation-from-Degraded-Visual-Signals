@@ -33,6 +33,8 @@
 
 模糊识别可以服务于运动估计，但精确复原物理成因未必总是必要。以式~\eqref{eq:gauss} 为例，给每个像素独立的 $\dot s_i$ 后，只要 $\Delta B_i\ne0$，任一候选运动产生的标量残差都能由 $\dot s_i$ 抵消。反过来，若在一个区域共享一个变化率，该项只能解释残差向量的一个方向。约束增强的代价是可能在跨深度区域引入偏差。因而可辨识性随模糊模型自由度改变，实验中应同时给出共享规则和破坏该规则的样本。
 
+\textbf{已有研究中的噪声歧义。} Adiv 研究了不同三维运动和结构产生的光流场相差很小，以至于测量噪声足以掩盖差别的情形\cite{g37}。Young 和 Chellappa 进一步分析了运动参数估计的 Cramér--Rao 下界\cite{g38}。以平面场景为例，真实运动、平面位置与朝向、视场和采样密度都会影响精度下界。这解释了为何同一噪声水平下，不同运动的估计难度可以相差很大。无偏估计的方差下界并不排除无噪声方程具有唯一解。
+
 为在同一尺度下比较这些模型，本文采用线性最小二乘中的正交投影，构造统一的一阶局部可辨识性检查。这个检查作用于各路线的线性化残差，不要求原方法采用相同的求解器。在固定可见集和活跃约束、噪声协方差正定且局部固定的条件下，令 $J_m,J_z$ 分别为白化残差对五维运动局部坐标 $\mathbf m$ 和干扰参数 $\mathbf z$ 的雅可比，$J_z^\dagger$ 为 Moore--Penrose 广义逆。无先验、干扰量切空间为线性子空间时，最小二乘一阶消元给出
 \begin{equation}
  J_{\mathrm{eff}}=(I-J_z J_z^\dagger)J_m .
@@ -45,6 +47,15 @@
  \label{eq:eff-residual}
 \end{equation}
 式~\eqref{eq:eff-residual} 右端只保留干扰量不能抵消的变化。若每点仅有一个法向约束而且每个 $b_i$ 非零，白化前对 $\mu_i$ 的导数构成 $\operatorname{diag}(b_1,\ldots,b_N)$。可逆白化保持其满行秩，故 $J_zJ_z^\dagger=I$，得到 $J_{\mathrm{eff}}=0$。这与式~\eqref{eq:profile} 的严格可行邻域吻合。奇异值还受参数单位影响，比较前必须固定时间尺度及旋转、方向切向量的归一化。满列秩保证一阶方向可区分，仍可能有远处的另一组解。反之，秩亏也可能由高阶项消除歧义。命题~\ref{prop:nonunique} 的非唯一性结论依赖显式构造的连续解集，强于单独的一阶检验。不等式边界还需考察可行方向。
+
+\textbf{本文推导的精度与秩的区别。} 若只将观测噪声协方差乘以 $\lambda^2$（$\lambda>0$），保持无噪声前向模型和采样位置不变，两个白化雅可比均除以 $\lambda$，干扰量的列空间不变。由式~\eqref{eq:eff} 得
+\begin{equation}
+ J_{\mathrm{eff},\lambda}=\lambda^{-1}J_{\mathrm{eff}},\qquad
+ J_{\mathrm{eff},\lambda}^{\mathsf T}J_{\mathrm{eff},\lambda}
+ =\lambda^{-2}J_{\mathrm{eff}}^{\mathsf T}J_{\mathrm{eff}} .
+ \label{eq:noise-rank}
+\end{equation}
+对任意有限的 $\lambda>0$，秩保持不变，但在局部线性高斯模型中，各受约束方向的信息量随噪声增大而下降。反过来，命题~\ref{prop:nonunique} 中即使法向光流完全准确，运动也不唯一。实际模糊可能同时抹去梯度、改变有效点集和引入偏差，须重算雅可比，不能直接套用式~\eqref{eq:noise-rank}。
 
 \reviewtopic{从单点置信度到跨像素和跨线索的一致性}
 \label{sec:correlation}

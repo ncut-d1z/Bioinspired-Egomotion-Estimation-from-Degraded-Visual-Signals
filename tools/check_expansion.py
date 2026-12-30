@@ -1,4 +1,4 @@
-"""Reproduce Fig. 3 and numerically check the Gaussian expansion residual.
+"""Check Figs. 3 and 4, weak expansion and the Gaussian expansion residual.
 
 All coordinates are normalized. The checks use synthetic analytic fields,
 not measured camera data. Run with Python 3.9 or later.
@@ -32,6 +32,47 @@ def check_figure():
                 and isclose(heading, degrees(atan(shift)), abs_tol=1e-12)):
             raise ValueError(f"图 3({label}) 复算不符")
         print(f"    ({label})           {errors[0]:.2f}          {flux_per_area:.2f}         {heading:.4f}°")
+
+
+def check_weak_expansion():
+    # Keep the ratio of a constant velocity bias to expansion rate fixed.
+    q = (0.12, -0.05)
+    for a in (1, 0.1, 0.01, 0.001):
+        bias = (a*q[0], a*q[1])
+        center = tuple(-e/a for e in bias)
+        if not (isclose(hypot(*bias), 0.13*a)
+                and isclose(atan(hypot(*center)), atan(0.13))):
+            raise ValueError((a, bias, center))
+    print(f"弱扩张算例，速度误差从 0.13 降至 0.00013，航向偏差恒为 {degrees(atan(0.13)):.4f}°")
+
+
+def check_split():
+    # Bisection brackets the positive root. The root count follows from
+    # concavity in the text, not from discrete sampling of the field.
+    lo, hi = pi/2, 2.0
+    for _ in range(52):
+        t = (lo + hi) / 2
+        if t < 2*sin(t):
+            lo = t
+        else:
+            hi = t
+    root = (lo + hi) / 2
+    if not isclose(root, 1.89549427, abs_tol=5e-9):  # Fig. 4, rounded to eight decimals
+        raise ValueError(root)
+    for eps in (0.1, 0.01, 0.001):
+        def horizontal(x):
+            return x - 2*eps*sin(x/eps)
+
+        dx = eps * 1e-5
+        indices = []
+        for x in (-eps*root, 0., eps*root):
+            slope = (horizontal(x+dx)-horizontal(x-dx)) / (2*dx)
+            if abs(horizontal(x)) > 1e-12 or not isclose(slope, 1-2*cos(x/eps), abs_tol=1e-9):
+                raise ValueError((eps, x, slope))
+            indices.append(1 if slope > 0 else -1)
+        if indices != [1, -1, 1] or not isclose(abs(horizontal(eps*pi/2)-eps*pi/2), 2*eps):
+            raise ValueError((eps, indices))
+    print(f"零点分裂算例，正根 t* = {root:.8f}，三个指数为 {indices}，和为 {sum(indices)}")
 
 
 def check_residual():
@@ -69,4 +110,6 @@ def check_residual():
 
 if __name__ == "__main__":
     check_figure()
+    check_weak_expansion()
+    check_split()
     check_residual()

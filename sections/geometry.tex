@@ -17,6 +17,8 @@
 
 若估计的二维光流能近似运动场，且 $C_i\mathbf d\ne0$，则沿垂直于 $C_i\mathbf d$ 的方向投影可以消去 $\mu_i$，每点通常保留一个标量约束。投影没有消除噪声。Simoncelli 等用分布表示光流的不确定性，Fermüller 等说明导数中的噪声可以带来系统偏差，MacLean 则分析了子空间估计的平移方向向光轴偏移的问题\cite{g05,g25,g23}。这给比较仿生方法和几何方法提出了共同标准。即使各局部速度的均值接近真值，非线性归一化、选择观测和求最小特征向量等步骤仍可能改变最终方向的均值。
 
+Raudies 和 Neumann 的一组配对数据说明，前端误差的排序甚至会在运动分解后逆转\cite{g36}。原文表 1 对 Fountain 序列的同一帧对（索引 5、6）使用同一运动求解器。在 $100\%$ 密度下，Brox 与 Farnebäck 两种方法的平均光流角误差依次为 $2.54^\circ$ 和 $2.49^\circ$，平移方向角误差却依次为 $4.395^\circ$ 和 $6.841^\circ$。前者比较给二维光流向量附加单位分量后所得的三维向量，后者比较相机平移方向。筛选至 $25\%$ 密度后，Farnebäck 对应的平移方向误差降至 $1.542^\circ$，但表中未给出该子集的光流角误差。这个帧对说明两项指标不能互相替代，不能据此排列模糊程度加重时的失效先后。
+
 \reviewtopic{光流场的定性结构能约束哪些运动参数}
 \label{sec:qualitative}
 
@@ -32,6 +34,8 @@
 由特征值的连续性，足够小的 $C^1$ 扰动保留源、汇或鞍点这一局部分类。式~\eqref{eq:zero-shift} 同时说明，若 $M$ 的最小奇异值很小，某些方向的微小速度误差就能造成明显的位置偏差。平均速度误差小并不控制空间导数，式~\eqref{eq:sign-margin} 的逐点符号条件更不足以保证整个二维场的结构稳定。
 
 \textbf{后续研究中的区域检测。} Poggio、Verri 和 Torre 用格林公式把区域内的散度积分化为边界上的向外通量，把旋度积分化为沿边界的环量\cite{g33}。这样可以沿闭合曲线采样，省去区域内部的逐点求导。通量所需的法向是曲线的外法向，通常与图像亮度梯度方向不同。因此，仅把法向光流沿圆周相加，一般得不到通量。对仿射场，散度和旋度均为常数，固定面积上的两项积分对中心位置不敏感。这个性质有利于检测扩张，却限制了它在航向定位中的作用。
+
+已有实验中，De Micheli 等对同一前进序列逐级降采样\cite{g35}。第 VII-A 节图 12 至 14 显示，图像边长从 512 像素依次减到 256、128 和 64 像素时，剩余接触时间的均方根误差依次为 1.53、1.64、4.01 和 17.11 帧。作者在各级仍能辨认扩张中心。这里的中心可见性来自目视判断，定量测量的是剩余接触时间。这一实验未测量中心检出率、逐点光流的端点误差或五自由度位姿误差，降采样的结果也不能直接外推至光学失焦。它留下的一个问题是，扩张模式清楚可见时，航向会偏离多少？
 
 \textbf{本文构造的航向反例。} 设相机只作平移，视野中为平行于像平面的静止平面，且 $v_z>0$，由式~\eqref{eq:field} 可得
 \begin{equation}
@@ -83,6 +87,8 @@
 
 \textbf{后续研究中的符号约束。} Fermüller 和 Aloimonos 将各处法向光流的正负号与全视场的几何模板比较，避开了先补全二维光流再寻找零点的步骤\cite{g24,g34}。在两位作者发表于 \textit{Science} 的车载序列示例中，平移方向和转轴各自的候选区域都包含真值\cite{g34}。该文第 1975 页图~5 中的 $97\%$ 是模板内匹配成功的像素比例阈值，不能解释为航向估计成功率。第 1976 页注 2 明确指出，符号信息留下了角速度的幅值自由度\cite{g34}。同一作者的算法在早期阶段用符号排除候选，后续再用定量观测估计旋转幅值\cite{g24}。这些结果说明候选范围可以缩小，仍需判断可行范围能否收缩到唯一的运动参数。
 
+Brodsky 等考察了更强的输入，即在整个视球上给出各非零运动向量的二维方向\cite{g39}。在正深度等条件下，若两组运动的平移轴和旋转轴分别都不同，就不能在全视球上处处产生相同的方向分布。该结论有赖于观察范围，半球或有限平面视场仍须检查歧义。即使知道全部方向，同时按同一正比例缩放线速度与角速度也不改变方向。仅保留零点类型或法向光流符号会进一步丢失信息，因而不能直接沿用全视球的结论。
+
 \reviewtopic{法向光流与正深度的约束强度}
 
 Horn 与 Weldon 直接从亮度导数讨论纯旋转、纯平移和已知旋转等情形，Horn 随后概括了无需点对应的思路\cite{g19,g01}。Hui 和 Chung 从法向光流构造运动和形状约束，Barranco 等把正深度相容性写入非线性目标，再借结构估计精化运动\cite{g14,g16}。这条发展路线保留了局部亮度直接支持的投影分量，也把缺少的切向信息留给全局模型处理。
@@ -124,6 +130,82 @@ Horn 与 Weldon 直接从亮度导数讨论纯旋转、纯平移和已知旋转�
 固定位置和非零梯度后，$C_i$ 满行秩，故 $C_i^\mathsf T\mathbf g_i\ne0$。使 $b_i=0$ 的方向在单位球面上构成一条大圆，有限条大圆的并集面积为零。因此，在上述有限采样模型下，对几乎所有平移方向，即使观测精确，法向光流与正深度也无法保证五自由度解局部唯一。
 
 完整二维速度在消去一个深度变量后通常保留一个等式，单个标量法向观测却可能全部由深度变化解释。若多个位置共享局部结构，同一点需跨时刻保持一致，或另有独立观测，逐点选取深度的构造就可能失效。命题不涉及这些附加约束，也不涵盖 $b_i=0$ 的边界情况。
+
+\reviewtopic{三类信息的失效能否由彼此推断}
+\label{sec:order}
+
+固定场景、相机轨迹和参考时刻，改变成像条件并不改变理想投影速度。所谓定性结构丧失，指从图像估计的光流场不再重现运动场的零点数目和类型。零点位置误差另计。局部速度精度衡量估计向量与真实投影速度之差。运动参数的结构可辨识性则要问，在约定尺度和允许的未知深度、模糊参数范围内，是否有不同运动产生完全相同的无噪声观测。即使在真值附近运动解唯一，噪声也可能使某个方向的估计误差超过任务容限。
+
+\textbf{本文反例一。速度误差大，方向仍准确。} 将图~\ref{fig:foe}（b）推广到任意常数 $c>0$。在式~\eqref{eq:foe} 中取 $\widehat{\mathbf u}=c\mathbf u$，则
+\[
+ \|\widehat{\mathbf u}(\mathbf p)-\mathbf u(\mathbf p)\|
+ =|c-1|a\|\mathbf p-\mathbf e\| .
+\]
+在任一不含中心的固定采样圆上，误差可任意大，零点、源的类型和每条射线的方向却不变。已知无旋转且有两条不共线的运动直线时，交点仍给出正确航向。这里恢复的是平移方向，扩张率已从 $a$ 变为 $ca$。
+
+\textbf{本文反例二。类型不变，位置和航向可明显偏移。} 令 $\widehat{\mathbf u}=\mathbf u+\boldsymbol\epsilon$，其中 $\boldsymbol\epsilon$ 是常向量。新场的雅可比仍为 $aI$，扩张中心却变为 $\widehat{\mathbf e}=\mathbf e-\boldsymbol\epsilon/a$。当 $\mathbf e=\mathbf 0$ 时，航向角误差为 $\arctan(\|\boldsymbol\epsilon\|/a)$。取 $\boldsymbol\epsilon=a\mathbf q$，固定非零的 $\mathbf q$ 并使两中心均在视场内。随 $a\to0^+$，逐点速度误差趋于零，航向偏差却恒为 $\arctan\|\mathbf q\|$。这里比较的是一系列扩张越来越弱的场。对固定的 $a>0$，偏差仍随扰动趋零。图~\ref{fig:foe}（c）给出了一个数值例子。
+
+\textbf{本文反例三。速度处处接近，零点仍可分裂。} 选取时间单位使 $a=1$，取 $\mathbf e=\mathbf 0$。在原点的固定邻域内，令 $\varepsilon>0$，构造
+\begin{equation}
+ \mathbf u=(x,y)^\mathsf T,\qquad
+ \widehat{\mathbf u}_\varepsilon=(x-2\varepsilon\sin(x/\varepsilon),y)^\mathsf T,\qquad
+ \sup_{\mathbf p}\|\widehat{\mathbf u}_\varepsilon-\mathbf u\|\le 2\varepsilon .
+ \label{eq:split}
+\end{equation}
+零点满足 $y=0$ 和 $t=2\sin t$，其中 $t=x/\varepsilon$。所有根都在 $[-2,2]$ 内。函数 $2\sin t-t$ 在 $(0,2)$ 上严格凹，在 $\pi/2$ 处为正，在 $2$ 处为负，且在零处取零。因此除零根外，恰有一对根 $\pm t_*$，其中 $t_*\approx1.89549$。当 $\varepsilon$ 足够小时，三个零点均在邻域内。雅可比为 $\operatorname{diag}(1-2\cos t,1)$。原点变为鞍点，左右各出现一个源。三个零点的指数之和仍为 $1-1+1=1$，只统计总指数会漏掉这次变化。原点处的横向导数从 $1$ 变为 $-1$，故式~\eqref{eq:split} 的扰动在 $C^1$ 意义下并不小，与式~\eqref{eq:zero-shift} 的稳定性条件相容。
+
+图~\ref{fig:split} 放大了宽度与 $\varepsilon$ 成正比的区域。沿水平轴看，中间零点两侧的速度指向原点，沿竖直轴却背离原点。这两种方向同时出现，正是该点成为鞍点的原因。
+
+\begin{figure}[!htbp]
+ \centering
+ \begin{tikzpicture}[x=1.04cm,y=1.04cm,font=\small,
+    axis/.style={-{Stealth[length=1.55mm]},draw=black!60,thin},
+    flow/.style={-{Stealth[length=1.5mm,width=1.1mm]},draw=teal!55!black,line width=.65pt},
+    source/.style={circle,fill=blue!55!black,inner sep=2pt},
+    saddle/.style={rectangle,rotate=45,fill=orange!70!black,inner sep=2pt}]
+  \def\splitroot{1.89549427}
+  \begin{scope}[yscale=.64]
+   \node at (0,3.54) {(a) 水平速度分量};
+   \draw[axis] (-2.95,0)--(3,0) node[right] {$t$};
+   \draw[axis] (0,-2.85)--(0,2.88);
+   \draw[black!65,dashed] (-2.72,-2.72)--(2.72,2.72);
+   \draw[teal!55!black,line width=1pt,domain=-2.72:2.72,samples=109]
+     plot (\x,{\x-2*sin(deg(\x))});
+   \draw[black!65,dashed] (-2.72,2.5)--(-2.04,2.5);
+   \node[anchor=west] at (-2.04,2.5) {真值 $t$};
+   \draw[black!55,thin] (1.33,-.77)--(1.7,-1.62);
+   \node at (1.78,-2.12) {$t-2\sin t$};
+   \node[source] at (-\splitroot,0) {};
+   \node[source] at (\splitroot,0) {};
+   \node[saddle] at (0,0) {};
+   \node[above left] at (-\splitroot,0) {$-t_*$};
+   \node[below right] at (\splitroot,0) {$t_*$};
+  \end{scope}
+  \begin{scope}[shift={(7.34,0)}]
+   \node at (0,2.26) {(b) 扰动后的局部方向};
+   \draw[black!30,thin] (-2.98,0)--(2.98,0) (0,-1.81)--(0,1.81);
+   \foreach \x in {-2.65,-2.2,-1.5,-1,-.5,0,.5,1,1.5,2.2,2.65}{
+    \foreach \y in {-1.35,-.9,-.45,0,.45,.9,1.35}{
+     \pgfmathsetmacro{\vx}{\x-2*sin(deg(\x))}
+     \pgfmathsetmacro{\mag}{veclen(\vx,\y)}
+     \ifdim\mag pt>.01pt
+       \draw[flow] (\x,\y)--++({.315*\vx/\mag},{.315*\y/\mag});
+     \fi
+    }
+   }
+   \node[source] at (-\splitroot,0) {};
+   \node[source] at (\splitroot,0) {};
+   \node[saddle] at (0,0) {};
+   \node at (-\splitroot,-2.08) {源 $(+1)$};
+   \node at (0,-2.08) {鞍点 $(-1)$};
+   \node at (\splitroot,-2.08) {源 $(+1)$};
+  \end{scope}
+ \end{tikzpicture}
+ \caption{本文按式~\eqref{eq:split} 构造的零点分裂。坐标和速度均除以 $\varepsilon$，横坐标 $t=x/\varepsilon$。左图虚线为真值，实线为扰动后的分量。右图箭头等长，仅表示方向。圆点和菱形分别标出源和鞍点，括号内为零点指数。}
+ \label{fig:split}
+\end{figure}
+
+三个构造分别改变速度增益、整体偏置和误差的空间频率，均未假定某种镜头必然产生这样的误差。尤其是第三例，若采样间距大于零点间距，离散检测器可能分辨不出三个零点。结合命题~\ref{prop:nonunique} 可知，仅凭速度误差、零点结构与运动解唯一性的定义推不出固定的失效次序。
 
 \reviewtopic{事件测量与帧相机系统的约束来源}
 

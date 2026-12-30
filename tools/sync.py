@@ -50,12 +50,19 @@ def check_terminology(path, text):
 def cited():
     src = (ROOT / 'main.tex').read_text(encoding='utf-8')
     check_terminology('main.tex', src)
-    check_terminology('opening.tex', (ROOT / 'opening.tex').read_text(encoding='utf-8'))
+    for entry in ('opening.tex', 'clean.tex'):
+        check_terminology(entry, (ROOT / entry).read_text(encoding='utf-8'))
     parts = re.findall(r'\\input\{(sections/[^}]+)\}', src)
     sections = []
     for part in parts:
         source = (ROOT / (part + '.tex')).read_text(encoding='utf-8')
         section = re.sub(r'(?<!\\)%[^\n]*', '', source)
+        if part == 'sections/abstract':
+            # Only the accepted, plain-text revisions enter the counts and citations.
+            section = re.sub(r'\\reviewDel\{[^{}]*\}', '', section)
+            section = re.sub(r'\\reviewAdd\{([^{}]*)\}', r'\1', section)
+            if re.search(r'\\review(?:Del|Add)\b', section):
+                raise ValueError('摘要修订命令须包围无嵌套花括号的文字')
         check_terminology(part + '.tex', section)
         sections.append(section)
     plain = '\n'.join(sections)
@@ -210,7 +217,7 @@ def table(pairs, core=False):
 
 def readme(rows, count):
     numbered = list(enumerate(rows,1))
-    first = ['b30','h01','h03','h29','b01','b10','b36','f44','g33','g34','g24','g19','g16','d39','d28','f28']
+    first = ['b30','h01','h03','h30','h31','h29','b01','b10','b36','f44','g33','g35','g36','g34','g24','g39','g37','g38','g19','g16','d39','d28','f28']
     rank = {key:i for i,key in enumerate(first)}
     core = sorted(((i,r) for i,r in numbered if r['core']),
                   key=lambda p: (rank.get(p[1]['key'],100),
@@ -246,7 +253,7 @@ def readme(rows, count):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true',help='check for stale outputs without writing')
-    parser.add_argument('--aux', type=Path, nargs='+', help='check one or both compiled .aux files')
+    parser.add_argument('--aux', type=Path, nargs='+', help='check one or more compiled .aux files')
     args=parser.parse_args()
     data=json.loads((ROOT/'literature.json').read_text(encoding='utf-8'))
     keys, count=cited()
