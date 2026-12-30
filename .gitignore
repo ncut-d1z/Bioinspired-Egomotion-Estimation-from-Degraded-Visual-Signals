@@ -14,3 +14,6 @@
 /main.pdf
 /build/
 __pycache__/
+
+# Private title-page details
+/personal.tex

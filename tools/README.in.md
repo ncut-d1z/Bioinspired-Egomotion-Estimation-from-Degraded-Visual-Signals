@@ -1,0 +1,95 @@
+# 基于退化视觉信号的仿生直接自运动估计
+
+*Bio-Inspired Direct Egomotion Estimation from Degraded Visual Signals*
+
+[LaTeX 主文件](main.tex) · [核心文献精读表](#core) · [参考文献总表](#all) · [源码核查](#code) · [编译与维护](#build)
+
+**看不清场景细节时，还能估计自己的运动吗？** 人能借助模糊视野行走，昆虫能用局部运动线索调速和避障。把这一现象转化为单目视觉问题，需要明确相机能获得什么信息，以及算法要输出什么。本文以相邻两帧的相对旋转和有向平移方向为目标，逐一考察省去清晰图像复原、完整二维光流和长期场景结构各需付出的代价。纯旋转时，平移方向没有定义。
+
+## 阅读路线
+
+| 问题 | 正文 | 建议先看 |
+|---|---|---|
+| 低视力条件下，场景辨认、航向知觉和行走表现为何会有差别？ | [引言](sections/introduction.tex) · [人类视觉](sections/human.tex) | 文献 @@ref:h01@@、@@ref:h03@@、@@ref:h29@@、@@ref:h06@@ |
+| 从局部方向选择到宽场神经元，哪些机制能用来估计自运动？ | [昆虫视觉与仿生计算](sections/biology.tex) | 文献 @@ref:b30@@、@@ref:b01@@、@@ref:b13@@、@@ref:b10@@、@@ref:b36@@ |
+| 同一条静止边缘，为什么会因调焦出现相反方向的光流？KLT、ORB 和 SIFT 分别在哪一步丢失信息？ | [成像模型与图 1](sections/imaging.tex) · [局部特征与光流](sections/features.tex) | 文献 @@ref:d03@@、@@ref:f03@@、@@ref:f16@@、@@ref:f24@@、@@ref:f28@@ |
+| 图像复原、模糊均衡和曝光建模分别对定位有什么帮助？ | [模糊与里程计](sections/blur.tex) | 文献 @@ref:d10@@、@@ref:d28@@、@@ref:d23@@、@@ref:d39@@ |
+| 只保留沿梯度方向的速度，正深度能否保证解唯一？哪些场景只能输出旋转？ | [运动几何](sections/geometry.tex) · [研究缺口](sections/gaps.tex) | 文献 @@ref:g19@@、@@ref:g03@@、@@ref:g14@@、@@ref:g16@@、@@ref:g22@@ |
+| 如何在相同帧对上比较精度、有效输出率与计算成本？ | [拟开展的研究](sections/proposal.tex) · [总结](sections/conclusion.tex) | 文献 @@ref:g25@@、@@ref:g31@@ |
+
+**建议从 Orchard 与 Etienne-Cummings 的 [Bioinspired Visual Motion Estimation](https://doi.org/10.1109/JPROC.2014.2346763) 开始。** [作者预印本](https://arxiv.org/pdf/1511.00096)第 IV 节图 5 并列了延迟相关、方向抑制与时空能量模型，表 I 便于追溯传感器实现。阅读时先记录每种检测器实际输出的量，再读文献 @@ref:b13@@ 的神经群体解码和文献 @@ref:b36@@ 的匹配滤波。局部方向选择性与单目相机五自由度恢复之间，还要检验跨视场汇聚、深度约束和退化下的可辨识性。
+
+## 文献范围与证据
+
+截至 2026 年 12 月 30 日，本叙述性综述收录 **@@N@@ 篇**，其中 **@@CORE@@ 篇**列入精读表。人类视觉、昆虫视觉和仿生计算共 **@@BIO@@ 篇**。以所引版本的年份计，2022—2026 年有 **@@RECENT@@ 篇**，全部条目中有 **@@E@@ 篇**以外文题名著录。按正文各节源文件统计约 **@@HAN@@ 个汉字**，含小标题、图注和表格，不含封面与文后书目。
+
+| 研究方向（每篇只计入主类） | 篇数 | 2022—2026 年 |
+|---|---:|---:|
+@@COUNTS@@
+| **合计** | **@@N@@** | **@@RECENT@@** |
+
+检索围绕模糊视野与航向判断、昆虫宽场运动神经元、局部特征抗退化性、失焦与曝光积分、法向流及自运动估计展开。通过出版方、PubMed、Europe PMC、CVF、arXiv 和机构库查找文献并追溯引文。优先比较同一研究中控制了输入、后端和评价单位的实验。正文区分原文实验、本文推导和拟验证的假设。书目收录量不代表全文精读量。
+
+预印本和相应正式出版物合并。Yang 的 EID-SLAM 工作按博士论文第 5 章收录一次。Novo 等的 [事件惯性法向流论文](https://doi.org/10.1016/j.cviu.2026.105008) 已在线发布，按期刊卷期著录为 2027 年，未计入上述五年统计。两表共用文后书目编号。**@@DOI@@ 篇附 DOI，@@PDF@@ 篇附 PDF 入口**。部分入口指向作者稿，出版方可能要求机构权限。未确认的 DOI 或 PDF 直链单独标明，题名链接可继续查找原文。
+
+### 两组可复算的原表数据
+
+- [Gjerde 等，表 1](https://doi.org/10.1145/3653946.3653970)的 11 条 EuRoC 序列中，只做去模糊时有 6 条误差下降、5 条上升。序列等权的平均轨迹误差从 0.303 m 降至 0.295 m。再改变采样策略后为 0.260 m，需把两项改动分开评价。
+- [Yang，第 5 章表 5.4](https://doi.org/10.48730/7ahz-s343)的五条序列中，由两列跟踪时间逐行求相对增幅再平均为 7.30%，直接平均表中末列为 9.43%。原表两种计算结果不一致，须有原始计时记录才能进一步判断。
+
+[复算脚本](tools/check_tables.py)包含上述表格所用数值，仅复算已刊结果，未重新运行里程计算法。
+
+<a id="code"></a>
+
+## 公开实现的源码核查
+
+以下链接固定到相应提交，结论限于所列路径和触发条件。能否提高精度还需同一数据、同一后端的对照实验。
+
+| 系统 | 实现位置 | 代码能确认的行为 |
+|---|---|---|
+| OpenVINS | [输入预处理](https://github.com/rpng/open_vins/blob/69488123ed9362dd44b6f28e7f4680abbff1442b/ov_core/src/track/TrackKLT.cpp#L56-L64) · [金字塔 LK](https://github.com/rpng/open_vins/blob/69488123ed9362dd44b6f28e7f4680abbff1442b/ov_core/src/track/TrackKLT.cpp#L858) | 根据配置执行直方图均衡或 CLAHE，再进入跟踪。对比度增强本身不能判定模糊成因。 |
+| ORB-SLAM3 | [FAST 阈值回退](https://github.com/UZ-SLAMLab/ORB_SLAM3/blob/4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4/src/ORBextractor.cc#L978-L984) · [计算描述子前的平滑](https://github.com/UZ-SLAMLab/ORB_SLAM3/blob/4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4/src/ORBextractor.cc#L1133) | 局部未检出特征时降低阈值。后续高斯滤波作用于描述子输入，没有反演失焦或拖影。 |
+| pySLAM | [Python 跟踪器中的检测](https://github.com/luigifreda/pyslam/blob/f3c7c34558245f8bb5fa9e75101ec11f024ff9b2/pyslam/slam/tracking.py#L1134-L1140) · [匹配不足时的分支](https://github.com/luigifreda/pyslam/blob/f3c7c34558245f8bb5fa9e75101ec11f024ff9b2/pyslam/slam/tracking.py#L551-L561) | 可用拉普拉斯方差标记模糊。两帧均非关键帧、至少一帧模糊且匹配不足时，可尝试用单应矩阵筛选内点。 |
+| 第三方 orbslam3-deblur | [项目说明](https://github.com/sacrover/orbslam3-deblur/blob/8164a494501b9fbed4372a5843c77f71dbb931ee/README.md#L3-L23) | 作者说明按局部模糊核筛选关键点。这是独立扩展，单列于官方实现之外。 |
+
+<a id="build"></a>
+
+## 编译与维护
+
+[主文件](main.tex)按硕士开题文献综述结构组织，含学术型封面、引言、主体和顺序编码的参考文献。主体含国内外研究现状、存在的问题与发展趋势、拟开展的研究工作和总结，标题至三级。题目用小二号黑体，一级标题用四号宋体加粗，二、三级标题用小四号宋体加粗。正文小四号宋体、单倍行距、段后 0.6 磅。系统缺少宋体或黑体时会选用思源系或 Fandol 字体，正式排版应在装有指定字体的环境中核对分页。
+
+在仓库根目录用含 `ctex` 的 TeX Live 编译，或连续执行两次 `xelatex main.tex`。文后书目已生成，无需 BibTeX。
+
+```sh
+latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+```
+
+封面个人信息留空。如需填写，可在本地新建已被 Git 忽略的 `personal.tex`，用 `\renewcommand{\studentName}{…}` 等命令设置姓名、学号、学科、题目、导师、学院和日期。其余命令名见 [main.tex](main.tex)。单独导入综述正文时可在该文件中写入 `\coverfalse`。
+
+[文献数据](literature.json)保存书目信息、研究方向、引用目的和精读问题。增删文献时同时改动数据和正文中的 `\cite{...}`，README 说明文字在[模板](tools/README.in.md)中维护。[同步脚本](tools/sync.py)使用 Python 3.9 及以上版本的标准库，按正文首次引用顺序生成 [references.tex](references.tex) 与本页两张文献表，并检查重复题名、重复 DOI、缺失条目和未引用条目。
+
+```sh
+python3 tools/sync.py
+python3 tools/sync.py --check
+python3 tools/check_tables.py
+```
+
+<a id="core"></a>
+
+## 核心文献精读表
+
+共 @@CORE@@ 篇，按建议阅读顺序排列。序号沿用[总表](#all)，第五列给出回到原文时最值得核查的问题。
+
+@@PRECISION@@
+
+[回到阅读路线](#阅读路线) · [进入总表](#all)
+
+<a id="all"></a>
+
+## 参考文献总表
+
+共 @@N@@ 篇，按正文首次引用排序。第五列说明所属领域和该文献在综述中的具体作用。[返回精读表](#core)
+
+@@ALL@@
+
+[回到阅读路线](#阅读路线) · [返回精读表](#core)

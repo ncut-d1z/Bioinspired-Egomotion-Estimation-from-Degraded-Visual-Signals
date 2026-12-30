@@ -1,0 +1,97 @@
+% !TeX program = xelatex
+% UTF-8. Use XeLaTeX twice. Source for the literature-review component only.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=none,scheme=chinese]{ctexart}
+\usepackage[margin=2.6cm,left=3cm,right=2.5cm,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array}
+\usepackage[nospace]{cite}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={基于退化视觉信号的仿生直接自运动估计},pdfsubject={硕士学位论文开题文献综述}}
+% 优先使用系统宋体与黑体。在缺少中文系统字体时使用开源字体。
+\IfFontExistsTF{SimSun}{\setCJKmainfont[AutoFakeBold=2]{SimSun}}{%
+  \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{%
+  \setCJKmainfont[AutoFakeBold=2]{FandolSong-Regular.otf}}}
+\IfFontExistsTF{SimHei}{\setCJKsansfont{SimHei}}{%
+  \IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{%
+  \setCJKsansfont{FandolHei-Regular.otf}}}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+  \IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{TeX Gyre Termes}}}
+\newcommand{\cnTitle}{基于退化视觉信号的仿生直接自运动估计}
+\newcommand{\enTitle}{Bio-Inspired Direct Egomotion Estimation from Degraded Visual Signals}
+% 公开版本默认不含个人身份信息。可在未跟踪的 personal.tex 中本地改写。
+\newcommand{\studentName}{}
+\newcommand{\studentNumber}{}
+\newcommand{\studentMajor}{}
+\newcommand{\thesisTitle}{\cnTitle}
+\newcommand{\supervisorName}{}
+\newcommand{\collegeName}{}
+\newcommand{\reviewDate}{\hspace{3em}年\hspace{2em}月\hspace{2em}日}
+\newif\ifcover
+\covertrue
+\InputIfFileExists{personal.tex}{}{}
+\linespread{1}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.6bp}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{5pt}
+\setcounter{secnumdepth}{3}
+\ctexset{
+ section={format=\raggedright\rmfamily\bfseries\zihao{4},number=\arabic{section},aftername={.\quad},beforeskip=1.0\baselineskip,afterskip=.5\baselineskip},
+ subsection={format=\raggedright\rmfamily\bfseries\zihao{-4},beforeskip=.8\baselineskip,afterskip=.5\baselineskip},
+ subsubsection={format=\raggedright\rmfamily\bfseries\zihao{-4},beforeskip=.65\baselineskip,afterskip=.5\baselineskip}}
+\renewcommand{\cite}[1]{\textsuperscript{[\citen{#1}]}}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\ifcover
+\hypersetup{pageanchor=false}\begin{titlepage}
+\centering
+\vspace*{1cm}
+{\sffamily\zihao{2} 北方工业大学\par}
+\vspace{2.0cm}
+{\sffamily\zihao{1} 硕士学位论文开题\par}
+\vspace{0.6cm}
+{\sffamily\zihao{1} 文\quad 献\quad 综\quad 述\par}
+\vfill
+{\zihao{4}\renewcommand{\arraystretch}{2.05}
+\begin{tabularx}{.92\linewidth}{@{}r@{\quad}Y@{}}
+学生姓名 & \studentName\\
+学\hspace{2em}号 & \studentNumber\\
+学\hspace{2em}科 & \studentMajor\\
+选题名称 & \thesisTitle\\
+导\hspace{2em}师 & \supervisorName\\
+学\hspace{2em}院 & \collegeName\\
+\end{tabularx}\par}
+\vfill
+{\zihao{4}成稿日期\quad\reviewDate\par}
+\vspace*{1.5cm}
+\end{titlepage}\hypersetup{pageanchor=true}
+\fi
+\pagenumbering{arabic}
+\pagestyle{plain}
+{\centering\sffamily\zihao{-2}\cnTitle\par}
+{\centering\rmfamily\zihao{-4}\enTitle\par}
+\vspace{\baselineskip}
+\section{引言}
+\input{sections/introduction}
+\section{主体部分}
+\subsection{国内外研究现状}
+\input{sections/human}
+\input{sections/biology}
+\input{sections/imaging}
+\input{sections/features}
+\input{sections/blur}
+\input{sections/geometry}
+\subsection{存在的问题与发展趋势}
+\input{sections/gaps}
+\subsection{拟开展的研究工作}
+\input{sections/proposal}
+\subsection{总结}
+\input{sections/conclusion}
+\clearpage
+\begingroup
+\zihao{5}\raggedright
+\setlength{\emergencystretch}{5em}
+\input{references}
+\endgroup
+\end{document}
