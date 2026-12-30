@@ -27,14 +27,24 @@ def check_terminology(path, text):
     rules = (
         (r'法\s*向\s*流', '请使用“法向光流”全称'),
         (r'视\s*流', '请统一使用“光流”'),
-        (r'运\s*动\s*场(?!景)', '请按语境使用“光流场”或“位移场”'),
+        (r'几\s*何\s*光\s*流\s*场', '描述场景点投影速度分布时请使用“运动场”'),
     )
     for pattern, advice in rules:
         if re.search(pattern, text):
             raise ValueError(f'{path} {advice}')
-    # Preserve the original spelling in bibliographic titles.
-    if path.endswith('.tex') and path != 'references.tex' and re.search(r'\boptical\s+flow\b', text, re.I):
-        raise ValueError(f'{path} 正文请统一使用 optic flow')
+    # Check bilingual labels in both formats, preserving titles and quoted usage.
+    labels = {'法向光流': 'normal flow', '运动场': 'motion field',
+              '光流场': 'flow field', '光流': 'optic flow'}
+    pattern = r'(' + '|'.join(labels) + r')\s*[（(]([a-zA-Z\s]+)[）)]'
+    for cn, label in re.findall(pattern, text):
+        if ' '.join(label.split()).lower() != labels[cn]:
+            raise ValueError(f'{path} “{cn}”的英文请使用 {labels[cn]}')
+    if path.endswith('.tex') and path != 'references.tex':
+        for pattern, term in ((r'\bnormal\s+optic(?:al)?\s+flows?\b', 'normal flow'),
+                              (r'\boptic(?:al)?\s+flow\s+fields?\b', 'flow field'),
+                              (r'\boptical\s+flow\b', 'optic flow')):
+            if re.search(pattern, text, re.I):
+                raise ValueError(f'{path} 正文请统一使用 {term}')
 
 
 def cited():

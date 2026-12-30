@@ -1,23 +1,27 @@
 \reviewtopic{从二维光流场到相机运动参数}
 
-曝光模型决定能从图像中提取什么运动观测。给定这些观测，还需判断它们对旋转和平移分别提供了多少约束。对静态场景，几何光流场中的平移分量与深度有关，旋转分量与深度无关。Koenderink 和 van Doorn 从运动视差受扰动时可恢复的信息入手，Heeger 和 Jepson 则利用子空间约束降低联合求解的维度\cite{g02,g20}。Ma 等将像速度与像点组成测量矩阵，从微分本质矩阵的代数结构恢复运动；Jaegle 等针对含异常向量的单目连续运动估计，考察不同候选运动下的残差分布\cite{g03,g04}。这些方法使不同的光流前端可以共用一个几何后端，便于区分误差来自图像配准还是运动分解。
+曝光模型决定能从图像中提取什么运动观测。给定这些观测，还需判断它们对旋转和平移分别提供了多少约束。对静态场景，运动场中的平移分量与深度有关，旋转分量与深度无关。Koenderink 和 van Doorn 从运动视差受扰动时可恢复的信息入手，Heeger 和 Jepson 则利用子空间约束降低联合求解的维度\cite{g02,g20}。Ma 等将像速度与像点组成测量矩阵，从微分本质矩阵的代数结构恢复运动；Jaegle 等针对含异常向量的单目连续运动估计，考察不同候选运动下的残差分布\cite{g03,g04}。这些方法使不同的光流前端可以共用一个几何后端，便于区分误差来自图像配准还是运动分解。
 
-令相机坐标系中静止场景点满足 $\dot{\mathbf P}=-\mathbf v-\boldsymbol\omega\times\mathbf P$。在归一化像平面上取 $x=X/Z,\ y=Y/Z$。相机速度为 $\mathbf v$、$\boldsymbol\omega$，平移非零时令 $\mathbf d=\mathbf v/\|\mathbf v\|$ 和 $\mu_i=\|\mathbf v\|/Z_i$。对投影坐标求时间导数，得到几何光流场
+令相机坐标系中静止场景点满足 $\dot{\mathbf P}=-\mathbf v-\boldsymbol\omega\times\mathbf P$。在归一化像平面上取 $x=X/Z,\ y=Y/Z$。相机速度为 $\mathbf v$、$\boldsymbol\omega$，平移非零时令 $\mathbf d=\mathbf v/\|\mathbf v\|$ 和 $\mu_i=\|\mathbf v\|/Z_i$。对投影坐标求时间导数，得到运动场
 \begin{equation}
  \mathbf u_i=A_i\boldsymbol\omega+\mu_i C_i\mathbf d,\quad
  A_i=\begin{bmatrix}xy&-(1+x^2)&y\\1+y^2&-xy&-x\end{bmatrix},\quad
  C_i=\begin{bmatrix}-1&0&x\\0&-1&y\end{bmatrix}.
  \label{eq:field}
 \end{equation}
-式中右端的 $x,y$ 均取第 $i$ 个观测位置。相机线速度和深度同时乘以同一正数不改变 $\mu_i$，故不能据此恢复度量尺度。式~\eqref{eq:field} 的左端是几何预测。与从图像估计的光流 $\widehat{\mathbf u}_i$ 比较时，应统一坐标系和时间单位。若前端给出帧间像素位移，可先用内参把对应点转换到归一化像平面，再将坐标差除以帧间隔。所得为区间平均速度，只有在区间内速度变化足够小时才近似瞬时速度。
+式中右端的 $x,y$ 均取第 $i$ 个观测位置。相机线速度和深度同时乘以同一正数不改变 $\mu_i$，故不能据此恢复度量尺度。式~\eqref{eq:field} 的左端是场景点的投影速度。
 
-若二维光流估计能近似表示几何光流场，且 $C_i\mathbf d\ne0$，则沿垂直于 $C_i\mathbf d$ 的方向投影可以消去 $\mu_i$，每点通常保留一个标量约束。投影没有消除噪声。Simoncelli 等用分布表示光流的不确定性，Fermüller 等说明导数中的噪声可以带来系统偏差，MacLean 则分析了子空间估计的平移方向向光轴偏移的问题\cite{g05,g25,g23}。这给比较仿生方法和几何方法提出了共同标准。即使各局部速度的均值接近真值，非线性归一化、选择观测和求最小特征向量等步骤仍可能改变最终方向的均值。
+比较不同文献时，须先核对光流向量的定义。Fermüller 和 Aloimonos 在同一篇论文中交替使用 optic 和 optical 修饰光流场\cite{g24}。Ma 等将球面像点对时间的导数称为光流\cite{g03}，所指的是运动场中的速度。Horn 和 Schunck 讨论的则是亮度图案的表观速度\cite{f29}。
+
+将 $\mathbf u_i$ 与从图像估计的光流 $\widehat{\mathbf u}_i$ 比较时，应统一坐标系和时间单位。若前端给出帧间像素位移，可先用内参把对应点转换到归一化像平面，再将坐标差除以帧间隔。所得为区间平均速度，只有在区间内速度变化足够小时才近似瞬时速度。
+
+若估计的二维光流能近似运动场，且 $C_i\mathbf d\ne0$，则沿垂直于 $C_i\mathbf d$ 的方向投影可以消去 $\mu_i$，每点通常保留一个标量约束。投影没有消除噪声。Simoncelli 等用分布表示光流的不确定性，Fermüller 等说明导数中的噪声可以带来系统偏差，MacLean 则分析了子空间估计的平移方向向光轴偏移的问题\cite{g05,g25,g23}。这给比较仿生方法和几何方法提出了共同标准。即使各局部速度的均值接近真值，非线性归一化、选择观测和求最小特征向量等步骤仍可能改变最终方向的均值。
 
 \reviewtopic{法向光流与正深度的约束强度}
 
 Horn 与 Weldon 直接从亮度导数讨论纯旋转、纯平移和已知旋转等情形，Horn 随后概括了无需点对应的思路\cite{g19,g01}。Fermüller 和 Aloimonos 用法向光流逐步缩小可行运动集合；Hui 和 Chung 从法向光流构造运动和形状约束；Barranco 等把正深度相容性写入非线性目标，再借结构估计精化运动\cite{g24,g14,g16}。这条发展路线保留了局部亮度直接支持的投影分量，也把缺少的切向信息留给全局模型处理。
 
-在归一化像平面上，令 $\mathbf g_i=\nabla B_i\ne0$，$\mathbf n_i=\mathbf g_i/\|\mathbf g_i\|$。法向光流的几何预测为 $\mathbf n_i^\mathsf T\mathbf u_i$，由亮度导数得到的有符号估计值为 $\widehat v_{\mathrm n,i}=-\partial_t B_i/\|\mathbf g_i\|$。两者相等的条件是亮度沿几何光流场保持恒常\cite{f29}。式~\eqref{eq:gauss} 给出了时变失焦破坏这一条件的例子。以下先在亮度恒常的理想模型下分析几何约束。记
+在归一化像平面上，令 $\mathbf g_i=\nabla B_i\ne0$，$\mathbf n_i=\mathbf g_i/\|\mathbf g_i\|$。法向光流的几何预测为 $\mathbf n_i^\mathsf T\mathbf u_i$，由亮度导数得到的有符号估计值为 $\widehat v_{\mathrm n,i}=-\partial_t B_i/\|\mathbf g_i\|$。两者相等的条件是亮度沿场景点的投影轨迹保持恒常\cite{f29}。式~\eqref{eq:gauss} 给出了时变失焦破坏这一条件的例子。以下先在亮度恒常的理想模型下分析几何约束。记
 \begin{equation}
  a_i=\partial_t B_i+\mathbf g_i^\mathsf T A_i\boldsymbol\omega,\qquad
  b_i=\mathbf g_i^\mathsf T C_i\mathbf d .

@@ -53,7 +53,7 @@
  \midrule
  $k,t_k,B_k,\kappa$ & 帧序号、参考时刻、观测图像及条纹角空间频率。$\kappa$ 的单位为弧度每单位空间距离。\\
  $\mathbf x,\ x_q,\ \xi,\ \sigma$ & 成像模型使用连续像素坐标。阶跃边缘例中的横坐标 $x$、等灰度位置、边缘中心和扩散宽度均以像素计。\\
- $(x,y),\ \mathbf u_i,\ \widehat{\mathbf u}_i$ & 几何模型中 $(x,y)=(X/Z,Y/Z)$ 为归一化像平面坐标。$\mathbf u_i$ 是几何光流场在该处的瞬时速度，$\widehat{\mathbf u}_i$ 是同一坐标系和时间单位下的光流估计。\\
+ $(x,y),\ \mathbf u_i,\ \widehat{\mathbf u}_i$ & 几何模型中 $(x,y)=(X/Z,Y/Z)$ 为归一化像平面坐标。$\mathbf u_i$ 是运动场在该处的投影速度，$\widehat{\mathbf u}_i$ 是同一坐标系和时间单位下的光流估计。\\
  $\mathbf g_i,\ \mathbf n_i,\ \widehat v_{\mathrm n,i}$ & 图像亮度梯度、沿亮度增加方向的单位法向量及法向光流的有符号估计值。后两者要求 $\mathbf g_i\ne0$。\\
  $\boldsymbol\omega,\mathbf v,\mathbf d,\mu_i$ & 相机角速度、线速度、单位平移方向及尺度化逆深度 $\|\mathbf v\|/Z_i$。以秒为时间单位时，$\mu_i$ 的单位为 $\mathrm{s}^{-1}$。\\
  $R,\mathbf d$ & 帧对评测中 $R$ 表示相对旋转，沿用 $\mathbf d$ 表示相机中心有限位移的单位方向。曲线运动时该方向可与瞬时速度方向不同。\\
