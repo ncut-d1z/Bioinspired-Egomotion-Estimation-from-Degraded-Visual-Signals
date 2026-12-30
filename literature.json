@@ -477,7 +477,7 @@
     "pdf": "https://arxiv.org/pdf/1511.00096",
     "url": "https://doi.org/10.1109/jproc.2014.2346763",
     "note": "仿生运动估计综述。沿生物运动检测模型、集成电路和异步传感器三条线索梳理局部观测的来源。",
-    "core": "阅读预印本第 IV 节图 5 和硬件比较表，沿文献 24、31、35、45、77 回溯模型、实验与器件原作。",
+    "core": "阅读预印本第 IV 节图 5 和硬件比较表，沿该预印本的参考文献 24、31、35、36、45、77 回溯模型、实验与器件原作。",
     "kind": "J",
     "pdf_status": "signature"
   },
@@ -1557,11 +1557,13 @@
     "details": "2608.27181",
     "doi": "10.48550/arXiv.2608.27181",
     "pdf": "https://arxiv.org/pdf/2608.27181",
-    "url": "https://doi.org/10.48550/arXiv.2608.27181",
+    "url": "https://arxiv.org/abs/2608.27181v1",
     "note": "比较自监督与清晰帧检测器监督对模糊特征的影响，追踪重复性到相对位姿的评价。",
     "core": "",
     "kind": "EB/OL",
-    "pdf_status": "signature"
+    "pdf_status": "signature",
+    "version": "v1",
+    "version_date": "2026-08-27"
   },
   {
     "key": "d01",
@@ -1590,7 +1592,7 @@
     "doi": "10.1016/j.imavis.2003.08.003",
     "url": "https://doi.org/10.1016/j.imavis.2003.08.003",
     "pdf": "",
-    "note": "用两幅图像的导数联合约束失焦差和空间位移，解释为何需要区分图像位移与散焦变化。",
+    "note": "用两幅图像的导数联合约束失焦差和空间位移，解释为何需要区分图像位移与失焦变化。",
     "core": "",
     "kind": "J",
     "access_label": "出版页",
@@ -2016,8 +2018,8 @@
     "doi": "10.1145/3653946.3653970",
     "url": "https://doi.org/10.1145/3653946.3653970",
     "pdf": "https://vbn.aau.dk/ws/portalfiles/portal/770410304/3653946.3653970.pdf",
-    "note": "用 EuRoC 的分组对照拆开去模糊与重选像素的效应，检验均值改善能否逐序列成立。",
-    "core": "重读表 1 的逐序列消融，分离输入复原与采样权重的贡献。",
+    "note": "按 EuRoC 序列配对比较输入复原与两种采样权重的增量收益，并检查两因素交互能否辨识。",
+    "core": "核算表 1 的逐序列差值，比较均值与中位数，检查 V21 的贡献及缺失的原图重采样组。",
     "kind": "C",
     "pdf_status": "signature"
   },
@@ -2195,7 +2197,7 @@
     "url": "https://doi.org/10.1109/ICCV51701.2025.00016",
     "pdf": "https://arxiv.org/pdf/2503.17358",
     "note": "从单帧拖影估计曝光内运动场和深度，结合邻帧消除方向歧义，揭示单帧有符号速度的限制。",
-    "core": "将第 4.3 节的邻帧定号与单帧速度预测分开，辨别单帧证据的极限。",
+    "core": "核对第 4.3 节如何用前后两帧联合定号，区分单帧运动场预测与三帧方向判定。",
     "kind": "C",
     "pdf_status": "signature"
   },
@@ -2922,7 +2924,7 @@
     "pdf": "https://arxiv.org/pdf/1805.06641",
     "url": "https://doi.org/10.1016/j.patcog.2020.107759",
     "note": "正深度与法向流。用分段约束和结构细化解释省略光流插值后仍需面对的可辨识性问题。",
-    "core": "先读正深度代价，再单独审查引入三维结构后的精化，避免把两阶段收益归给第一阶段。",
+    "core": "检查正深度相容性、结构细化和 KITTI 帧插值三个环节，区分各环节对运动恢复的贡献。",
     "details": "113, 107759",
     "kind": "J",
     "pdf_status": "signature"
@@ -2937,11 +2939,12 @@
     "doi": "10.1016/j.cviu.2026.105008",
     "pdf": "https://www.sciencedirect.com/science/article/pii/S1077314226003759/pdfft?md5=cfe61046c415056ec78bfadb2afd9380&pid=1-s2.0-S1077314226003759-main.pdf",
     "url": "https://doi.org/10.1016/j.cviu.2026.105008",
-    "note": "事件惯性运动估计。对照正深度、平面和共点约束，辨析低频惯性先验所增加的信息。 正式卷期为 2027 年 1 月，2026 年已有在线全文。",
+    "note": "事件惯性运动估计。辨析正深度、共点和局部平面约束以及周期性惯性先验所增加的信息。2026 年 11 月 18 日在线，编入 2027 年 1 月卷。",
     "core": "",
     "details": "274, 105008",
     "kind": "J",
-    "pdf_status": "entry"
+    "pdf_status": "entry",
+    "online_date": "2026-11-18"
   },
   {
     "key": "g19",
@@ -3065,7 +3068,7 @@
     "doi": "10.16383/j.aas.2015.c120936",
     "pdf": "https://www.aas.net.cn/cn/article/pdf/preview/10.16383/j.aas.2015.c120936.pdf",
     "url": "https://www.aas.net.cn/cn/article/doi/10.16383/j.aas.2015.c120936",
-    "note": "国内仿生导航。比较运动增量的路径积分与视流匹配校正所需的环境记忆。",
+    "note": "仿生导航。比较运动增量的路径积分与视流匹配校正所需的环境记忆。",
     "core": "",
     "details": "41(6), 1102–1112",
     "kind": "J",
@@ -3132,12 +3135,14 @@
     "year": 2025,
     "doi": "10.48550/arXiv.2502.11955",
     "pdf": "https://arxiv.org/pdf/2502.11955",
-    "url": "https://arxiv.org/abs/2502.11955",
+    "url": "https://arxiv.org/abs/2502.11955v4",
     "note": "模块化 SLAM 平台。提供替换前端的实现背景，模糊补救分支另据源码核对。",
     "core": "",
     "details": "2502.11955",
     "kind": "EB/OL",
-    "pdf_status": "signature"
+    "pdf_status": "signature",
+    "version": "v4",
+    "version_date": "2026-11-29"
   },
   {
     "key": "g31",
@@ -3164,12 +3169,14 @@
     "year": 2021,
     "doi": "10.48550/arXiv.2102.01026",
     "pdf": "https://arxiv.org/pdf/2102.01026",
-    "url": "https://arxiv.org/abs/2102.01026",
+    "url": "https://arxiv.org/abs/2102.01026v2",
     "note": "空间变化模糊。说明如何用基核及逐像素权重得到局部 PSF，对照按核扩展范围筛除关键点的实现。",
     "core": "",
     "details": "2102.01026",
     "kind": "EB/OL",
-    "pdf_status": "signature"
+    "pdf_status": "signature",
+    "version": "v2",
+    "version_date": "2021-04-26"
   },
   {
     "key": "h29",

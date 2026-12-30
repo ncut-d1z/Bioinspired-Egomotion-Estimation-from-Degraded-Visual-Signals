@@ -1,0 +1,61 @@
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[
+   x=.335\linewidth,y=1cm,
+   box/.style={draw=black!57,rounded corners=1.5pt,line width=.55pt,
+     text width=.278\linewidth,align=center,inner xsep=3pt,inner ysep=5pt,
+     minimum height=12mm,font=\small},
+   signal/.style={box,fill=blue!5,draw=blue!45!black},
+   evidence/.style={box,fill=teal!7,draw=teal!55!black},
+   readout/.style={box,fill=black!4},
+   pass/.style={-{Stealth[length=2mm]},line width=.65pt,draw=black!78},
+   guide/.style={pass,dashed,draw=teal!55!black}]
+  \node[evidence] (human) at (0,0) {\textbf{人类感知}\\航向、时序与线索权重};
+  \node[signal] (camera) at (1,0) {\textbf{标定单目成像}\\失焦、曝光积分与噪声};
+  \node[evidence] (insect) at (2,0) {\textbf{昆虫视觉}\\延迟相关与宽场汇聚};
+  \node[signal] (raw) at (1,-1.8) {\textbf{退化帧对}\\保留原始时空变化};
+  \node[signal] (restore) at (0,-1.8) {\textbf{复原或模糊均衡}\\估计清晰帧或共同核};
+  \node[signal] (local) at (2,-1.8) {\textbf{局部方向响应}\\频带选择与速度标定};
+  \node[readout] (corr) at (0,-3.65) {\textbf{二维运动观测}\\稀疏对应或稠密光流};
+  \node[readout] (photo) at (1,-3.65) {\textbf{直接光度比较}\\显式建模曝光内轨迹};
+  \node[readout] (grad) at (2,-3.65) {\textbf{法向流或方向证据}\\亮度导数或响应模板};
+  \node[readout,text width=.946\linewidth] (geom) at (1,-5.5)
+    {\textbf{相机运动与场景约束}\quad 投影几何、深度共享、正深度与时间一致性\\
+     核查深度或地图依赖，分离退化参数，评估可辨识性和观测相关性};
+  \node[signal,text width=.946\linewidth] (out) at (1,-7.3)
+    {\textbf{按可用信息报告结果}\quad 相对旋转与有向平移方向\quad$\vert$\quad 仅旋转\quad$\vert$\quad 拒绝输出\\
+     在相同预算下比较角误差、有效输出率与计算成本};
+  \draw[pass] (camera) -- (raw);
+  \draw[pass] (raw) -- (restore);
+  \draw[pass] (raw) -- (local);
+  \draw[guide] (insect) -- (local);
+  \draw[pass] (restore) -- (corr);
+  \draw[pass] (raw) -- (photo);
+  \draw[pass] (raw.south west) -- (corr.north east);
+  \draw[pass] (raw.south east) -- (grad.north west);
+  \draw[pass] (local) -- (grad);
+  \foreach \p in {corr,photo,grad}{\draw[pass] (\p.south) -- (\p.south |- geom.north);}
+  \draw[guide] (human.west) -- ++(-.062,0) |- (geom.west);
+  \draw[pass] (geom) -- (out);
+ \end{tikzpicture}
+ \caption{按观测依赖划分的自运动估计路线。实线表示可选择的计算路径，虚线表示生物证据启发的编码或加权策略。方向模板须经标定或用响应模型解释，不能直接代入法向流方程。}
+ \label{fig:framework}
+\end{figure}
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{成像、观测与运动参数的符号约定}
+ \label{tab:notation}
+ \renewcommand{\arraystretch}{1.13}
+ \begin{tabularx}{\linewidth}{@{}L{.27\linewidth}Y@{}}
+ \toprule
+ 符号 & 定义与单位\\
+ \midrule
+ $k,t_k,B_k,\kappa$ & 帧序号、参考时刻、观测图像及条纹角空间频率。$\kappa$ 的单位为弧度每单位空间距离。\\
+ $\mathbf x,\ x_q,\ \xi,\ \sigma$ & 成像模型使用连续像素坐标。阶跃边缘例中的横坐标 $x$、等灰度位置、边缘中心和扩散宽度均以像素计。\\
+ $(x,y),\ \mathbf u_i,\ \mathbf g_i$ & 几何模型取 $(X/Z,Y/Z)$。运动场和梯度须在同一坐标系中表示。速度以单位时间计，帧间位移还需除以帧间隔才可近似为速度。\\
+ $\boldsymbol\omega,\mathbf v,\mathbf d,\mu_i$ & 相机角速度、线速度、单位平移方向及尺度化逆深度 $\|\mathbf v\|/Z_i$。以秒为时间单位时，$\mu_i$ 的单位为 $\mathrm{s}^{-1}$。\\
+ $R,\mathbf d$ & 帧对评测中表示相对旋转与相机中心位移方向。有限位移方向可与瞬时速度方向不同。\\
+ \bottomrule
+ \end{tabularx}
+\end{table}

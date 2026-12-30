@@ -1,6 +1,7 @@
 """Generate the numbered bibliography and both README tables. Python 3.9+."""
 import argparse
 import collections
+from datetime import date
 import json
 import re
 import sys
@@ -16,7 +17,8 @@ GROUPS = {
     'enhance': '增强、去模糊与定位', 'geometry': '自运动几何与法向流',
     'systems': '导航、里程计与系统实现', 'statistics': '统计误差与评测基准',
 }
-YEAR = 2026
+CUTOFF = date(2026, 12, 30)
+YEAR = CUTOFF.year
 COLS = ('序号', '论文标题', '作者', '期刊/会议/出版社', '引用论文的目的', 'DOI', 'PDF 下载链接')
 
 
@@ -29,6 +31,12 @@ def cited():
         raise ValueError('不使用四级标题或隐式引用')
     keys = [k.strip() for group in re.findall(r'\\cite\{([^}]+)\}', plain)
             for k in group.split(',')]
+    if re.search(r'法向光流|散焦|离焦|\\hline\b', plain):
+        raise ValueError('检查正文中的术语和三线表')
+    labels = re.findall(r'\\label\{([^}]+)\}', plain)
+    refs = set(re.findall(r'\\(?:eq)?ref\{([^}]+)\}', plain))
+    if len(labels) != len(set(labels)) or refs.difference(labels):
+        raise ValueError(f'标签重复或交叉引用未定义 {refs.difference(labels)}')
     return list(dict.fromkeys(keys)), len(re.findall(r'[\u4e00-\u9fff]', plain))
 
 
@@ -56,6 +64,11 @@ def validate(rows, keys):
             url = urlparse(row[field])
             if url.scheme != 'https' or not url.netloc or re.search(r'\s', row[field]):
                 raise ValueError(f'{k} 无效 URL {row[field]}')
+        if row['kind'] == 'EB/OL':
+            if not re.fullmatch(r'v[1-9][0-9]*', row['version']) or date.fromisoformat(row['version_date']) > CUTOFF:
+                raise ValueError(f'{k} 预印本版本或日期无效')
+        if row['year'] > YEAR and (not row.get('online_date') or date.fromisoformat(row['online_date']) > CUTOFF):
+            raise ValueError(f'{k} 跨年条目需注明已核实的在线日期')
         if row['doi'] and not re.fullmatch(r'10\.\d{4,9}/\S+', row['doi']):
             raise ValueError(f'{k} DOI 格式错误')
         for field in seen:
@@ -97,18 +110,25 @@ def bibliography(rows):
         a = ', '.join(map(name, people[:3]))
         if len(people) > 3:
             a += ', 等' if re.search(r'[\u4e00-\u9fff]', a) else ', et al'
-        link = 'https://doi.org/' + r['doi'] if r['doi'] else r['url']
+        link = r['url'] if r['kind'] == 'EB/OL' or not r['doi'] else 'https://doi.org/' + r['doi']
         title = r'\href{' + link.replace('%',r'\%').replace('#',r'\#') + '}{' + tex(r['title']) + '}'
         kind = r['kind']
-        after = '// ' if kind == 'C' else '. '
         det = re.sub(r'(?<=\d)-(?=\d)', '–', r['details'])
+        venue = r['venue']
+        year = r['year']
         if kind == 'J':
             det = det.replace(', ', ': ', 1)
-        if kind == 'EB/OL':
-            det = 'arXiv:' + det if not det.startswith('arXiv') else det
-        date = str(r['year']) + ((', ' if kind == 'J' else ': ') + det if det else '')
+            imprint = f'. {venue}, {year}, {det}'
+        elif kind == 'C':
+            imprint = f'// {venue}, {year}' + (f': {det}' if det else '')
+        elif kind == 'EB/OL':
+            imprint = f". arXiv:{det}{r['version']} ({r['version_date']}) [{CUTOFF.isoformat()}]"
+        else:
+            imprint = f'. {venue}, {year}' + (f', {det}' if det else '')
+        if r.get('online_date'):
+            imprint += f". 在线发表 {r['online_date']}"
         out.append(r'\bibitem{' + r['key'] + '} ' + tex(a.rstrip('.')) + '. ' + title +
-                   f'[{kind}]' + after + tex(r['venue'] + ', ' + date) + '.')
+                   f'[{kind}]' + tex(imprint.rstrip('.')) + '.')
     return '\n'.join(out + [r'\end{thebibliography}', ''])
 
 
@@ -136,6 +156,9 @@ def table(pairs, core=False):
         else:
             pdf = '未核实直链'
         publication = f"{r['venue']}, {r['year']}" + (', '+r['details'] if r['details'] else '')
+        if r['kind'] == 'EB/OL':
+            publication = (f"arXiv:{r['details']}{r['version']}（预印本，{r['year']} 年首发，"
+                           f"所引版本 {r['version_date']}）")
         note = r['core'] if core else r['note']
         values = [str(i), link(r['title'],r['url']),clean(r['authors'].replace('; ','；')),
                   clean(publication), '**'+GROUPS[r['group']]+'**<br>'+clean(note), doi, pdf]
@@ -178,17 +201,20 @@ def readme(rows, count):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true',help='check for stale outputs without writing')
-    parser.add_argument('--aux', type=Path, help='check citation numbers against a compiled main.aux')
+    parser.add_argument('--aux', type=Path, nargs='+', help='check one or both compiled .aux files')
     args=parser.parse_args()
     data=json.loads((ROOT/'literature.json').read_text(encoding='utf-8'))
     keys, count=cited()
     validate(data,keys)
     by_key={r['key']:r for r in data}
     rows=[by_key[k] for k in keys]
-    if args.aux:
-        compiled = re.findall(r'\\bibcite\{(\w+)\}\{(\d+)\}', args.aux.read_text(encoding='utf-8'))
-        if compiled != [(k,str(i)) for i,k in enumerate(keys,1)]:
-            sys.exit('编译结果的引用编号与正文顺序不符，请重新生成书目并编译')
+    for aux in args.aux or []:
+        content = aux.read_text(encoding='utf-8')
+        compiled = re.findall(r'\\bibcite\{(\w+)\}\{(\d+)\}', content)
+        groups = re.findall(r'\\citation\{([^}]+)\}', content)
+        order = list(dict.fromkeys(k.strip() for group in groups for k in group.split(',')))
+        if compiled != [(k,str(i)) for i,k in enumerate(keys,1)] or order != keys:
+            sys.exit(f'{aux} 的引用顺序、编号或覆盖范围不符，请重新生成书目并编译')
     files={'references.tex':bibliography(rows), 'README.md':readme(rows,count)}
     for core, section in [(True, 'core'), (False, 'all')]:
         block = files['README.md'].split(f'<a id="{section}"></a>',1)[1].split('<a id=',1)[0]

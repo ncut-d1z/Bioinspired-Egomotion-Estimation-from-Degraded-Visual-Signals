@@ -1,11 +1,17 @@
 % !TeX program = xelatex
-% UTF-8. Use XeLaTeX twice. Source for the literature-review component only.
+% 投稿版入口。学术型硕士开题综述由 opening.tex 选择同一份正文。
+\newif\ifproposal
+\ifdefined\OpeningReview\proposaltrue\else\proposalfalse\fi
 \documentclass[UTF8,a4paper,zihao=-4,fontset=none,scheme=chinese]{ctexart}
 \usepackage[margin=2.6cm,left=3cm,right=2.5cm,footskip=14mm]{geometry}
 \usepackage{amsmath,amssymb,booktabs,tabularx,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage[nospace]{cite}
 \usepackage[hidelinks,unicode]{hyperref}
-\hypersetup{pdftitle={基于退化视觉信号的仿生直接自运动估计},pdfsubject={硕士学位论文开题文献综述}}
+\hypersetup{pdftitle={基于退化视觉信号的仿生直接自运动估计},
+ pdfsubject={生物视觉与单目自运动估计综述},
+ pdfkeywords={自运动估计，仿生视觉，法向流，失焦，运动模糊，可辨识性}}
 % 优先使用系统宋体与黑体。在缺少中文系统字体时使用开源字体。
 \IfFontExistsTF{SimSun}{\setCJKmainfont[AutoFakeBold=2]{SimSun}}{%
   \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{%
@@ -13,6 +19,9 @@
 \IfFontExistsTF{SimHei}{\setCJKsansfont{SimHei}}{%
   \IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{%
   \setCJKsansfont{FandolHei-Regular.otf}}}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{%
+  \IfFontExistsTF{Noto Sans CJK SC}{\setCJKmonofont{Noto Sans CJK SC}}{%
+  \setCJKmonofont{FandolFang-Regular.otf}}}
 \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
   \IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{TeX Gyre Termes}}}
 \newcommand{\cnTitle}{基于退化视觉信号的仿生直接自运动估计}
@@ -26,8 +35,8 @@
 \newcommand{\collegeName}{}
 \newcommand{\reviewDate}{\hspace{3em}年\hspace{2em}月\hspace{2em}日}
 \newif\ifcover
-\covertrue
-\InputIfFileExists{personal.tex}{}{}
+\ifproposal\covertrue\else\coverfalse\fi
+\ifproposal\InputIfFileExists{personal.tex}{}{}\fi
 \linespread{1}
 \setlength{\parindent}{2em}
 \setlength{\parskip}{0.6bp}
@@ -39,7 +48,17 @@
  section={format=\raggedright\rmfamily\bfseries\zihao{4},number=\arabic{section},aftername={.\quad},beforeskip=1.0\baselineskip,afterskip=.5\baselineskip},
  subsection={format=\raggedright\rmfamily\bfseries\zihao{-4},beforeskip=.8\baselineskip,afterskip=.5\baselineskip},
  subsubsection={format=\raggedright\rmfamily\bfseries\zihao{-4},beforeskip=.65\baselineskip,afterskip=.5\baselineskip}}
-\renewcommand{\cite}[1]{\textsuperscript{[\citen{#1}]}}
+% 保持正文 \cite 的语义。投稿版沿用 cite 宏包的行内数字样式。
+\ifproposal
+  \newcommand{\reviewtopic}{\subsubsection}
+  \renewcommand{\cite}[1]{\textsuperscript{[\citen{#1}]}}
+\else
+  \newcommand{\reviewtopic}{\subsection}
+  \ctexset{section={format=\raggedright\sffamily\bfseries\zihao{-3}},
+           subsection={format=\raggedright\sffamily\bfseries\zihao{4}}}
+\fi
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}p{#1}}
 
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \begin{document}
@@ -72,21 +91,42 @@
 {\centering\sffamily\zihao{-2}\cnTitle\par}
 {\centering\rmfamily\zihao{-4}\enTitle\par}
 \vspace{\baselineskip}
+\ifproposal\else
+\input{sections/abstract}
+\fi
 \section{引言}
 \input{sections/introduction}
+\input{sections/framework}
+
+\ifproposal
 \section{主体部分}
 \subsection{国内外研究现状}
+\else
+\section{生物视觉中的退化鲁棒运动感知机制}
+\fi
 \input{sections/human}
 \input{sections/biology}
+
+\ifproposal\else\section{成像退化与视觉运动观测的失效机制}\fi
 \input{sections/imaging}
 \input{sections/features}
+
+\ifproposal\else\section{模糊建模、图像复原与视觉里程计}\fi
 \input{sections/blur}
+
+\ifproposal\else\section{直接自运动估计的几何约束与可辨识性}\fi
 \input{sections/geometry}
+\input{sections/comparison}
+
+\ifproposal
 \subsection{存在的问题与发展趋势}
+\else
+\section{研究缺口、未来方向与统一评测协议}
+\fi
 \input{sections/gaps}
-\subsection{拟开展的研究工作}
+\ifproposal\subsection{拟开展的研究工作}\fi
 \input{sections/proposal}
-\subsection{总结}
+\ifproposal\subsection{总结}\else\section{总结与展望}\fi
 \input{sections/conclusion}
 \clearpage
 \begingroup
