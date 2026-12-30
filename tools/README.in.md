@@ -1,6 +1,6 @@
-# 基于退化视觉信号的仿生直接自运动估计
+# @@TITLE@@
 
-*Bio-Inspired Direct Egomotion Estimation from Degraded Visual Signals*
+*@@ENGLISH@@*
 
 [投稿版](main.tex) · [开题版](opening.tex) · [中英文摘要](sections/abstract.tex) · [分类框架图](sections/framework.tex) · [方法对照表](sections/comparison.tex) · [核心文献精读表](#core) · [参考文献总表](#all) · [源码核查](#code) · [编译与维护](#build)
 
@@ -9,9 +9,9 @@
 ## 两个版本
 
 - **[投稿版](main.tex)** 以中英文结构化摘要和关键词开篇，共七节。正文内含两幅矢量图和七张三线表，公开实现的证据链接直接写入论文。采用通用中文单栏综述体例，未指定投稿期刊或会议。
-- **[开题版](opening.tex)** 保留学术型硕士封面、引言和主体结构。两个入口共享正文、图表与文后书目，独立控制层级和引文样式。
+- **[开题版](opening.tex)** 保留学术型硕士封面、引言和主体结构。两个入口共享正文、图表与文后书目，分别控制层级、引文样式与研究方案的语气。
 
-[全篇框架图与符号表](sections/framework.tex)区分生物启发、成像退化与几何求解。[代表性方法对照表](sections/comparison.tex)记录输入模态、退化条件、清晰复原、稠密流、时间窗、地图和运动自由度。完整二维速度与稠密覆盖是两个维度。稀疏 LK 也可以提供每点的二维位移。
+[全篇框架图与符号表](sections/framework.tex)区分生物启发、成像退化与几何求解。[代表性方法对照表](sections/comparison.tex)记录输入模态、退化或假设、清晰复原、稠密流、时间窗、地图和运动自由度。完整二维速度与稠密覆盖是两个维度。稀疏 LK 也可以提供每点的二维位移。
 
 ## 阅读路线
 
@@ -24,7 +24,7 @@
 | 只保留沿梯度方向的速度，正深度能否保证解唯一？哪些场景只能输出旋转？ | [运动几何](sections/geometry.tex) · [研究缺口](sections/gaps.tex) | 文献 @@ref:g19@@、@@ref:g03@@、@@ref:g14@@、@@ref:g16@@、@@ref:g22@@ |
 | 如何在相同帧对上比较精度、有效输出率与计算成本？ | [统一评测协议](sections/proposal.tex) · [总结](sections/conclusion.tex) | 文献 @@ref:g25@@、@@ref:g31@@ |
 
-**建议从 Orchard 与 Etienne-Cummings 的 [Bioinspired Visual Motion Estimation](https://doi.org/10.1109/JPROC.2014.2346763) 开始。** [作者预印本](https://arxiv.org/pdf/1511.00096)第 IV 节图 5 并列了延迟相关、方向抑制与时空能量模型，表 I 便于追溯传感器实现。阅读时先记录每种检测器实际输出的量，再读文献 @@ref:b13@@ 的神经群体解码和文献 @@ref:b36@@ 的匹配滤波。局部方向选择性与单目相机五自由度恢复之间，还要检验跨视场汇聚、深度约束和退化下的可辨识性。
+**建议从 Orchard 与 Etienne-Cummings 的 [Bioinspired Visual Motion Estimation](https://doi.org/10.1109/JPROC.2014.2346763) 开始。** 这篇综述比较了延迟相关、方向抑制与时空能量模型，并追溯了相应的传感器实现（[开放稿](https://arxiv.org/pdf/1511.00096)）。阅读时先记录每种检测器实际输出的量，再读文献 @@ref:b13@@ 的神经群体解码和文献 @@ref:b36@@ 的匹配滤波。局部方向选择性与单目相机五自由度恢复之间，还要检验跨视场汇聚、深度约束和退化下的可辨识性。
 
 ## 文献范围与证据
 
@@ -86,7 +86,7 @@
 
 ## 编译与维护
 
-在仓库根目录使用含 `ctex`、`pgf`（TikZ）、`booktabs`、`tabularx` 和 `cite` 的 TeX Live 编译。文后书目已生成，无需 BibTeX。以下命令分别生成投稿版和开题版。
+在仓库根目录使用含 `ctex`、`pgf`（TikZ）、`booktabs`、`tabularx`、`amsthm`、`placeins` 和 `cite` 的 TeX Live 编译。文后书目已生成，无需 BibTeX。以下命令分别生成投稿版和开题版。
 
 ```sh
 latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
@@ -95,11 +95,11 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error opening.tex
 
 也可以用 `tectonic --keep-intermediates main.tex` 和 `tectonic --keep-intermediates opening.tex`。首次运行可能下载宏包。两版各自生成同名的 PDF 和辅助文件。缺少宋体或黑体时会选用 Noto CJK 或 Fandol 字体，分页可能改变。
 
-投稿版使用行内顺序编码，开题版使用上标顺序编码。书目采用中文数值引文体例，按文献类型区分期刊、会议、报告、学位论文及预印本。标题可点击。选定目标刊会后，可在 [main.tex](main.tex) 的导言区调整引用外观，在 [书目生成函数](tools/sync.py) 调整著录标点，无需修改正文引用键。
+中英文标题在 [main.tex](main.tex) 中统一设置。脚本从正文入口读取标题并更新本页，PDF 元数据与正文共用中文标题和关键词。投稿版使用行内顺序编码，开题版使用上标顺序编码。书目采用中文数值引文体例，按文献类型区分期刊、会议、报告、学位论文及预印本。标题可点击。选定目标刊会后，可在 [main.tex](main.tex) 的导言区调整引用外观，在 [书目生成函数](tools/sync.py) 调整著录标点，无需修改正文引用键。
 
 开题版保留小二号黑体题目、四号宋体加粗一级标题、小四号宋体加粗二三级标题和小四号宋体单倍行距正文。封面字段留空。可在 Git 已忽略的 `personal.tex` 中用 `\renewcommand{\studentName}{…}` 等命令设置个人信息，或写入 `\coverfalse` 隐藏封面。投稿版不读取该文件。
 
-[文献数据](literature.json)保存书目信息、研究方向、引用目的和精读问题。增删文献时同时改动数据和正文中的 `\cite{...}`，README 说明文字在[模板](tools/README.in.md)中维护。[同步脚本](tools/sync.py)使用 Python 3.9 及以上版本的标准库，按正文首次引用顺序生成 [references.tex](references.tex) 与本页两张文献表，并检查重复题名、重复 DOI、缺失条目和未引用条目。
+[文献数据](literature.json)保存书目信息、研究方向、引用目的和精读问题。增删文献时同时改动数据和正文中的 `\cite{...}`，README 说明文字在[模板](tools/README.in.md)中维护。[同步脚本](tools/sync.py)使用 Python 3.9 及以上版本的标准库，按正文首次引用顺序生成 [references.tex](references.tex) 与本页两张文献表，并检查重复题名、重复 DOI、缺失条目、未引用条目及正文中缺少引用的图表。
 
 ```sh
 python3 tools/sync.py

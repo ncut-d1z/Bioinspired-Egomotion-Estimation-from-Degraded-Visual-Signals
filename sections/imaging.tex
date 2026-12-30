@@ -35,7 +35,7 @@
 \end{equation}
 静止边缘附近，若 $\dot s\ne0$ 且 $\Delta B\ne0$，就会出现非零的时间导数。假定窗口内各像素共享二维平移速度和方差变化率，将式~\eqref{eq:gauss} 按像素叠加。在无噪声且模型成立时，三个未知量有唯一解的充要条件是两列空间梯度与一列拉普拉斯响应线性无关。实际估计还需考察三列是否接近线性相关。这一判据依赖高斯失焦模型，无法涵盖真实圆孔径的所有响应，也未包含非匀速拖影和遮挡。
 
-以一条竖直阶跃边缘为例，沿边缘切向的平移始终不可见，但法向平移仍有可能与失焦变化分离。设两侧亮度稳定、已知并归一化为左侧零、右侧一，$\xi(t)$ 为边缘位置，$\sigma(t)=\sqrt{s(t)}>0$，$\Phi$ 为标准正态分布函数。模糊后的亮度为 $B(x,t)=\Phi((x-\xi)/\sigma)$。对固定灰度 $0<q<1$，其等灰度线位置和速度满足
+以一条竖直阶跃边缘为例，沿边缘切向的平移始终不可见，但法向平移仍有可能与失焦变化分离。这里沿垂直于边缘的方向取一维坐标 $x$，向右为正，单位为像素。后文投影几何中的 $x=X/Z$ 则是归一化像平面上的横坐标。设边缘两侧亮度稳定、已知并归一化为左侧零、右侧一，$\xi(t)$ 为边缘位置，$\sigma(t)=\sqrt{s(t)}>0$，$\Phi$ 为标准正态分布函数。模糊后的亮度为 $B(x,t)=\Phi((x-\xi)/\sigma)$。对固定灰度 $0<q<1$，其等灰度线位置和速度满足
 \begin{equation}
  x_q=\xi+\sigma\Phi^{-1}(q),\qquad
  \dot x_q=\dot\xi+\frac{\dot\sigma}{\sigma}(x_q-\xi).
@@ -43,35 +43,54 @@
 \end{equation}
 图~\ref{fig:step} 中，边缘右移一个像素和边缘静止而失焦宽度加倍，都使 $q=\Phi(1)$ 的等灰度线向右移动一个像素。一般地，若位置与宽度均未知，一条 $q\ne1/2$ 的等灰度线只能确定 $\xi$ 与 $\sigma$ 的一个线性组合。中值线 $x_{1/2}=\xi$ 可单独确定边缘位置，却不提供宽度信息。
 
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[
+   x=.116\linewidth,y=.94cm,font=\small,
+   rule/.style={draw=black!57,line width=.55pt},
+   guide/.style={draw=black!38,line width=.45pt,dash pattern=on 2pt off 2pt},
+   marker/.style={inner sep=0pt,outer sep=0pt,minimum size=7.6pt,line width=.65pt},
+   low/.style={marker,circle,draw=blue!45!black,fill=white},
+   mid/.style={marker,circle,draw=black!78,fill=black!78},
+   high/.style={marker,rectangle,draw=teal!55!black,fill=white}]
+  \path[fill=black!4,rounded corners=1.5pt] (-5.25,3.54) rectangle (2.42,4.40);
+  \node[anchor=west] at (-5.17,3.97) {\textbf{成像条件}};
+  \node at (-3.03,3.97) {$(\xi,\sigma)$};
+  \node[low] at (-2.10,3.97) {};
+  \node[anchor=west] at (-1.98,3.97) {$q=\Phi(-1)$};
+  \node[mid] at (-.38,3.97) {};
+  \node[anchor=west] at (-.26,3.97) {$q=1/2$};
+  \node[high] at (1.08,3.97) {};
+  \node[anchor=west] at (1.20,3.97) {$q=\Phi(1)$};
+  \draw[rule] (-5.25,3.54) -- (2.42,3.54);
+  \draw[rule] (-2.55,3.54) -- (-2.55,.42);
+  \path[fill=teal!7,draw=teal!55!black,line width=.55pt,rounded corners=1.5pt]
+      (1.82,.64) rectangle (2.18,2.36);
+  \foreach \tickX in {-2,-1,0,1,2}{
+    \draw[guide] (\tickX,.18) -- (\tickX,3.35);
+    \draw[rule] (\tickX,.18) -- (\tickX,.04) node[below] {$\tickX$};
+  }
+  \draw[-{Stealth[length=2mm]},line width=.65pt,draw=black!78]
+      (-2.36,.18) -- (2.42,.18) node[right] {$x$/像素};
+  \foreach \lineY/\posX/\spreadX/\condition in
+      {3/0/1/初始边缘,2/1/1/边缘右移一像素,1/0/2/失焦宽度加倍}{
+    \node[anchor=west] at (-5.17,\lineY) {\condition};
+    \node at (-3.03,\lineY) {$(\posX,\spreadX)$};
+    \draw[rule] (-2.36,\lineY) -- (2.36,\lineY);
+    \node[low] at ({\posX-\spreadX},\lineY) {};
+    \node[mid] at (\posX,\lineY) {};
+    \node[high] at ({\posX+\spreadX},\lineY) {};
+  }
+ \end{tikzpicture}
+ \caption{竖直阶跃边缘的等灰度线位置。空心圆、实心圆和方框的横坐标分别为 $\xi-\sigma$、$\xi$ 和 $\xi+\sigma$，单位为像素。右侧阴影框标出两种变化下均到达 $x=2$ 的同一灰度级 $q=\Phi(1)$。}
+ \label{fig:step}
+\end{figure}
+
 若在同一时刻测得同一边缘上两个不同灰度级 $0<q_1<q_2<1$ 的位置，令 $z_i=\Phi^{-1}(q_i)$，由式~\eqref{eq:level} 解得
 \[
  \sigma=\frac{x_{q_2}-x_{q_1}}{z_2-z_1},\qquad
  \xi=\frac{z_2 x_{q_1}-z_1 x_{q_2}}{z_2-z_1}.
 \]
-由于 $z_2>z_1$，只要测得的位置满足 $x_{q_2}>x_{q_1}$，便存在唯一的正宽度解，即使两条等灰度线都位于边缘右侧也成立。选取互补灰度 $q$ 与 $1-q$（$0<q<1/2$）时，两位置的平均值即为 $\xi$。若 $z_2-z_1$ 过小，宽度估计就会放大两条等灰度线的相对定位误差。由此可见，确定解的唯一性之后，还须检验噪声下的定位精度。
+由于 $z_2>z_1$，只要测得的位置满足 $x_{q_2}>x_{q_1}$，便存在唯一的正宽度解，即使两条等灰度线都位于边缘右侧也成立。选取互补灰度 $q$ 与 $1-q$（$0<q<1/2$）时，两位置的平均值即为 $\xi$。若 $z_2-z_1$ 过小，宽度估计就会放大两条等灰度线的相对定位误差。
 
-\begin{figure}[htbp]
-\centering
-\begingroup\small
-\setlength{\unitlength}{0.94bp}
-\begin{picture}(420,108)
- \put(0,93){\makebox(125,10)[l]{等灰度线位置}}
- \put(140,98){\circle{5}}\put(148,93){\makebox(68,10)[l]{$q=\Phi(-1)$}}
- \put(232,98){\circle*{5}}\put(240,93){\makebox(55,10)[l]{$q=1/2$}}
- \put(310,95.5){\framebox(5,5){}}\put(323,93){\makebox(80,10)[l]{$q=\Phi(1)$}}
- \put(0,68){\makebox(126,10)[l]{初始边缘}}
- \put(0,44){\makebox(126,10)[l]{向右平移一个像素}}
- \put(0,20){\makebox(126,10)[l]{静止，失焦宽度加倍}}
- \multiput(147,73)(0,-24){3}{\line(1,0){225}}
- \multiput(160,12)(48,0){5}{\multiput(0,0)(0,4){18}{\line(0,1){1}}}
- \put(208,73){\circle{6}}\put(256,73){\circle*{6}}\put(301,70){\framebox(6,6){}}
- \put(256,49){\circle{6}}\put(304,49){\circle*{6}}\put(349,46){\framebox(6,6){}}
- \put(160,25){\circle{6}}\put(256,25){\circle*{6}}\put(349,22){\framebox(6,6){}}
- \put(150,0){\makebox(20,10){$-2$}}\put(198,0){\makebox(20,10){$-1$}}
- \put(246,0){\makebox(20,10){$0$}}\put(294,0){\makebox(20,10){$1$}}
- \put(342,0){\makebox(20,10){$2$}}\put(375,0){\makebox(45,10){$x$/像素}}
-\end{picture}
-\endgroup
-\caption{阶跃边缘的等灰度线位置。由式~\eqref{eq:level} 计算，三行的 $(\xi,\sigma)$ 依次为 $(0,1)$、$(1,1)$ 和 $(0,2)$，单位均为像素。}
-\label{fig:step}
-\end{figure}
+这一唯一性结论依赖单一边缘、稳定亮度与局部一致的高斯核。失焦展宽边缘后，固定窗口内的局部对比度可能降低，等量的灰度扰动会在斜率较小处造成更大的定位误差。若角点的一组边缘被抹平，剩余梯度方向趋于一致，局部配准就难以约束沿边缘的位移。若核覆盖的区域跨越深度边界，前后景的失焦宽度和运动还可能不同。用同一核与单一平移解释这类混合观测，可能把轮廓变化误判为位移。前后景亮度的混合还可能改变描述子所依赖的亮度次序和局部方向，使同一位置的特征难以匹配。

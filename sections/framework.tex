@@ -1,7 +1,7 @@
 \begin{figure}[htbp]
  \centering
  \begin{tikzpicture}[
-   x=.335\linewidth,y=1cm,
+   x=.332\linewidth,y=.94cm,
    box/.style={draw=black!57,rounded corners=1.5pt,line width=.55pt,
      text width=.278\linewidth,align=center,inner xsep=3pt,inner ysep=5pt,
      minimum height=12mm,font=\small},
@@ -35,14 +35,14 @@
   \draw[pass] (raw.south east) -- (grad.north west);
   \draw[pass] (local) -- (grad);
   \foreach \p in {corr,photo,grad}{\draw[pass] (\p.south) -- (\p.south |- geom.north);}
-  \draw[guide] (human.west) -- ++(-.062,0) |- (geom.west);
+  \draw[guide] (human.west) -- ++(-.078,0) |- (geom.west);
   \draw[pass] (geom) -- (out);
  \end{tikzpicture}
  \caption{按观测依赖划分的自运动估计路线。实线表示可选择的计算路径，虚线表示生物证据启发的编码或加权策略。方向模板须经标定或用响应模型解释，不能直接代入法向流方程。}
  \label{fig:framework}
 \end{figure}
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
  \centering\small
  \caption{成像、观测与运动参数的符号约定}
  \label{tab:notation}
@@ -53,9 +53,9 @@
  \midrule
  $k,t_k,B_k,\kappa$ & 帧序号、参考时刻、观测图像及条纹角空间频率。$\kappa$ 的单位为弧度每单位空间距离。\\
  $\mathbf x,\ x_q,\ \xi,\ \sigma$ & 成像模型使用连续像素坐标。阶跃边缘例中的横坐标 $x$、等灰度位置、边缘中心和扩散宽度均以像素计。\\
- $(x,y),\ \mathbf u_i,\ \mathbf g_i$ & 几何模型取 $(X/Z,Y/Z)$。运动场和梯度须在同一坐标系中表示。速度以单位时间计，帧间位移还需除以帧间隔才可近似为速度。\\
+ $(x,y),\ \mathbf u_i,\ \mathbf g_i$ & 几何模型中 $(x,y)=(X/Z,Y/Z)$ 为归一化像平面坐标，区别于阶跃例中的一维像素坐标 $x$。运动场与梯度使用同一坐标系，帧间位移除以帧间隔近似瞬时速度。\\
  $\boldsymbol\omega,\mathbf v,\mathbf d,\mu_i$ & 相机角速度、线速度、单位平移方向及尺度化逆深度 $\|\mathbf v\|/Z_i$。以秒为时间单位时，$\mu_i$ 的单位为 $\mathrm{s}^{-1}$。\\
- $R,\mathbf d$ & 帧对评测中表示相对旋转与相机中心位移方向。有限位移方向可与瞬时速度方向不同。\\
+ $R,\mathbf d$ & 帧对评测中 $R$ 表示相对旋转，沿用 $\mathbf d$ 表示相机中心有限位移的单位方向。曲线运动时该方向可与瞬时速度方向不同。\\
  \bottomrule
  \end{tabularx}
 \end{table}

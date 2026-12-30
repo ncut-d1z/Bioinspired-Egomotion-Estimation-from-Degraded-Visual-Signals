@@ -1,6 +1,6 @@
-# 基于退化视觉信号的仿生直接自运动估计
+# 基于退化视觉信号的仿生自运动估计
 
-*Bio-Inspired Direct Egomotion Estimation from Degraded Visual Signals*
+*Bio-Inspired Egomotion Estimation from Degraded Visual Signals*
 
 [投稿版](main.tex) · [开题版](opening.tex) · [中英文摘要](sections/abstract.tex) · [分类框架图](sections/framework.tex) · [方法对照表](sections/comparison.tex) · [核心文献精读表](#core) · [参考文献总表](#all) · [源码核查](#code) · [编译与维护](#build)
 
@@ -9,9 +9,9 @@
 ## 两个版本
 
 - **[投稿版](main.tex)** 以中英文结构化摘要和关键词开篇，共七节。正文内含两幅矢量图和七张三线表，公开实现的证据链接直接写入论文。采用通用中文单栏综述体例，未指定投稿期刊或会议。
-- **[开题版](opening.tex)** 保留学术型硕士封面、引言和主体结构。两个入口共享正文、图表与文后书目，独立控制层级和引文样式。
+- **[开题版](opening.tex)** 保留学术型硕士封面、引言和主体结构。两个入口共享正文、图表与文后书目，分别控制层级、引文样式与研究方案的语气。
 
-[全篇框架图与符号表](sections/framework.tex)区分生物启发、成像退化与几何求解。[代表性方法对照表](sections/comparison.tex)记录输入模态、退化条件、清晰复原、稠密流、时间窗、地图和运动自由度。完整二维速度与稠密覆盖是两个维度。稀疏 LK 也可以提供每点的二维位移。
+[全篇框架图与符号表](sections/framework.tex)区分生物启发、成像退化与几何求解。[代表性方法对照表](sections/comparison.tex)记录输入模态、退化或假设、清晰复原、稠密流、时间窗、地图和运动自由度。完整二维速度与稠密覆盖是两个维度。稀疏 LK 也可以提供每点的二维位移。
 
 ## 阅读路线
 
@@ -24,11 +24,11 @@
 | 只保留沿梯度方向的速度，正深度能否保证解唯一？哪些场景只能输出旋转？ | [运动几何](sections/geometry.tex) · [研究缺口](sections/gaps.tex) | 文献 5、175、182、183、184 |
 | 如何在相同帧对上比较精度、有效输出率与计算成本？ | [统一评测协议](sections/proposal.tex) · [总结](sections/conclusion.tex) | 文献 178、194 |
 
-**建议从 Orchard 与 Etienne-Cummings 的 [Bioinspired Visual Motion Estimation](https://doi.org/10.1109/JPROC.2014.2346763) 开始。** [作者预印本](https://arxiv.org/pdf/1511.00096)第 IV 节图 5 并列了延迟相关、方向抑制与时空能量模型，表 I 便于追溯传感器实现。阅读时先记录每种检测器实际输出的量，再读文献 61 的神经群体解码和文献 72 的匹配滤波。局部方向选择性与单目相机五自由度恢复之间，还要检验跨视场汇聚、深度约束和退化下的可辨识性。
+**建议从 Orchard 与 Etienne-Cummings 的 [Bioinspired Visual Motion Estimation](https://doi.org/10.1109/JPROC.2014.2346763) 开始。** 这篇综述比较了延迟相关、方向抑制与时空能量模型，并追溯了相应的传感器实现（[开放稿](https://arxiv.org/pdf/1511.00096)）。阅读时先记录每种检测器实际输出的量，再读文献 61 的神经群体解码和文献 72 的匹配滤波。局部方向选择性与单目相机五自由度恢复之间，还要检验跨视场汇聚、深度约束和退化下的可辨识性。
 
 ## 文献范围与证据
 
-截至 2026 年 12 月 30 日，本叙述性综述收录 **197 篇**，其中 **35 篇**列入精读表。人类知觉与多感官整合、昆虫视觉、仿生计算三个方向共 **83 篇**。其中第一类也收录了用于解释感知机制的灵长类神经生理研究。按正式卷年或预印本首发年份计，2022—2026 年有 **62 篇**，全部条目中有 **193 篇**以外文题名著录。投稿版各节源文件含 **22108 个汉字**，包括中文摘要、小标题、图注和表格，不含封面与文后书目。
+截至 2026 年 12 月 30 日，本叙述性综述收录 **197 篇**，其中 **35 篇**列入精读表。人类知觉与多感官整合、昆虫视觉、仿生计算三个方向共 **83 篇**。其中第一类也收录了用于解释感知机制的灵长类神经生理研究。按正式卷年或预印本首发年份计，2022—2026 年有 **62 篇**，全部条目中有 **193 篇**以外文题名著录。投稿版各节源文件含 **24084 个汉字**，包括中文摘要、小标题、图注和表格，不含封面与文后书目。
 
 | 研究方向（每篇只计入主类） | 篇数 | 2022—2026 年 |
 |---|---:|---:|
@@ -95,7 +95,7 @@
 
 ## 编译与维护
 
-在仓库根目录使用含 `ctex`、`pgf`（TikZ）、`booktabs`、`tabularx` 和 `cite` 的 TeX Live 编译。文后书目已生成，无需 BibTeX。以下命令分别生成投稿版和开题版。
+在仓库根目录使用含 `ctex`、`pgf`（TikZ）、`booktabs`、`tabularx`、`amsthm`、`placeins` 和 `cite` 的 TeX Live 编译。文后书目已生成，无需 BibTeX。以下命令分别生成投稿版和开题版。
 
 ```sh
 latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
@@ -104,11 +104,11 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error opening.tex
 
 也可以用 `tectonic --keep-intermediates main.tex` 和 `tectonic --keep-intermediates opening.tex`。首次运行可能下载宏包。两版各自生成同名的 PDF 和辅助文件。缺少宋体或黑体时会选用 Noto CJK 或 Fandol 字体，分页可能改变。
 
-投稿版使用行内顺序编码，开题版使用上标顺序编码。书目采用中文数值引文体例，按文献类型区分期刊、会议、报告、学位论文及预印本。标题可点击。选定目标刊会后，可在 [main.tex](main.tex) 的导言区调整引用外观，在 [书目生成函数](tools/sync.py) 调整著录标点，无需修改正文引用键。
+中英文标题在 [main.tex](main.tex) 中统一设置。脚本从正文入口读取标题并更新本页，PDF 元数据与正文共用中文标题和关键词。投稿版使用行内顺序编码，开题版使用上标顺序编码。书目采用中文数值引文体例，按文献类型区分期刊、会议、报告、学位论文及预印本。标题可点击。选定目标刊会后，可在 [main.tex](main.tex) 的导言区调整引用外观，在 [书目生成函数](tools/sync.py) 调整著录标点，无需修改正文引用键。
 
 开题版保留小二号黑体题目、四号宋体加粗一级标题、小四号宋体加粗二三级标题和小四号宋体单倍行距正文。封面字段留空。可在 Git 已忽略的 `personal.tex` 中用 `\renewcommand{\studentName}{…}` 等命令设置个人信息，或写入 `\coverfalse` 隐藏封面。投稿版不读取该文件。
 
-[文献数据](literature.json)保存书目信息、研究方向、引用目的和精读问题。增删文献时同时改动数据和正文中的 `\cite{...}`，README 说明文字在[模板](tools/README.in.md)中维护。[同步脚本](tools/sync.py)使用 Python 3.9 及以上版本的标准库，按正文首次引用顺序生成 [references.tex](references.tex) 与本页两张文献表，并检查重复题名、重复 DOI、缺失条目和未引用条目。
+[文献数据](literature.json)保存书目信息、研究方向、引用目的和精读问题。增删文献时同时改动数据和正文中的 `\cite{...}`，README 说明文字在[模板](tools/README.in.md)中维护。[同步脚本](tools/sync.py)使用 Python 3.9 及以上版本的标准库，按正文首次引用顺序生成 [references.tex](references.tex) 与本页两张文献表，并检查重复题名、重复 DOI、缺失条目、未引用条目及正文中缺少引用的图表。
 
 ```sh
 python3 tools/sync.py
@@ -126,7 +126,7 @@ python3 tools/check_tables.py
 
 | 序号 | 论文标题 | 作者 | 期刊/会议/出版社 | 精读目的与核查重点 | DOI | PDF 下载链接 |
 |---:|---|---|---|---|---|---|
-| 3 | [Bioinspired Visual Motion Estimation](https://doi.org/10.1109/jproc.2014.2346763) | Garrick Orchard；Ralph Etienne-Cummings | Proceedings of the IEEE, 2014, 102(10), 1520–1536 | **仿生计算、机器人和神经形态视觉**<br>阅读预印本第 IV 节图 5 和硬件比较表，沿该预印本的参考文献 24、31、35、36、45、77 回溯模型、实验与器件原作。 | [10.1109/JPROC.2014.2346763](https://doi.org/10.1109/JPROC.2014.2346763) | [PDF](https://arxiv.org/pdf/1511.00096) |
+| 3 | [Bioinspired Visual Motion Estimation](https://doi.org/10.1109/jproc.2014.2346763) | Garrick Orchard；Ralph Etienne-Cummings | Proceedings of the IEEE, 2014, 102(10), 1520–1536 | **仿生计算、机器人和神经形态视觉**<br>比较延迟相关、方向抑制与时空能量模型，核对检测器输出的量、速度标定条件及传感器实现的限制。 | [10.1109/JPROC.2014.2346763](https://doi.org/10.1109/JPROC.2014.2346763) | [PDF](https://arxiv.org/pdf/1511.00096) |
 | 1 | [Perceiving blurry scenes with translational optic flow, rotational optic flow or combined optic flow](https://pubmed.ncbi.nlm.nih.gov/30796993/) | Hongyuan Wu；Xiaoye Michael Wang；Jing Samantha Pan | Vision Research, 2019, 158, 49-57 | **人类知觉与多感官整合**<br>对照三组刺激和一周后的静态测试，辨别运动线索与后续识别记忆。 | [10.1016/j.visres.2018.11.008](https://doi.org/10.1016/j.visres.2018.11.008) | [PDF 入口](https://www.sciencedirect.com/science/article/pii/S004269891930046X/pdf) |
 | 9 | [Monocular blur impairs heading judgements from optic flow](https://pubmed.ncbi.nlm.nih.gov/40012959/) | William E A Sheppard；Rachel O Coats；Richard M Wilkie；Rigmor C Baraas | i-Perception, 2025, 16(1), 20416695251317148 | **人类知觉与多感官整合**<br>逐项核对双眼条件、视流丰富度、偏差及绝对误差，不把单眼遮滤等同于单目相机。 | [10.1177/20416695251317148](https://doi.org/10.1177/20416695251317148) | [PDF 入口](https://pmc.ncbi.nlm.nih.gov/articles/PMC11863211/pdf/) |
 | 20 | [Heading perception depends on time-varying evolution of optic flow](https://pubmed.ncbi.nlm.nih.gov/33328275/) | Charlie S. Burlingham；David J. Heeger | Proceedings of the National Academy of Sciences, 2020, 117(52), 33161–33169 | **人类知觉与多感官整合**<br>核对非变化相位运动刺激，区分瞬时几何可求与人类感知实际使用的信息。 | [10.1073/pnas.2022984117](https://doi.org/10.1073/pnas.2022984117) | [PDF](https://www.cns.nyu.edu/heegerlab/content/publications/Burlingham-PNAS2020.pdf) |
@@ -219,7 +219,7 @@ python3 tools/check_tables.py
 | 45 | [An Anatomically Constrained Model for Path Integration in the Bee Brain](https://doi.org/10.1016/j.cub.2017.08.052) | Thomas Stone；Barbara Webb；Andrea Adden；Nicolai Ben Weddig；Anna Honkanen；Rachel Templin；William Wcislo；Luca Scimeca；Eric Warrant；Stanley Heinze | Current Biology, 2017, 27(20), 3069–3085.e11 | **昆虫视觉与神经编码**<br>蜜蜂路径积分模型。识别速度输入、朝向编码和累积状态各自的位置，限制单次视流观测的解释范围。 | [10.1016/j.cub.2017.08.052](https://doi.org/10.1016/j.cub.2017.08.052) | [PDF](https://www.pure.ed.ac.uk/ws/portalfiles/portal/44821394/Stone_Path_Integration_2.pdf) |
 | 46 | [Angular velocity integration in a fly heading circuit](https://doi.org/10.7554/elife.23496) | Daniel Turner-Evans；Stephanie Wegener；Hervé Rouault；Romain Franconville；Tanya Wolff；Johannes D Seelig；Shaul Druckmann；Vivek Jayaraman | eLife, 2017, 6, e23496 | **昆虫视觉与神经编码**<br>果蝇航向积分。用角速度更新朝向的回路区分瞬时自转估计和跨时刻的内部航向状态。 | [10.7554/elife.23496](https://doi.org/10.7554/elife.23496) | [PDF](https://cdn.elifesciences.org/articles/23496/elife-23496-v2.pdf) |
 | 47 | [昆虫视觉启发的光流复合导航方法](https://www.aas.net.cn/cn/article/doi/10.16383/j.aas.2015.c120936) | 潘超；刘建国；李峻林 | 自动化学报, 2015, 41(6), 1102–1112 | **导航、里程计与系统实现**<br>仿生导航。比较运动增量的路径积分与视流匹配校正所需的环境记忆。 | [10.16383/j.aas.2015.c120936](https://doi.org/10.16383/j.aas.2015.c120936) | [PDF](https://www.aas.net.cn/cn/article/pdf/preview/10.16383/j.aas.2015.c120936.pdf) |
-| 48 | [Systemtheoretische Analyse der Zeit-, Reihenfolgen- und Vorzeichenauswertung bei der Bewegungsperzeption des Rüsselkäfers Chlorophanus](https://doi.org/10.1515/znb-1956-9-1004) | B. Hassenstein；W. Reichardt | Zeitschrift für Naturforschung B, 1956, 11(9-10), 513–524 | **昆虫视觉与神经编码**<br>相关型检测。追溯象鼻虫运动知觉实验，以延迟通道的乘积说明亮度序列怎样给出方向偏好。 | [10.1515/znb-1956-9-1004](https://doi.org/10.1515/znb-1956-9-1004) | [PDF 入口](https://www.degruyter.com/document/doi/10.1515/znb-1956-9-1004/pdf) |
+| 48 | [Systemtheoretische Analyse der Zeit-, Reihenfolgen- und Vorzeichenauswertung bei der Bewegungsperzeption des Rüsselkäfers Chlorophanus](https://doi.org/10.1515/znb-1956-9-1004) | B. Hassenstein；W. Reichardt | Zeitschrift für Naturforschung B, 1956, 11(9–10), 513–524 | **昆虫视觉与神经编码**<br>相关型检测。追溯象鼻虫运动知觉实验，以延迟通道的乘积说明亮度序列怎样给出方向偏好。 | [10.1515/znb-1956-9-1004](https://doi.org/10.1515/znb-1956-9-1004) | [PDF 入口](https://www.degruyter.com/document/doi/10.1515/znb-1956-9-1004/pdf) |
 | 49 | [The mechanism of directionally selective units in rabbit's retina](https://pmc.ncbi.nlm.nih.gov/articles/PMC1357309/) | H B Barlow；W R Levick | The Journal of Physiology, 1965, 178(3), 477–504 | **仿生计算、机器人和神经形态视觉**<br>兔视网膜。用非偏好方向的抑制解释方向选择性，和延迟相关、运动能量计算作机制对照。 | [10.1113/jphysiol.1965.sp007638](https://doi.org/10.1113/jphysiol.1965.sp007638) | [PDF 入口](https://klab.tch.harvard.edu/academia/classes/Neuro204/2007_week9_barlow.pdf) |
 | 50 | [Spatiotemporal energy models for the perception of motion](https://doi.org/10.1364/josaa.2.000284) | Edward H. Adelson；James R. Bergen | Journal of the Optical Society of America A, 1985, 2(2), 284–299 | **仿生计算、机器人和神经形态视觉**<br>时空运动能量。通过正交滤波器的平方和提取方向证据，说明运动检测可绕过离散特征配对。 | [10.1364/josaa.2.000284](https://doi.org/10.1364/josaa.2.000284) | [PDF](https://www.cns.nyu.edu/~tony/vns/readings/adelson-bergen-1985.pdf) |
 | 51 | [Seeing Things in Motion: Models, Circuits, and Mechanisms](https://doi.org/10.1016/j.neuron.2011.08.031) | Alexander Borst；Thomas Euler | Neuron, 2011, 71(6), 974–994 | **仿生计算、机器人和神经形态视觉**<br>比较视觉生理。对照昆虫和脊椎动物的方向选择回路，避免将功能相近视为结构相同。 | [10.1016/j.neuron.2011.08.031](https://doi.org/10.1016/j.neuron.2011.08.031) | [PDF 入口](https://www.cell.com/article/S0896627311007860/pdf) |
@@ -332,8 +332,8 @@ python3 tools/check_tables.py
 | 158 | [Comparison of DSO and ORB-SLAM3 in Low-Light Environments With Auxiliary Lighting and Deep Learning Based Image Enhancing](https://doi.org/10.1002/rob.22595) | Francesco Crocetti；Raffaele Brilli；Alberto Dionigi；Mario L. Fravolini；Gabriele Costante；Paolo Valigi | Journal of Field Robotics, 2025, 42(7), 3748–3771 | **增强、去模糊与定位**<br>比较直接法与特征法在可控辅助照明下的表现，检验图像质量排序与轨迹排序能否一致。 | [10.1002/rob.22595](https://doi.org/10.1002/rob.22595) | [PDF 入口](https://onlinelibrary.wiley.com/doi/pdf/10.1002/rob.22595) |
 | 159 | [ULL-SLAM: underwater low-light enhancement for the front-end of visual SLAM](https://doi.org/10.3389/fmars.2023.1133881) | Zhichao Xin；Zhe Wang；Zhibin Yu；Bing Zheng | Frontiers in Marine Science, 2023, 10, 1133881 | **增强、去模糊与定位**<br>以水下低照度序列检验增强前后轨迹误差，可对照收益方向相反的真实片段。 | [10.3389/fmars.2023.1133881](https://doi.org/10.3389/fmars.2023.1133881) | [PDF](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2023.1133881/pdf) |
 | 160 | [Enhancing Direct Visual Odometry with Deblurring and Saliency Maps](https://doi.org/10.1145/3653946.3653970) | Magnus Kaufmann Gjerde；Kamal Nasrollahi；Thomas Moeslund；Joakim Bruslund Haurum | 7th International Conference on Machine Vision and Applications (ICMVA), 2024, 154–161 | **增强、去模糊与定位**<br>按 EuRoC 序列配对比较输入复原与两种采样权重的增量收益，并检查两因素交互能否辨识。 | [10.1145/3653946.3653970](https://doi.org/10.1145/3653946.3653970) | [PDF](https://vbn.aau.dk/ws/portalfiles/portal/770410304/3653946.3653970.pdf) |
-| 161 | [Cooperative Mobile Robot and Manipulator System for Autonomous Manufacturing](https://stax.strath.ac.uk/concern/theses/4t64gn67p) | Manman Yang | University of Strathclyde, Glasgow, 2024, 博士学位论文 T16958, 第 5 章 | **增强、去模糊与定位**<br>博士论文第 5 章提出 EID-SLAM，按帧选择是否锐化及复原，量化跟踪精度与额外时间成本。 | [10.48730/7ahz-s343](https://doi.org/10.48730/7ahz-s343) | [PDF](https://stax.strath.ac.uk/downloads/v118rf34f?locale=en) |
-| 162 | [融合IMU去除运动模糊的改进光流匹配算法](https://www.arocmag.cn/abs/2022.02.0075) | 栾小珍；魏国亮；蔡洁 | 计算机应用研究, 2022, 39(10), 3174–3178, 3185 | **导航、里程计与系统实现**<br>惯性辅助匹配。用 PSF 补偿与跟踪初值两个作用点说明复原收益需要拆开测量。 | [10.19734/j.issn.1001-3695.2022.02.0075](https://doi.org/10.19734/j.issn.1001-3695.2022.02.0075) | [期刊下载区](https://www.arocmag.cn/abs/2022.02.0075#downloadSection)<br>未核实直链 |
+| 161 | [Cooperative Mobile Robot and Manipulator System for Autonomous Manufacturing](https://stax.strath.ac.uk/concern/theses/4t64gn67p) | Manman Yang | Glasgow: University of Strathclyde, 2024. PhD thesis T16958, Chapter 5 | **增强、去模糊与定位**<br>博士论文第 5 章提出 EID-SLAM，按帧选择是否锐化及复原，量化跟踪精度与额外时间成本。 | [10.48730/7ahz-s343](https://doi.org/10.48730/7ahz-s343) | [PDF](https://stax.strath.ac.uk/downloads/v118rf34f?locale=en) |
+| 162 | [融合 IMU 去除运动模糊的改进光流匹配算法](https://www.arocmag.cn/abs/2022.02.0075) | 栾小珍；魏国亮；蔡洁 | 计算机应用研究, 2022, 39(10), 3174–3178, 3185 | **导航、里程计与系统实现**<br>惯性辅助匹配。用 PSF 补偿与跟踪初值两个作用点说明复原收益需要拆开测量。 | [10.19734/j.issn.1001-3695.2022.02.0075](https://doi.org/10.19734/j.issn.1001-3695.2022.02.0075) | [期刊下载区](https://www.arocmag.cn/abs/2022.02.0075#downloadSection)<br>未核实直链 |
 | 163 | [Towards robust visual odometry by motion blur recovery](https://doi.org/10.3389/frsip.2024.1417363) | Simin Luan；Cong Yang；Xue Qin；Dongfeng Chen；Wei Sui | Frontiers in Signal Processing, 2024, 4, 1417363 | **增强、去模糊与定位**<br>采用惯性信息触发选择性恢复并提出 BlurVO 数据集，区分辅助传感器与纯视觉的收益。 | [10.3389/frsip.2024.1417363](https://doi.org/10.3389/frsip.2024.1417363) | [PDF](https://www.frontiersin.org/journals/signal-processing/articles/10.3389/frsip.2024.1417363/pdf) |
 | 164 | [A visual odometry framework robust to motion blur](https://doi.org/10.1109/ROBOT.2009.5152447) | Alberto Pretto；Emanuele Menegatti；Maren Bennewitz；Wolfram Burgard；Enrico Pagello | IEEE International Conference on Robotics and Automation, 2009, 2250–2257 | **增强、去模糊与定位**<br>以步行机器人为例，阐明局部模糊核怎样改变尺度空间、特征选择和单目运动估计。 | [10.1109/ROBOT.2009.5152447](https://doi.org/10.1109/ROBOT.2009.5152447) | [PDF](https://albertopretto.altervista.org/papers/prettoICRA2009.pdf) |
 | 165 | [Simultaneous localization, mapping and deblurring](https://doi.org/10.1109/ICCV.2011.6126370) | Hee Seok Lee；Junghyun Kwon；Kyoung Mu Lee | International Conference on Computer Vision, 2011, 1203–1210 | **增强、去模糊与定位**<br>以位姿和三维结构估计模糊核，再借反卷积扩大关联范围，说明跟踪与复原的双向耦合。 | [10.1109/ICCV.2011.6126370](https://doi.org/10.1109/ICCV.2011.6126370) | [PDF](https://cv.snu.ac.kr/publication/conf/2011/SLMAD_ICCV2011.pdf) |
@@ -352,7 +352,7 @@ python3 tools/check_tables.py
 | 178 | [The Statistics of Optical Flow](https://doi.org/10.1006/cviu.2000.0900) | Cornelia Fermüller；David Shulman；Yiannis Aloimonos | Computer Vision and Image Understanding, 2001, 82(1), 1-32 | **统计误差与评测基准**<br>光流误差分析。解释图像导数带噪时估计的系统性偏差，连接生物错觉与几何估计。 | [10.1006/cviu.2000.0900](https://doi.org/10.1006/cviu.2000.0900) | [PDF](https://users.umiacs.umd.edu/~fermulcm/postscript/Statistics-of-optical-flow.pdf) |
 | 179 | [Removal of translation bias when using subspace methods](https://doi.org/10.1109/iccv.1999.790297) | W. James MacLean | Proceedings of the Seventh IEEE International Conference on Computer Vision, 1999, Vol. 2, 753–758 | **统计误差与评测基准**<br>子空间法偏差。用平移方向偏向光轴的实例说明即使前端误差较小也要检验后端偏差。 | [10.1109/iccv.1999.790297](https://doi.org/10.1109/iccv.1999.790297) | [PDF](https://wjamesmaclean.net/Papers/iccv99.pdf) |
 | 180 | [Egomotion without correspondence](https://doi.org/10.1364/OAM.1989.MA1) | Berthold K. P. Horn | Annual Meeting Optical Society of America, 1989, MA1 | **自运动几何与法向流**<br>无对应运动恢复。以短文说明光流中间场在可由亮度约束直接求参时可以省去。 | [10.1364/OAM.1989.MA1](https://doi.org/10.1364/OAM.1989.MA1) | [PDF 入口](https://opg.optica.org/viewmedia.cfm?URI=OAM-1989-MA1&seq=0) |
-| 181 | [Qualitative egomotion](https://doi.org/10.1007/bf01450848) | Cornelia Fermüller；Yiannis Aloimonos | International Journal of Computer Vision, 1995, 15(1-2), 7-29 | **自运动几何与法向流**<br>定性自运动。以法向流约束逐步缩小运动可行集，区分排除错误方向与唯一确定参数。 | [10.1007/bf01450848](https://doi.org/10.1007/bf01450848) | [PDF](https://users.umiacs.umd.edu/~fermulcm/postscript/qualitative-egomotion.pdf) |
+| 181 | [Qualitative egomotion](https://doi.org/10.1007/bf01450848) | Cornelia Fermüller；Yiannis Aloimonos | International Journal of Computer Vision, 1995, 15(1–2), 7-29 | **自运动几何与法向流**<br>定性自运动。以法向流约束逐步缩小运动可行集，区分排除错误方向与唯一确定参数。 | [10.1007/bf01450848](https://doi.org/10.1007/bf01450848) | [PDF](https://users.umiacs.umd.edu/~fermulcm/postscript/qualitative-egomotion.pdf) |
 | 182 | [Determining shape and motion from monocular camera: A direct approach using normal flows](https://doi.org/10.1016/j.patcog.2014.08.012) | Tak-Wai Hui；Ronald Chung | Pattern Recognition, 2015, 48(2), 422-437 | **自运动几何与法向流**<br>法向流形状恢复。比较从投影速度构造约束与先补齐二维流这两种路径。 | [10.1016/j.patcog.2014.08.012](https://doi.org/10.1016/j.patcog.2014.08.012) | [出版页](https://www.sciencedirect.com/science/article/pii/S0031320314003264)<br>未核实直链 |
 | 183 | [Joint direct estimation of 3D geometry and 3D motion using spatio temporal gradients](https://doi.org/10.1016/j.patcog.2020.107759) | Francisco Barranco；Cornelia Fermüller；Yiannis Aloimonos；Eduardo Ros | Pattern Recognition, 2021, 113, 107759 | **自运动几何与法向流**<br>正深度与法向流。用分段约束和结构细化解释省略光流插值后仍需面对的可辨识性问题。 | [10.1016/j.patcog.2020.107759](https://doi.org/10.1016/j.patcog.2020.107759) | [PDF](https://arxiv.org/pdf/1805.06641) |
 | 184 | [Motion and Structure from Event-Based Normal Flow](https://doi.org/10.1007/978-3-031-72992-8_7) | Zhongyang Ren；Bangyan Liao；Delei Kong；Jinghang Li；Peidong Liu；Laurent Kneip；Guillermo Gallego；Yi Zhou | European Conference on Computer Vision (ECCV), Part LVI, 2024, 108-125 | **自运动几何与法向流**<br>事件法向流几何。比较瞬时线性与连续时间求解，展示异步观测直接进入几何约束的方式。 | [10.1007/978-3-031-72992-8\_7](https://doi.org/10.1007/978-3-031-72992-8_7) | [PDF](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07261.pdf) |

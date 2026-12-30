@@ -5,18 +5,18 @@
 \setlength{\parskip}{3bp}
 \textbf{摘要}\quad
 \textbf{目的}\quad 失焦或运动模糊削弱局部纹理后，哪些视觉信号仍能约束相机运动？本文以标定单目相机的相邻两帧为比较基准，考察非零平移时的相对旋转与有向平移方向，共五个自由度。\par
-\textbf{方法}\quad 综合人类航向知觉、昆虫运动编码、视觉对应和几何恢复研究，分别考察估计器是否依赖潜在清晰图像、完整二维光流和长期场景结构。结合成像模型、逐点逆深度消元与已发表的配对实验，比较各路线保留的观测及附加假设。\par
-\textbf{结果}\quad 固定卷积可保留局部平移关系，时变失焦却能使静止边缘产生表观运动。宽场汇聚可以支持方向判断，能否定量测速仍取决于纹理和频带。对有限个严格满足正深度条件的法向流观测，逐点独立的逆深度可使一族不同运动具有相同残差。去模糊对关键点重复率与轨迹精度的影响也随前端和序列改变。\par
-\textbf{结论}\quad 省去图像复原与省去二维光流需要分别检验。建议固定观测与计算预算，联合评价旋转误差、平移方向误差和有效输出率，并单列仅能可靠估计旋转的情形。
+\textbf{方法}\quad 综合人类航向知觉、昆虫运动编码、视觉对应和几何恢复研究，分别考察直接估计对清晰图像、完整二维光流和长期场景结构的依赖。结合成像模型、逐点逆深度消元与已发表的配对实验，比较各路线保留的观测及附加假设。\par
+\textbf{结果}\quad 固定卷积可保留局部平移关系，时变失焦却能使静止边缘产生表观运动。宽场汇聚可以支持方向判断，能否定量测速仍取决于纹理和频带。对有限个满足严格正深度不等式的法向流观测，若逆深度逐点独立，则有一族连续变化的运动与观测相容。实验中，去模糊对关键点重复检测率和轨迹精度的影响因前端和序列而异。所分析的里程计实验缺少仅调整采样权重的对照组，无法分离复原与采样的交互作用。\par
+\textbf{结论}\quad 省去图像复原与省去二维光流需要分别检验。建议固定观测与计算预算，联合评价旋转误差、平移方向误差和有效输出率，分别统计完整输出、仅输出旋转和拒绝输出的比例。
 
-\textbf{关键词}\quad 自运动估计；仿生视觉；法向流；失焦；运动模糊；可辨识性
+\textbf{关键词}\quad \cnKeywords
 
 \medskip
 \textbf{Abstract}\quad
 \textbf{Objective.} We ask which visual measurements still constrain camera motion when defocus or motion blur removes local texture. Our reference task uses two consecutive frames from a calibrated monocular camera. For nonzero translation, the target has five degrees of freedom, three for relative rotation and two for the oriented translation direction.\par
-\textbf{Methods.} We compare human heading perception, insect motion coding, visual correspondence, and geometric recovery along three axes. Does an estimator require a latent sharp image, full two-component optical flow, or persistent scene structure? We examine these dependencies through image formation, elimination of pointwise inverse depths, and paired comparisons from published experiments.\par
-\textbf{Results.} Fixed convolution preserves a local translation under ideal conditions, whereas changing defocus can induce apparent motion at a stationary edge. Wide-field pooling can support direction judgements, but speed calibration depends on texture and bandwidth. For a finite set of normal-flow measurements satisfying strict positive-depth inequalities, independent inverse depths can admit a continuum of motions with identical residuals. The effects of deblurring on repeatability and trajectory accuracy vary across front ends and sequences.\par
-\textbf{Conclusions.} Omitting image restoration and omitting full optical flow require separate tests. We propose reporting angular errors and coverage under matched observation and computation budgets, with rotation-only estimates evaluated separately.
+\textbf{Methods.} We compare studies of human heading perception, insect motion coding, visual correspondence, and geometric recovery. We characterize direct estimation by asking whether it requires a latent sharp image, full two-component optical flow, or persistent scene structure. We examine these dependencies through image formation, elimination of pointwise inverse depths, and paired comparisons from published experiments.\par
+\textbf{Results.} Fixed convolution preserves a local translation under ideal conditions, whereas changing defocus can induce apparent motion at a stationary edge. Wide-field pooling can support direction judgements, but speed calibration depends on texture and bandwidth. For a finite set of normal-flow measurements satisfying strict positive-depth inequalities, independent inverse depths can admit a continuum of motions with identical residuals. The effects of deblurring on keypoint repeatability and trajectory accuracy vary across front ends and sequences. Without a reweighting-only condition, the odometry ablation we examined cannot isolate the interaction between restoration and sampling.\par
+\textbf{Conclusions.} Omitting image restoration and omitting full optical flow require separate tests. We propose reporting angular errors and coverage under matched observation and computation budgets, distinguishing full estimates, rotation-only estimates, and abstentions.
 
 \textbf{Keywords}\quad egomotion estimation, bio-inspired vision, normal flow, defocus, motion blur, identifiability
 \par

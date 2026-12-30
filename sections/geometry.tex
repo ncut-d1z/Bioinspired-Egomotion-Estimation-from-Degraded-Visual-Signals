@@ -33,17 +33,26 @@ Horn 与 Weldon 直接从亮度导数讨论纯旋转、纯平移和已知旋转�
 \end{equation}
 这里给出的是最简模型的推论，不能将式~\eqref{eq:profile} 当作上述各论文共用的代价函数。若 $b_i\ne0$，最小值在 $\max(0,-a_i/b_i)$ 处取得。若 $b_i=0$，该点只检验旋转项与时间导数是否相容。在 $a_i$ 固定非零且 $b_i$ 从相反符号的一侧趋零时，最优 $\mu_i$ 趋于无穷，消元后的代价在零点跳变。这是允许任意近物体的数学后果。
 
-\textbf{命题（逐点独立逆深度下的局部非唯一性）。} 在式~\eqref{eq:profile} 的模型下，固定有限个可见位置和相应的亮度导数。设真实平移非零，逐点逆深度可独立变化。若真实运动处每一点都满足 $a_i b_i<0$，则真实运动在五维运动参数空间内存在一个开邻域，其中每组参数都能以正逆深度精确解释全部法向观测。
+\begin{proposition}[逐点独立逆深度下的局部非唯一性]
+\label{prop:nonunique}
+在式~\eqref{eq:profile} 的模型下，固定有限个可见位置和相应的亮度导数。设真实平移非零，逐点逆深度可独立变化。若真实运动处每一点都满足 $a_i b_i<0$，则真实运动在五维运动参数空间内存在一个开邻域，其中每组参数都能以正逆深度精确解释全部法向观测。
+\end{proposition}
 
-\textbf{证明。} 令运动参数取值于 $\mathbb R^3\times\mathbb S^2$，分别表示 $\boldsymbol\omega$ 和 $\mathbf d$。由 $a_i,b_i$ 对运动参数的连续性，满足 $a_i b_i<0$ 的集合是开集。有限个这样的集合的交集仍是包含真值的开集。在交集内，每一点均有 $b_i\ne0$，因而可取 $\mu_i=-a_i/b_i>0$ 使 $a_i+\mu_i b_i=0$。逐点独立性保证这些取值能够同时实现。若真实 $\mu_i$ 均严格位于给定的正值区间内部，由比值的连续性，缩小邻域后仍满足所有区间约束。\hfill$\square$
+\begin{proof}
+令运动参数取值于 $\mathbb R^3\times\mathbb S^2$，分别表示 $\boldsymbol\omega$ 和 $\mathbf d$。由 $a_i,b_i$ 对运动参数的连续性，满足 $a_i b_i<0$ 的集合是开集。有限个这样的集合的交集仍是包含真值的开集。在交集内，每一点均有 $b_i\ne0$，因而可取 $\mu_i=-a_i/b_i>0$ 使 $a_i+\mu_i b_i=0$。逐点独立性保证这些取值能够同时实现。若各真值均在给定正值区间内部，由比值的连续性，适当缩小邻域即可同时满足所有区间约束。
+\end{proof}
 
-在这一反例中，即使观测无噪声，正深度与逐点法向流仍无法保证五自由度局部唯一。完整二维速度在消去一个深度变量后通常保留一个等式，单个标量法向观测却可能全部由深度变化解释。若多个位置共享局部结构，同一点需跨时刻保持一致，或另有独立观测，逐点选取深度的构造就可能失效。命题不涉及这些附加约束，也不涵盖 $b_i=0$ 的边界情况。
+命题~\ref{prop:nonunique} 的严格不等式有直接的几何含义。无噪声且模型准确时，真实尺度化逆深度 $\mu_i^*>0$ 满足 $a_i+\mu_i^* b_i=0$，故 $a_i b_i=-\mu_i^* b_i^2$。此时 $a_i b_i<0$ 等价于 $b_i\ne0$，即平移引起的像速度在亮度梯度方向上有非零投影。若 $C_i\mathbf d\ne0$，这要求梯度与局部极线方向不正交。若 $C_i\mathbf d=0$，该点位于极点，平移分量消失。
+
+固定位置和非零梯度后，$C_i$ 满行秩，故 $C_i^\mathsf T\mathbf g_i\ne0$。使 $b_i=0$ 的方向在单位球面上构成一条大圆，有限条大圆的并集面积为零。因此，在上述有限采样模型下，对几乎所有平移方向，即使观测精确，法向流与正深度也无法保证五自由度解局部唯一。
+
+完整二维速度在消去一个深度变量后通常保留一个等式，单个标量法向观测却可能全部由深度变化解释。若多个位置共享局部结构，同一点需跨时刻保持一致，或另有独立观测，逐点选取深度的构造就可能失效。命题不涉及这些附加约束，也不涵盖 $b_i=0$ 的边界情况。
 
 \reviewtopic{事件测量与帧相机系统的约束来源}
 
 事件研究把上述信息问题落实到不同的测量方式。Ren 等使用法向流构造瞬时几何误差，给出线性及连续时间求解方式；Yuan 等研究从事件邻域学习法向流；Shiba 等系统讨论以事件对齐的对比度估计不同的运动和结构参数\cite{g22,g06,g07}。Novo 等将正深度、共点和局部平面等限制与周期性惯性先验相结合\cite{g17}。其中时间分辨率、结构假设和惯性输入都可能改变可辨识性。事件传感器有助于缓解帧曝光积分问题，仍须在光学失焦和低对比度下测量有效事件率。
 
-帧相机系统常在求解前改变可用的观测集合。直接稀疏里程计（DSO）以多帧光度一致性联合估计位姿与逆深度，ORB-SLAM3 依靠特征关联并支持多地图，OpenVINS 使用视觉惯性状态估计，pySLAM 则提供可替换前端\cite{g10,g09,g08,g30}。同样的跟踪成功率可能来自对比度增强、阈值回退、几何筛选或惯性传播。表~\ref{tab:code} 将四个实现按操作位置分开，其中第三方扩展利用空间变化的基核分解\cite{g32}筛选关键点。表中链接固定至核查的提交，最后一行依据项目文档，其余三行依据源码。静态检查能确认触发条件，不能单独确定其对轨迹误差的贡献。
+帧式系统仍接收曝光积分后的图像。面对模糊和弱纹理，一些开源实现通过调整检测阈值或筛选匹配，在几何求解前改变可用的观测集合。直接稀疏里程计（DSO）以多帧光度一致性联合估计位姿与逆深度，ORB-SLAM3 依靠特征关联并支持多地图，OpenVINS 使用视觉惯性状态估计，pySLAM 则提供可替换前端\cite{g10,g09,g08,g30}。同样的跟踪成功率可能来自对比度增强、阈值回退、几何筛选或惯性传播。表~\ref{tab:code} 将四个实现按操作位置分开，其中第三方扩展利用空间变化的基核分解\cite{g32}筛选关键点。表中链接固定至核查的提交，最后一行依据项目文档，其余三行依据源码。静态检查能确认触发条件，不能单独确定其对轨迹误差的贡献。
 
 \begin{table}[htbp]
  \centering\small
@@ -59,15 +68,21 @@ Horn 与 Weldon 直接从亮度导数讨论纯旋转、纯平移和已知旋转�
  由配置选择直方图均衡或 CLAHE，再做 LK 跟踪。灰度调整不提供模糊成因。\\
  ORB-SLAM3 \href{https://github.com/UZ-SLAMLab/ORB_SLAM3/blob/4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4/src/ORBextractor.cc\#L1100-L1101}{\texttt{4452a3c}} &
  \texttt{ORBextractor.cc} \href{https://github.com/UZ-SLAMLab/ORB_SLAM3/blob/4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4/src/ORBextractor.cc\#L843-L846}{阈值回退}与\href{https://github.com/UZ-SLAMLab/ORB_SLAM3/blob/4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4/src/ORBextractor.cc\#L1133}{平滑} &
- 当前网格未检出角点时降低 FAST 阈值。描述子计算前的高斯滤波仍为平滑操作。\\
+ 网格内未检出角点时降低 FAST 阈值。计算描述子前用高斯滤波平滑图像。\\
  pySLAM \href{https://github.com/luigifreda/pyslam/blob/f3c7c34558245f8bb5fa9e75101ec11f024ff9b2/pyslam/slam/tracking.py\#L1134-L1140}{\texttt{f3c7c34}} &
  \texttt{tracking.py} 模糊标记与\href{https://github.com/luigifreda/pyslam/blob/f3c7c34558245f8bb5fa9e75101ec11f024ff9b2/pyslam/slam/tracking.py\#L551-L561}{单应筛选} &
  启用检测后用拉普拉斯方差标记。两帧均非关键帧、至少一帧模糊且匹配不足时尝试单应筛选。\\
  第三方扩展 \href{https://github.com/sacrover/orbslam3-deblur/blob/8164a494501b9fbed4372a5843c77f71dbb931ee/README.md\#L3-L23}{\texttt{8164a49}} &
- \texttt{orbslam3-deblur} 项目说明 &
+ \texttt{orbslam3-deblur}\newline 项目说明 &
  拉普拉斯方差触发核估计，再按关键点处核的横向、纵向扩展筛选。该分支独立于官方实现。\\
  \bottomrule
  \end{tabularx}
+ \par\smallskip
+ \begin{minipage}{\linewidth}\small\raggedright
+ 2026 年 12 月 30 日核查的 GitHub 仓库依次为
+ \texttt{rpng/open\_vins}、\texttt{UZ-SLAMLab/ORB\_SLAM3}、
+ \texttt{luigifreda/pyslam} 和 \texttt{sacrover/orbslam3-deblur}。
+ \end{minipage}
 \end{table}
 
 弱纹理也可能产生较低的拉普拉斯方差。即使模糊标记准确，单应模型也有自己的几何限制，显著景深变化与平移共存时，筛选可能剔除具有较大运动视差的点。因而还需检查通过筛选的视线分布与剩余平移约束。

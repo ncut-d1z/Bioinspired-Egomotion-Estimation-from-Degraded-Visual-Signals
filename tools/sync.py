@@ -37,6 +37,9 @@ def cited():
     refs = set(re.findall(r'\\(?:eq)?ref\{([^}]+)\}', plain))
     if len(labels) != len(set(labels)) or refs.difference(labels):
         raise ValueError(f'标签重复或交叉引用未定义 {refs.difference(labels)}')
+    uncited = {k for k in labels if k.startswith(('fig:', 'tab:'))} - refs
+    if uncited:
+        raise ValueError(f'图表未在正文中引用 {sorted(uncited)}')
     return list(dict.fromkeys(keys)), len(re.findall(r'[\u4e00-\u9fff]', plain))
 
 
@@ -113,7 +116,10 @@ def bibliography(rows):
         link = r['url'] if r['kind'] == 'EB/OL' or not r['doi'] else 'https://doi.org/' + r['doi']
         title = r'\href{' + link.replace('%',r'\%').replace('#',r'\#') + '}{' + tex(r['title']) + '}'
         kind = r['kind']
-        det = re.sub(r'(?<=\d)-(?=\d)', '–', r['details'])
+        # Only convert standalone page ranges. Article and report IDs keep their hyphens.
+        det = r['details']
+        if kind in {'J', 'C'}:
+            det = re.sub(r'(^|, )(\d+)-(\d+)$', r'\1\2–\3', det)
         venue = r['venue']
         year = r['year']
         if kind == 'J':
@@ -121,6 +127,8 @@ def bibliography(rows):
             imprint = f'. {venue}, {year}, {det}'
         elif kind == 'C':
             imprint = f'// {venue}, {year}' + (f': {det}' if det else '')
+        elif kind == 'D':
+            imprint = f". {r['place']}: {venue}, {year}. {det}"
         elif kind == 'EB/OL':
             imprint = f". arXiv:{det}{r['version']} ({r['version_date']}) [{CUTOFF.isoformat()}]"
         else:
@@ -156,7 +164,9 @@ def table(pairs, core=False):
         else:
             pdf = '未核实直链'
         publication = f"{r['venue']}, {r['year']}" + (', '+r['details'] if r['details'] else '')
-        if r['kind'] == 'EB/OL':
+        if r['kind'] == 'D':
+            publication = f"{r['place']}: {r['venue']}, {r['year']}. {r['details']}"
+        elif r['kind'] == 'EB/OL':
             publication = (f"arXiv:{r['details']}{r['version']}（预印本，{r['year']} 年首发，"
                            f"所引版本 {r['version_date']}）")
         note = r['core'] if core else r['note']
@@ -179,7 +189,10 @@ def readme(rows, count):
     recent_ct = collections.Counter(r['group'] for r in rows if recent(r))
     counts = '\n'.join(f'| {label} | {ct[key]} | {recent_ct[key]} |'
                         for key,label in GROUPS.items())
-    stats = {'N':len(rows), 'CORE':len(core), 'RECENT':sum(recent_ct.values()),
+    src = (ROOT / 'main.tex').read_text(encoding='utf-8')
+    titles = dict(re.findall(r'^\\newcommand\{\\(cnTitle|enTitle)\}\{([^{}]+)\}$', src, re.M))
+    stats = {'TITLE':titles['cnTitle'], 'ENGLISH':titles['enTitle'],
+             'N':len(rows), 'CORE':len(core), 'RECENT':sum(recent_ct.values()),
              'DOI':sum(bool(r['doi']) for r in rows), 'PDF':sum(bool(r['pdf']) for r in rows),
              'TESTED':sum(r.get('pdf_status')=='signature' for r in rows),
              'RESTRICTED':sum(bool(r['pdf']) and r.get('pdf_status')!='signature' for r in rows),
