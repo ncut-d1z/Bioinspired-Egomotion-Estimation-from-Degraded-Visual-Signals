@@ -35,7 +35,7 @@
 @@COUNTS@@
 | **合计** | **@@N@@** | **@@RECENT@@** |
 
-检索围绕模糊视野与航向判断、昆虫宽场运动神经元、局部特征抗退化性、失焦与曝光积分、法向流及自运动估计展开。通过出版方、PubMed、Europe PMC、CVF、arXiv 和机构库查找文献并追溯引文。优先比较同一研究中控制了输入、后端和评价单位的实验。正文区分原文实验、本文推导和拟验证的假设。书目收录量不代表全文精读量。
+检索围绕模糊视野与航向判断、昆虫宽场运动神经元、局部特征抗退化性、失焦与曝光积分、法向光流及自运动估计展开。通过出版方、PubMed、Europe PMC、CVF、arXiv 和机构库查找文献并追溯引文。优先比较同一研究中控制了输入、后端和评价单位的实验。正文区分原文实验、本文推导和拟验证的假设。书目收录量不代表全文精读量。
 
 ### 文献版本核查
 
@@ -46,7 +46,7 @@
 | @@ref:f43@@ · SSMB (`f43`) | [2608.27181v1](https://arxiv.org/abs/2608.27181v1)，2026-08-27 | [DBLP](https://dblp.org/rec/journals/corr/abs-2608-27181) |
 | @@ref:g30@@ · pySLAM (`g30`) | [2502.11955v4](https://arxiv.org/abs/2502.11955v4)，2026-11-29，2025 年首发 | [DBLP](https://dblp.org/rec/journals/corr/abs-2502-11955) · [作者目录](https://www.luigifreda.com/publications/) |
 | @@ref:g32@@ · 空间变化模糊核估计 (`g32`) | [2102.01026v2](https://arxiv.org/abs/2102.01026v2)，2021-04-26 | [DBLP](https://dblp.org/rec/journals/corr/abs-2102-01026) · [作者目录](https://www.upf.edu/web/patricia-vitoria/publications) |
-| @@ref:g17@@ · 事件惯性法向流 (`g17`) | 2026-11-18 在线发表，正式著录为 *Computer Vision and Image Understanding*, 2027, 274, 105008 | [出版方](https://www.sciencedirect.com/science/article/pii/S1077314226003759) · [Crossref](https://api.crossref.org/works/10.1016/j.cviu.2026.105008) |
+| @@ref:g17@@ · 事件惯性法向光流 (`g17`) | 2026-11-18 在线发表，正式著录为 *Computer Vision and Image Understanding*, 2027, 274, 105008 | [出版方](https://www.sciencedirect.com/science/article/pii/S1077314226003759) · [Crossref](https://api.crossref.org/works/10.1016/j.cviu.2026.105008) |
 
 跨年条目按卷期计年，未计入 2022—2026 年统计。文后预印本题名链接到所引版本，总表 PDF 入口可能随 arXiv 更新。
 
@@ -99,7 +99,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error opening.tex
 
 开题版保留小二号黑体题目、四号宋体加粗一级标题、小四号宋体加粗二三级标题和小四号宋体单倍行距正文。封面字段留空。可在 Git 已忽略的 `personal.tex` 中用 `\renewcommand{\studentName}{…}` 等命令设置个人信息，或写入 `\coverfalse` 隐藏封面。投稿版不读取该文件。
 
-[文献数据](literature.json)保存书目信息、研究方向、引用目的和精读问题。增删文献时同时改动数据和正文中的 `\cite{...}`，README 说明文字在[模板](tools/README.in.md)中维护。[同步脚本](tools/sync.py)使用 Python 3.9 及以上版本的标准库，按正文首次引用顺序生成 [references.tex](references.tex) 与本页两张文献表，并检查重复题名、重复 DOI、缺失条目、未引用条目及正文中缺少引用的图表。
+[文献数据](literature.json)保存书目信息、研究方向、引用目的和精读问题。增删文献时同时改动数据和正文中的 `\cite{...}`，README 说明文字在[模板](tools/README.in.md)中维护。[同步脚本](tools/sync.py)使用 Python 3.9 及以上版本的标准库，按正文首次引用顺序生成 [references.tex](references.tex) 与本页两张文献表，并检查重复题名、重复 DOI、缺失条目、未引用条目及正文中缺少引用的图表。论文与本页统一使用“法向光流”全称。同步脚本会检查两个 LaTeX 入口、各节正文和生成的书目与 README，发现简称时报告文件名。
 
 ```sh
 python3 tools/sync.py

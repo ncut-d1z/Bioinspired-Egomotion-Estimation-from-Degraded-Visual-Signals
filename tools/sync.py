@@ -14,7 +14,7 @@ GROUPS = {
     'human': '人类知觉与多感官整合', 'insect': '昆虫视觉与神经编码',
     'bionic': '仿生计算、机器人和神经形态视觉', 'feature': '局部特征、跟踪与匹配',
     'flow': '稠密光流与评价', 'blur': '模糊建模与图像复原',
-    'enhance': '增强、去模糊与定位', 'geometry': '自运动几何与法向流',
+    'enhance': '增强、去模糊与定位', 'geometry': '自运动几何与法向光流',
     'systems': '导航、里程计与系统实现', 'statistics': '统计误差与评测基准',
 }
 CUTOFF = date(2026, 12, 30)
@@ -22,18 +22,22 @@ YEAR = CUTOFF.year
 COLS = ('序号', '论文标题', '作者', '期刊/会议/出版社', '引用论文的目的', 'DOI', 'PDF 下载链接')
 
 
+def check_terminology(path, text):
+    # Allow for source line breaks inside a Chinese term.
+    if re.search(r'法\s*向\s*流', text):
+        raise ValueError(f'{path} 请统一使用“法向光流”全称')
+
+
 def cited():
     src = (ROOT / 'main.tex').read_text(encoding='utf-8')
+    check_terminology('main.tex', src)
+    check_terminology('opening.tex', (ROOT / 'opening.tex').read_text(encoding='utf-8'))
     parts = re.findall(r'\\input\{(sections/[^}]+)\}', src)
     sections = []
     for part in parts:
         source = (ROOT / (part + '.tex')).read_text(encoding='utf-8')
         section = re.sub(r'(?<!\\)%[^\n]*', '', source)
-        # Use the full name in the abstract and definition, then the short name.
-        if part != 'sections/abstract':
-            body = section.replace('法向光流（下文简称法向流）', '', 1) if part == 'sections/introduction' else section
-            if '法向光流' in body:
-                raise ValueError(f'{part} 定义后请统一使用“法向流”')
+        check_terminology(part + '.tex', section)
         sections.append(section)
     plain = '\n'.join(sections)
     if re.search(r'\\(?:sub)?paragraph\b|\\nocite\b', plain):
@@ -238,6 +242,8 @@ def main():
         if compiled != [(k,str(i)) for i,k in enumerate(keys,1)] or order != keys:
             sys.exit(f'{aux} 的引用顺序、编号或覆盖范围不符，请重新生成书目并编译')
     files={'references.tex':bibliography(rows), 'README.md':readme(rows,count)}
+    for path, text in files.items():
+        check_terminology(path, text)
     for core, section in [(True, 'core'), (False, 'all')]:
         block = files['README.md'].split(f'<a id="{section}"></a>',1)[1].split('<a id=',1)[0]
         ids = set()

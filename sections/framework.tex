@@ -18,7 +18,7 @@
   \node[signal] (local) at (2,-1.8) {\textbf{局部方向响应}\\频带选择与速度标定};
   \node[readout] (corr) at (0,-3.65) {\textbf{二维运动观测}\\稀疏对应或稠密光流};
   \node[readout] (photo) at (1,-3.65) {\textbf{直接光度比较}\\显式建模曝光内轨迹};
-  \node[readout] (grad) at (2,-3.65) {\textbf{法向流或方向证据}\\亮度导数或响应模板};
+  \node[readout] (grad) at (2,-3.65) {\textbf{法向光流或方向证据}\\亮度导数或响应模板};
   \node[readout,text width=.946\linewidth] (geom) at (1,-5.5)
     {\textbf{相机运动与场景约束}\quad 投影几何、深度共享、正深度与时间一致性\\
      核查深度或地图依赖，分离退化参数，评估可辨识性和观测相关性};
@@ -38,7 +38,7 @@
   \draw[guide] (human.west) -- ++(-.078,0) |- (geom.west);
   \draw[pass] (geom) -- (out);
  \end{tikzpicture}
- \caption{按观测依赖划分的自运动估计路线。实线表示可选择的计算路径，虚线表示生物证据启发的编码或加权策略。方向模板须经标定或用响应模型解释，不能直接代入法向流方程。}
+ \caption{按观测依赖划分的自运动估计路线。实线表示可选择的计算路径，虚线表示生物证据启发的编码或加权策略。方向模板须经标定或用响应模型解释，不能直接代入法向光流方程。}
  \label{fig:framework}
 \end{figure}
 
