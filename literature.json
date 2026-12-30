@@ -12,7 +12,8 @@
     "url": "https://doi.org/10.1007/s00359-022-01610-w",
     "note": "昆虫空间视觉综述。区分避障、着陆和路径积分各自需要的视流量，说明控制成功能支持何种结论。",
     "core": "对照平移段、转动段和不同任务所采纳的运动线索，确定生物行为证据的适用范围。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b02",
@@ -27,7 +28,10 @@
     "url": "https://doi.org/10.1016/j.conb.2019.10.007",
     "note": "昆虫航向控制。比较视流引起的转向补偿与平移速度调节，限定反馈控制能验证的运动分量。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "access_label": "出版页",
+    "access_url": "https://www.sciencedirect.com/science/article/pii/S095943881930114X",
+    "pdf_status": "portal"
   },
   {
     "key": "b03",
@@ -38,11 +42,12 @@
     "year": 2004,
     "details": "27(1), 679–696",
     "doi": "10.1146/annurev.neuro.27.070203.144343",
-    "pdf": "",
+    "pdf": "https://www.annualreviews.org/doi/pdf/10.1146/annurev.neuro.27.070203.144343",
     "url": "https://doi.org/10.1146/annurev.neuro.27.070203.144343",
     "note": "视觉运动计算。归纳飞行调速、测距和着陆中使用的低维变量，提供从行为倒推观测量的实例。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "b04",
@@ -57,7 +62,8 @@
     "url": "https://doi.org/10.1515/znb-1956-9-1004",
     "note": "相关型检测。追溯象鼻虫运动知觉实验，以延迟通道的乘积说明亮度序列怎样给出方向偏好。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "b05",
@@ -68,11 +74,12 @@
     "year": 2010,
     "details": "33(1), 49–70",
     "doi": "10.1146/annurev-neuro-060909-153155",
-    "pdf": "",
+    "pdf": "https://www.annualreviews.org/doi/pdf/10.1146/annurev-neuro-060909-153155",
     "url": "https://doi.org/10.1146/annurev-neuro-060909-153155",
     "note": "蝇类运动视觉。关联小视野运动检测、宽场神经元汇聚与视动行为，区分各级读出的功能。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "b06",
@@ -87,7 +94,8 @@
     "url": "https://doi.org/10.1038/nature09545",
     "note": "果蝇明暗通道。用增亮边与变暗边的独立处理解释为什么相同位移可能产生不同信号。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b07",
@@ -102,7 +110,8 @@
     "url": "https://doi.org/10.1007/s00359-019-01375-9",
     "note": "方向选择性。以果蝇局部回路为例，区分相关模型的计算等价性与神经实现。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b08",
@@ -117,7 +126,8 @@
     "url": "https://doi.org/10.7554/elife.47579",
     "note": "自然场景统计。说明 ON 与 OFF 的不对称处理如何削弱场景结构引起的速度响应波动。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b09",
@@ -132,7 +142,8 @@
     "url": "https://doi.org/10.1371/journal.pcbi.1005919",
     "note": "局部运动适应。比较持续背景与突变前景的响应，解释适应如何突出接近物而改变速度标定。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b10",
@@ -147,7 +158,8 @@
     "url": "https://doi.org/10.1038/s41593-025-01948-9",
     "note": "果蝇转向回路。考察强平移视流下左右不对称转动线索如何经竞争性去抑制而保留。",
     "core": "结合解剖、神经响应与行为干预，辨析抗平移干扰和抗光学模糊所需的不同实验。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "b11",
@@ -162,7 +174,8 @@
     "url": "https://doi.org/10.1038/384463a0",
     "note": "蝇类宽场编码。用单神经元的局部偏好图引出对特定自运动模式的选择性。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "b12",
@@ -177,7 +190,8 @@
     "url": "https://doi.org/10.1152/jn.1998.79.4.1902",
     "note": "感受野测绘。对照树突形态、视野位置和局部偏好方向，为球面视流模板提供实验依据。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b13",
@@ -192,7 +206,8 @@
     "url": "https://doi.org/10.1152/jn.00278.2005",
     "note": "群体解码。以垂直系统神经元的转轴估计分析积分窗、群体大小和相关噪声的共同影响。",
     "core": "区分电生理记录、拟合响应和贝叶斯解码三层证据，核查短时积分优势的前提。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b14",
@@ -207,7 +222,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5125229/",
     "note": "下行神经通路。检验大视场运动模式怎样传递给运动控制系统，区分上游编码与下游可用性。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b15",
@@ -222,7 +238,8 @@
     "url": "https://doi.org/10.1242/jeb.202.11.1491",
     "note": "自由飞行测量。用头部转动的时间分布解释平移视差在哪些时段更容易观测。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b16",
@@ -237,7 +254,8 @@
     "url": "https://doi.org/10.1371/journal.pbio.0030171",
     "note": "自然视流回放。揭示扫视间期残余旋转与平移的频率差异对空间布局编码的作用。",
     "core": "对读自然回放与常规刺激，分析同一神经元的响应为何容许不同功能解释。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b17",
@@ -252,7 +270,8 @@
     "url": "https://doi.org/10.1371/journal.pone.0135020",
     "note": "熊蜂归巢。以头部和身体偏航的时间差考察主动稳定视线如何延长有用的视差观测窗口。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b18",
@@ -267,7 +286,8 @@
     "url": "https://doi.org/10.1126/science.287.5454.851",
     "note": "蜜蜂里程知觉。以狭窄纹理通道改变舞蹈距离信号，说明累积视流受场景几何影响。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "b19",
@@ -282,7 +302,8 @@
     "url": "https://doi.org/10.1371/journal.pbio.0020211",
     "note": "自然地形对照。比较水面与陆地上飞行距离和摇摆时长的关系，揭示视觉里程读出的环境依赖。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b20",
@@ -297,7 +318,8 @@
     "url": "https://doi.org/10.1371/journal.pone.0019486",
     "note": "多视区调速。识别背侧、腹侧及侧前方视流在蜜蜂速度控制中的作用，说明裁剪视场可能丢失哪些线索。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b21",
@@ -312,7 +334,8 @@
     "url": "https://doi.org/10.1007/s00359-017-1212-6",
     "note": "对比敏感度。区分位置控制与物体辨别的视觉阈值，为低对比图像按任务评价提供依据。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "b22",
@@ -327,7 +350,8 @@
     "url": "https://doi.org/10.1007/s10071-020-01421-z",
     "note": "暗光避障实验。比较变暗前后的接近速度与转向距离，揭示主动减速对感知退化的补偿。",
     "core": "核查明暗条件下接近速度和转向距离的分离，设计固定速度对照以排除行为补偿。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "b23",
@@ -342,7 +366,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4843647/",
     "note": "亮度导向。指出通过间隙也可能依靠相对亮度，避免将通行成功唯一归因于视流。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "b24",
@@ -357,7 +382,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3831993/",
     "note": "视觉引导着陆。分析维持视角扩张率如何调节接近速度，说明无需独立获得绝对距离的条件。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "b25",
@@ -372,7 +398,8 @@
     "url": "https://doi.org/10.1016/j.cub.2017.08.052",
     "note": "蜜蜂路径积分模型。识别速度输入、朝向编码和累积状态各自的位置，限制单次视流观测的解释范围。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b26",
@@ -387,7 +414,8 @@
     "url": "https://doi.org/10.7554/elife.23496",
     "note": "果蝇航向积分。用角速度更新朝向的回路区分瞬时自转估计和跨时刻的内部航向状态。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b27",
@@ -402,7 +430,8 @@
     "url": "https://doi.org/10.1016/j.cub.2016.01.030",
     "note": "夜行天蛾视觉。由时空汇聚实验分析暗光灵敏度改善所伴随的频带限制。",
     "core": "检查空间、时间汇聚对对比敏感度的联合贡献，分清光学失焦、神经积分与数字降采样。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b28",
@@ -417,7 +446,8 @@
     "url": "https://doi.org/10.1126/science.aaa3042",
     "note": "低照度跟踪。用天蛾追随运动花朵的动态响应评估延迟增加对可跟踪频率的影响。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b29",
@@ -432,7 +462,8 @@
     "url": "https://doi.org/10.3389/fncom.2014.00083",
     "note": "视流模拟。以对比度加权的接近度说明局部运动响应幅度同时受纹理和物距支配。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b30",
@@ -447,7 +478,8 @@
     "url": "https://doi.org/10.1109/jproc.2014.2346763",
     "note": "仿生运动估计综述。沿生物运动检测模型、集成电路和异步传感器三条线索梳理局部观测的来源。",
     "core": "阅读预印本第 IV 节图 5 和硬件比较表，沿文献 24、31、35、45、77 回溯模型、实验与器件原作。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b31",
@@ -462,7 +494,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1357309/",
     "note": "兔视网膜。用非偏好方向的抑制解释方向选择性，和延迟相关、运动能量计算作机制对照。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "b32",
@@ -477,7 +510,8 @@
     "url": "https://doi.org/10.1364/josaa.2.000284",
     "note": "时空运动能量。通过正交滤波器的平方和提取方向证据，说明运动检测可绕过离散特征配对。",
     "core": "推敲正交相位求和及方向拮抗，分辨相位敏感度下降与对比度不变性。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b33",
@@ -492,7 +526,8 @@
     "url": "https://doi.org/10.1016/j.neuron.2011.08.031",
     "note": "比较视觉生理。对照昆虫和脊椎动物的方向选择回路，避免将功能相近视为结构相同。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "b34",
@@ -507,7 +542,8 @@
     "url": "https://doi.org/10.1371/journal.pcbi.1000555",
     "note": "自然图像速度编码。用采样间距与接受角的联合扫描检验预采样模糊对角速度判别的影响。",
     "core": "精读图 4 的平均 Z 分数、采样代价和相邻参数组比较，界定非零最优模糊的证据边界。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b35",
@@ -522,7 +558,8 @@
     "url": "https://doi.org/10.1007/s004220000163",
     "note": "宽场匹配滤波。用场景距离与运动先验预测局部偏好，连接实测感受野与统计估计。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "b36",
@@ -537,7 +574,8 @@
     "url": "https://doi.org/10.1371/journal.pone.0128413",
     "note": "自适应匹配滤波。区分已知距离时的线性等价、未知距离下的偏差与近球面视场的参数简化。",
     "core": "检查与 Koenderink 和 van Doorn 方法的等价条件及八参数表示，判断能否迁移到有限视场。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b37",
@@ -552,7 +590,8 @@
     "url": "https://doi.org/10.1371/journal.pcbi.1004339",
     "note": "仿生避障模型。考察仅用检测器输出的空间分布能否在重复通过障碍物时形成相近路线。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b38",
@@ -567,7 +606,8 @@
     "url": "https://doi.org/10.1371/journal.pone.0230620",
     "note": "六足机器人。用低分辨率广视场和实物绕障实验说明导航控制所需观测，限定对完整位姿估计的外推。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b39",
@@ -582,7 +622,8 @@
     "url": "https://doi.org/10.1016/j.asd.2017.06.003",
     "note": "机器人导航综述。比较居中、沿墙与避障控制律，辨认不同闭环利用的视流分量。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b40",
@@ -597,7 +638,8 @@
     "url": "https://doi.org/10.1109/jproc.2014.2312916",
     "note": "仿生机器人史。以从生理测量到机器人验证的往返过程区分行为复现和神经机制证实。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b41",
@@ -608,11 +650,12 @@
     "year": 2025,
     "details": "20(1), 016007",
     "doi": "10.1088/1748-3190/ad8d99",
-    "pdf": "",
+    "pdf": "https://iopscience.iop.org/article/10.1088/1748-3190/ad8d99/pdf",
     "url": "https://doi.org/10.1088/1748-3190/ad8d99",
     "note": "无人机着陆。以逼近敏感通路启发的单目控制律检验缺少独立距离测量时的着陆可行性。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "b42",
@@ -627,7 +670,8 @@
     "url": "https://doi.org/10.1023/a:1008361525235",
     "note": "模拟芯片。用相关式传感器的实测对比度依赖和噪声响应验证硬件鲁棒性。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b43",
@@ -642,7 +686,8 @@
     "url": "https://doi.org/10.1109/jssc.2007.914337",
     "note": "异步对比度传感。说明以逐像素变化阈值触发事件的观测机理，指出微弱亮度变化可能漏报。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b44",
@@ -657,7 +702,8 @@
     "url": "https://doi.org/10.1109/tpami.2020.3008413",
     "note": "事件视觉综述。比较帧曝光和异步亮度变化记录，区分减轻运动拖影与保留失焦细节。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b45",
@@ -672,7 +718,10 @@
     "url": "https://doi.org/10.1109/tnnls.2013.2273537",
     "note": "事件局部运动。由时空事件曲面的局部几何提取运动，说明孔径问题在异步观测下仍会出现。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "access_label": "IEEE 阅读器",
+    "access_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6589170",
+    "pdf_status": "portal"
   },
   {
     "key": "b46",
@@ -687,7 +736,8 @@
     "url": "https://doi.org/10.1109/cvpr.2018.00407",
     "note": "事件运动补偿。通过对齐事件提高聚集程度，说明几何参数可在无清晰强度帧条件下估计。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "b47",
@@ -702,7 +752,8 @@
     "url": "https://doi.org/10.1145/3589737.3605978",
     "note": "脉冲视流与自运动。分析先汇聚法向流再求运动的方案，以及局部补全误差向全局传递的风险。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "b48",
@@ -717,7 +768,8 @@
     "url": "https://doi.org/10.1126/scirobotics.adi0591",
     "note": "神经形态飞控。核查原始事件、自运动观测和惯性姿态在闭环中的分工，限定纯视觉结论。",
     "core": "分开审查视觉网络输出、地面平面假设及控制器所用惯性姿态，明确飞行演示能验证哪些状态。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b49",
@@ -732,7 +784,8 @@
     "url": "https://doi.org/10.1016/j.neunet.2025.107730",
     "note": "事件视流网络。用 ST-FlowNet 的时序融合分析脉冲网络如何输出稠密运动及其评价层级。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b50",
@@ -747,7 +800,8 @@
     "url": "https://doi.org/10.1016/j.neunet.2025.107447",
     "note": "神经形态能耗对照。考察相近激活稀疏度下的时延和访存，约束对脉冲网络节能优势的解释。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "b51",
@@ -762,7 +816,10 @@
     "url": "https://www.sciencedirect.com/science/article/pii/S0925231226007770",
     "note": "扩张视流避障。说明前行时的视流波动可用于推断相对接近顺序，区分碰撞风险图与度量深度图。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "access_label": "出版页",
+    "access_url": "https://www.sciencedirect.com/science/article/pii/S0925231226007770",
+    "pdf_status": "portal"
   },
   {
     "key": "b52",
@@ -777,7 +834,8 @@
     "url": "https://doi.org/10.1038/s41467-024-53173-w",
     "note": "双侧视流整合。从神经元电耦合与航向控制的联系审查两侧输入的依赖性。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "b53",
@@ -792,7 +850,8 @@
     "url": "https://doi.org/10.1038/s41586-025-09276-5",
     "note": "复眼采样几何。用小眼朝向不均匀性解释不同视野位置的方向调谐，为球面采样权重提供依据。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "b54",
@@ -807,7 +866,8 @@
     "url": "https://doi.org/10.1242/jeb.249763",
     "note": "三维觅食。用地面线索与地标高度操纵检验腹侧视流对目标高度记忆的贡献及近地限制。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "f01",
@@ -822,7 +882,8 @@
     "url": "https://publications.ri.cmu.edu/an-iterative-image-registration-technique-with-an-application-to-stereo-vision-ijcai",
     "note": "从局部配准的迭代线性化出发，解释残留梯度如何约束小位移。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f02",
@@ -837,7 +898,8 @@
     "url": "https://publications.ri.cmu.edu/shape-and-motion-from-image-streams-a-factorization-method-part-3-detection-and-tracking-of-point-features",
     "note": "沿 KLT 技术报告追溯选点、跟踪与窗口条件的关系，区分特征失踪和坐标误差。",
     "core": "",
-    "kind": "R"
+    "kind": "R",
+    "pdf_status": "signature"
   },
   {
     "key": "f03",
@@ -852,7 +914,8 @@
     "url": "https://doi.org/10.1109/CVPR.1994.323794",
     "note": "以结构张量最小特征值解释模糊下的弱约束方向，区分局部可跟踪性与相机运动可辨识性。",
     "core": "从位移正规方程重建最小特征值判据，检查其对白噪声、纹理和亮度模型的依赖。",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f04",
@@ -867,7 +930,8 @@
     "url": "https://doi.org/10.5244/C.2.23",
     "note": "利用局部二阶矩说明失焦对边缘和角点响应的不同影响。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f05",
@@ -882,7 +946,8 @@
     "url": "https://doi.org/10.1007/11744023_34",
     "note": "分析 FAST 的圆周灰度比较如何受局部对比度和检测阈值制约。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f06",
@@ -897,7 +962,8 @@
     "url": "https://doi.org/10.1023/B:VISI.0000029664.99615.94",
     "note": "从高斯差分极值与局部梯度描述，区分尺度变化和光学失焦。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "f07",
@@ -912,7 +978,8 @@
     "url": "https://doi.org/10.1016/j.cviu.2007.09.014",
     "note": "引入近似 Hessian 响应，为比较失焦专用斑点检测器提供基线。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "f08",
@@ -927,7 +994,8 @@
     "url": "https://doi.org/10.1007/978-3-642-15561-1_56",
     "note": "用强度比较的符号说明平滑与噪声怎样共同影响二值描述子。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f09",
@@ -942,7 +1010,8 @@
     "url": "https://doi.org/10.1109/ICCV.2011.6126544",
     "note": "拆分 ORB 的候选角点、方向和旋转采样误差，给退化图像匹配建立稀疏基线。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f10",
@@ -957,7 +1026,8 @@
     "url": "https://doi.org/10.1109/ICCV.2011.6126542",
     "note": "比较长短采样对在方向估计与局部二值描述中的分工。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f11",
@@ -972,7 +1042,8 @@
     "url": "https://doi.org/10.1007/978-3-642-33783-3_16",
     "note": "比较非线性扩散和高斯尺度空间对边缘结构的保留。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f12",
@@ -987,7 +1058,8 @@
     "url": "https://doi.org/10.1023/B:VISI.0000027790.02288.f2",
     "note": "说明几何尺度和仿射适应的目标，限定将其用于失焦图像的推断范围。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "f13",
@@ -1002,7 +1074,8 @@
     "url": "https://doi.org/10.1109/TPAMI.2005.188",
     "note": "依据第 4.4 节的模糊实验，考察已有特征区域上描述子的判别能力。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "f14",
@@ -1017,7 +1090,8 @@
     "url": "https://doi.org/10.1007/s11263-005-3848-x",
     "note": "比较逐渐失焦时结构化与纹理场景的区域重复率及绝对对应数量。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "f15",
@@ -1032,7 +1106,8 @@
     "url": "https://doi.org/10.1109/CVPR.2017.410",
     "note": "区分图像块验证、匹配和检索协议，引出另行合成运动模糊的 Blur-HPatches。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f16",
@@ -1047,7 +1122,10 @@
     "url": "https://doi.org/10.1109/TIP.2016.2555702",
     "note": "在圆盘失焦下比较二阶与四阶响应，说明匹配可绕开显式核估计和去卷积。",
     "core": "核对 DBI-SIFT 和 DBI-SURF 的斑点模型及清晰对模糊、模糊对模糊两类实验。",
-    "kind": "J"
+    "kind": "J",
+    "access_label": "IEEE 阅读器",
+    "access_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7456283",
+    "pdf_status": "portal"
   },
   {
     "key": "f17",
@@ -1062,7 +1140,8 @@
     "url": "https://doi.org/10.1109/CVPRW.2018.00060",
     "note": "引入联合学习的检测与描述基线，连接清晰、低照度和合成模糊三种测试。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f18",
@@ -1077,7 +1156,8 @@
     "url": "https://doi.org/10.1109/CVPR42600.2020.00499",
     "note": "讨论上下文与未匹配点处理如何影响低照度下的相对位姿成功率。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f19",
@@ -1092,7 +1172,8 @@
     "url": "https://doi.org/10.1109/CVPR46437.2021.00881",
     "note": "区分绕开独立关键点检测和绕开对应关系，作为弱纹理匹配对照。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f20",
@@ -1107,7 +1188,8 @@
     "url": "https://doi.org/10.1109/ICCV51070.2023.01616",
     "note": "引入根据图像对难度调整计算量的匹配策略，提示同时度量困难帧耗时。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f21",
@@ -1122,7 +1204,8 @@
     "url": "https://doi.org/10.1109/CVPR52733.2024.00259",
     "note": "提供轻量稀疏与半稠密匹配对照，考察固定算力下保留多少对应。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f22",
@@ -1137,7 +1220,8 @@
     "url": "https://doi.org/10.1007/s11263-011-0431-5",
     "note": "用带平面真值和多档运动模糊的视频分离检测、描述与跟踪评价。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "f23",
@@ -1152,7 +1236,8 @@
     "url": "https://starslab.ca/wp-content/papercite-data/pdf/2015_peretroukhin_get.pdf",
     "note": "依据六种纹理、九档转速的 KLT 误差分布，讨论沿运动方向调整测量方差。",
     "core": "核查图 2、4、5 中误差均值、水平与垂直方差及清晰度分数的不同变化。",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f24",
@@ -1167,7 +1252,8 @@
     "url": "https://doi.org/10.1109/WACV57701.2024.00333",
     "note": "比较 Blur-HPatches 上直接检测与先去模糊再检测的重复率，隔离检测环节的收益。",
     "core": "逐列对照表 3 和表 4 的相同图像对及难度，区分重复检测率与位姿精度。",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "entry"
   },
   {
     "key": "f25",
@@ -1182,7 +1268,10 @@
     "url": "https://doi.org/10.1109/IROS60139.2025.11245810",
     "note": "从随局部运动调节感受野的描述子设计，考察模糊下的单应与相对位姿估计。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "access_label": "IEEE 阅读器",
+    "access_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11245810",
+    "pdf_status": "portal"
   },
   {
     "key": "f26",
@@ -1197,7 +1286,8 @@
     "url": "https://doi.org/10.1109/ICCV48922.2021.00597",
     "note": "以 48 种曝光设置下的相对位姿合格比例，比较图像增强和 ORB、RootSIFT、SuperPoint 的组合。",
     "core": "核对表 1 的 88 种组合与位姿阈值，并检查 RAW 输入带来的信息差异。",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f27",
@@ -1212,7 +1302,8 @@
     "url": "https://doi.org/10.1109/CVPR54509.2026.03186",
     "note": "比较原始低照度多视图输入和单目相邻帧的约束差异，限定暗光重建结果的适用范围。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f28",
@@ -1227,7 +1318,8 @@
     "url": "https://doi.org/10.3390/s26165249",
     "note": "用 ORB 与 SIFT 在特征、几何和轨迹层面的不同排序，检验恢复图像细节能否稳定改善里程计。",
     "core": "核对核长和方向对照，特别留意合成曝光、RGB-D 位姿估计和序列平均对结论的限制。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "f29",
@@ -1242,7 +1334,8 @@
     "url": "https://doi.org/10.1016/0004-3702(81)90024-2",
     "note": "用全局平滑项解释弱梯度区的光流为何能被填充，以及为何填充值依赖先验。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "f30",
@@ -1257,7 +1350,8 @@
     "url": "https://doi.org/10.1007/3-540-45103-X_50",
     "note": "比较局部二次多项式位移估计与一阶亮度梯度法对邻域结构的依赖。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f31",
@@ -1272,7 +1366,8 @@
     "url": "https://doi.org/10.1007/978-3-540-74936-3_22",
     "note": "分析总变分与绝对值残差怎样处理运动边界和异常值，限定其对模糊的作用。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f32",
@@ -1287,7 +1382,8 @@
     "url": "https://doi.org/10.1007/978-3-030-58536-5_24",
     "note": "以全对相关和迭代更新为现代稠密基线，讨论邻域共享及跨域泛化。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f33",
@@ -1302,7 +1398,8 @@
     "url": "https://doi.org/10.1007/BF01420984",
     "note": "把微分、匹配、能量和相位方法放在精度、可靠性与覆盖率三个维度下比较。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "f34",
@@ -1317,7 +1414,8 @@
     "url": "https://doi.org/10.1007/s11263-010-0390-2",
     "note": "借助 Middlebury 的分区评价，区分无纹理区与运动边界的误差。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "f35",
@@ -1332,7 +1430,8 @@
     "url": "https://doi.org/10.1007/978-3-642-33783-3_44",
     "note": "用 MPI Sintel 的不同渲染版本考察复合成像退化，避免把版本差异全归因于失焦。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f36",
@@ -1347,7 +1446,8 @@
     "url": "https://doi.org/10.1109/ICCV.2015.316",
     "note": "从合成数据训练稠密光流出发，讨论训练分布隐含的运动先验。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f37",
@@ -1362,7 +1462,8 @@
     "url": "https://doi.org/10.1109/CVPR.2018.00931",
     "note": "比较特征金字塔、变形与局部代价体对粗尺度初值的依赖。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f38",
@@ -1377,7 +1478,10 @@
     "url": "https://doi.org/10.1109/TPAMI.2021.3130302",
     "note": "说明多曝光伪标签和暗光训练可以直接服务于光流，并指出伪标签可能继承教师误差。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "access_label": "IEEE 阅读器",
+    "access_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9626625",
+    "pdf_status": "portal"
   },
   {
     "key": "f39",
@@ -1392,7 +1496,8 @@
     "url": "https://doi.org/10.1109/ICCVW69036.2025.00054",
     "note": "区分同分布精度和分布转移后的相对表现，为跨相机、跨退化评测设定基线。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "entry"
   },
   {
     "key": "f40",
@@ -1407,7 +1512,8 @@
     "url": "https://doi.org/10.1109/CVPR52734.2025.02597",
     "note": "用可控的形状与纹理扰动检验光流网络利用何种线索，提示区分外观变化与真实运动。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "entry"
   },
   {
     "key": "f41",
@@ -1422,7 +1528,8 @@
     "url": "https://doi.org/10.1109/CVPR52734.2025.00208",
     "note": "对比借助 RGB 与深度协同训练的隐式特征增强和显式亮度复原。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "entry"
   },
   {
     "key": "f42",
@@ -1437,7 +1544,8 @@
     "url": "https://doi.org/10.1109/ICPR.2018.8546041",
     "note": "作为惯性辅助校正的对照，说明额外的曝光运动信息怎样帮助特征定位和匹配。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "f43",
@@ -1452,7 +1560,8 @@
     "url": "https://doi.org/10.48550/arXiv.2608.27181",
     "note": "比较自监督与清晰帧检测器监督对模糊特征的影响，追踪重复性到相对位姿的评价。",
     "core": "",
-    "kind": "EB/OL"
+    "kind": "EB/OL",
+    "pdf_status": "signature"
   },
   {
     "key": "d01",
@@ -1467,7 +1576,8 @@
     "pdf": "https://www.crcv.ucf.edu/papers/CVPR96.pdf",
     "note": "在逐次曝光间联合求仿射运动与失焦变化，给出焦平面相对移动的早期建模先例。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "d02",
@@ -1482,7 +1592,10 @@
     "pdf": "",
     "note": "用两幅图像的导数联合约束失焦差和空间位移，解释为何需要区分图像位移与散焦变化。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "access_label": "出版页",
+    "access_url": "https://www.sciencedirect.com/science/article/pii/S0262885603001707",
+    "pdf_status": "portal"
   },
   {
     "key": "d03",
@@ -1497,7 +1610,8 @@
     "pdf": "https://www.merl.com/publications/docs/TR2012-030.pdf",
     "note": "在变焦点视频中分析光流偏差，检验焦点变化破坏帧间亮度一致性的机制。",
     "core": "对照焦点改变前后的运动估计，找出失焦变化如何进入光流偏差。",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "d04",
@@ -1512,7 +1626,8 @@
     "pdf": "https://cvg.unibe.ch/media/publications/pdf/sellent2014coded.pdf",
     "note": "以编码孔径的深度依赖响应建立稠密对应，明确额外光学编码带来的条件。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "d05",
@@ -1527,7 +1642,8 @@
     "pdf": "https://www.dgp.toronto.edu/WildDFD/files/paper.pdf",
     "note": "用小失焦图像块的均衡滤波及局部似然联合分析深度与光流，限定均衡法的适用范围。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "d06",
@@ -1542,7 +1658,8 @@
     "pdf": "https://albertopretto.altervista.org/papers/prettoICRA2009.pdf",
     "note": "以步行机器人为例，阐明局部模糊核怎样改变尺度空间、特征选择和单目运动估计。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "d07",
@@ -1557,7 +1674,8 @@
     "pdf": "https://pages.cs.wisc.edu/~lizhang/projects/blurflow/portz-cvpr2012.pdf",
     "note": "在光流变形模型中计入空间变化的运动模糊，作为在观测域匹配的基准。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "d08",
@@ -1572,7 +1690,8 @@
     "pdf": "https://webspace.science.uu.nl/~veltk101/publications/art/jelecimaging2015.pdf",
     "note": "分别修正模糊光流的数据项和边缘正则项，区分外观不一致与运动边界混合。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "d09",
@@ -1587,7 +1706,10 @@
     "pdf": "",
     "note": "从曝光轨迹构造匹配先验和模糊掩码，说明同一模糊既能约束运动又能降低特征可靠性。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "access_label": "IEEE 阅读器",
+    "access_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10636188",
+    "pdf_status": "portal"
   },
   {
     "key": "d10",
@@ -1602,7 +1724,8 @@
     "pdf": "https://arxiv.org/pdf/1603.04265",
     "note": "联合估计双向光流、失焦图与潜在清晰帧，比较混合模糊模型和直接运动估计的未知量。早期题名为 Dynamic Scene Deblurring using a Locally Adaptive Linear Blur Model，按正式期刊版合并。",
     "core": "分清双向光流、失焦参数和清晰图像分别受到哪些约束。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "d11",
@@ -1617,7 +1740,10 @@
     "pdf": "",
     "note": "利用频谱相关和倒谱峰估计失焦半径与运动长度，检验有限参数混合核可以恢复什么。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "access_label": "IEEE 阅读器",
+    "access_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10271021",
+    "pdf_status": "portal"
   },
   {
     "key": "d12",
@@ -1632,7 +1758,10 @@
     "pdf": "",
     "note": "借助真实采集的配对数据联合训练两类去模糊网络，区分任务共享与同一像素的成因分离。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "access_label": "出版页",
+    "access_url": "https://www.sciencedirect.com/science/article/pii/S0925231223011190",
+    "pdf_status": "portal"
   },
   {
     "key": "d13",
@@ -1647,7 +1776,10 @@
     "pdf": "",
     "note": "将运动、失焦及组合核纳入判别特征，追溯局部模糊检测对核集合的依赖。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "access_label": "IEEE 阅读器",
+    "access_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7244207",
+    "pdf_status": "portal"
   },
   {
     "key": "d14",
@@ -1662,7 +1794,8 @@
     "pdf": "https://doip.buaa.edu.cn/AutomaticblurtypeclassificationviaensembleSVM.pdf",
     "note": "以集成支持向量机分类整幅图像，界定单一退化标签对混合情形的表达限制。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "d15",
@@ -1677,7 +1810,8 @@
     "pdf": "https://cg.postech.ac.kr/papers/Kim2018Defocus.pdf",
     "note": "用多尺度上下文划分失焦及运动模糊区域，讨论低纹理处使用上下文证据的代价。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "d16",
@@ -1692,7 +1826,8 @@
     "pdf": "https://ietresearch.onlinelibrary.wiley.com/doi/pdf/10.1049/iet-ipr.2018.5663",
     "note": "从结构边缘和霍夫变换估计局部模糊，解释区域级判别依赖的边缘方向信息。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "d17",
@@ -1707,7 +1842,8 @@
     "pdf": "https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/8/10877/files/2019/01/CVPR2008_deblur-2gq4iux.pdf",
     "note": "由图像梯度的频域结构辨认运动模糊，考察直线运动假设如何约束可推断的轨迹。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "d18",
@@ -1722,7 +1858,8 @@
     "pdf": "https://proceedings.neurips.cc/paper_files/paper/2006/file/2bb0502c80b7432eee4c5847a5fd077b-Paper.pdf",
     "note": "以不同物体分层模糊为例说明全图单核模型的失效。收录 NeurIPS 2006 会议论文的 2007 年 MIT Press 版。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "d19",
@@ -1737,7 +1874,8 @@
     "pdf": "https://openaccess.thecvf.com/content_cvpr_2015/papers/Shi_Just_Noticeable_Defocus_2015_CVPR_paper.pdf",
     "note": "依据边缘稀疏表示检测微弱失焦，区分局部可感知模糊与几何跟踪失败。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "entry"
   },
   {
     "key": "d20",
@@ -1752,7 +1890,8 @@
     "pdf": "https://arxiv.org/pdf/1811.10185",
     "note": "采用仅相位图像自相关求运动核，说明模糊轴及长度和有符号位移之间的区别。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "d21",
@@ -1767,7 +1906,8 @@
     "pdf": "https://people.csail.mit.edu/billf/papers/deconvLevinEtalCVPR09.pdf",
     "note": "分析联合最大后验估计偏向无模糊解的原因，界定盲复原的先验依赖。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "d22",
@@ -1782,7 +1922,8 @@
     "pdf": "https://arxiv.org/pdf/1709.05745",
     "note": "把位姿、深度、去模糊和超分辨率置于多帧成像模型内，展示以场景结构换取一致性的方案。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "d23",
@@ -1797,7 +1938,8 @@
     "pdf": "https://arxiv.org/pdf/2103.13684",
     "note": "跟踪时再模糊参考图像，关键帧仍需复原，用以区分局部直接跟踪与全流程免复原。",
     "core": "分别检查关键帧复原、曝光内轨迹和后端几何的作用。",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "d24",
@@ -1812,7 +1954,8 @@
     "pdf": "https://openaccess.thecvf.com/content/CVPR2022/papers/Li_All-in-One_Image_Restoration_for_Unknown_Corruption_CVPR_2022_paper.pdf",
     "note": "以 AirNet 说明可学习隐式退化表征，界定通用复原实验与混合模糊物理辨识的差别。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "entry"
   },
   {
     "key": "d25",
@@ -1827,7 +1970,8 @@
     "pdf": "https://arxiv.org/pdf/2411.08279",
     "note": "在 RGB-D 辐射场建图中积分曝光轨迹，比较显式深度输入和纯单目测量的边界。链接为异题预印本。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "d26",
@@ -1842,7 +1986,8 @@
     "pdf": "https://opus.lib.uts.edu.au/bitstream/10453/120189/4/RAL_tomoyuki_0711.pdf",
     "note": "利用失焦深度校正单目建图尺度漂移，明确几何基准之外新增的光学尺度线索。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "d27",
@@ -1857,7 +2002,8 @@
     "pdf": "https://arxiv.org/pdf/2002.04070",
     "note": "通过可微再模糊从模糊序列学习复原，区分训练时免清晰标签与推理时免复原。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "d28",
@@ -1872,7 +2018,8 @@
     "pdf": "https://vbn.aau.dk/ws/portalfiles/portal/770410304/3653946.3653970.pdf",
     "note": "用 EuRoC 的分组对照拆开去模糊与重选像素的效应，检验均值改善能否逐序列成立。",
     "core": "重读表 1 的逐序列消融，分离输入复原与采样权重的贡献。",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "d29",
@@ -1887,7 +2034,8 @@
     "pdf": "https://cv.snu.ac.kr/publication/conf/2011/SLMAD_ICCV2011.pdf",
     "note": "以位姿和三维结构估计模糊核，再借反卷积扩大关联范围，说明跟踪与复原的双向耦合。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "d30",
@@ -1902,7 +2050,8 @@
     "pdf": "https://stax.strath.ac.uk/downloads/v118rf34f?locale=en",
     "note": "博士论文第 5 章提出 EID-SLAM，按帧选择是否锐化及复原，量化跟踪精度与额外时间成本。",
     "core": "",
-    "kind": "D"
+    "kind": "D",
+    "pdf_status": "signature"
   },
   {
     "key": "d31",
@@ -1917,7 +2066,8 @@
     "pdf": "https://downloads.hindawi.com/journals/jr/2019/5015741.pdf",
     "note": "比较四种暗光处理与三种定位前端，区分仿生视网膜处理带来的跟踪完整性和轨迹精度收益。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "d32",
@@ -1932,7 +2082,10 @@
     "pdf": "",
     "note": "在两组 ETH3D 暗光序列上检验直方图先验增强的位姿误差，限定结论对应的照明条件。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "access_label": "IEEE 阅读器",
+    "access_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10786104",
+    "pdf_status": "portal"
   },
   {
     "key": "d33",
@@ -1947,7 +2100,8 @@
     "pdf": "https://www.mdpi.com/1424-8220/22/22/8967/pdf?version=1669100570",
     "note": "联合调整图像处理、特征分布与匹配筛选，说明为何需要逐模块消融来归因。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "d34",
@@ -1962,7 +2116,8 @@
     "pdf": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/rob.22595",
     "note": "比较直接法与特征法在可控辅助照明下的表现，检验图像质量排序与轨迹排序能否一致。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "d35",
@@ -1977,7 +2132,8 @@
     "pdf": "https://iopscience.iop.org/article/10.1088/1742-6596/2402/1/012010/pdf",
     "note": "以亮度分组触发不同校正策略，作为保留正常帧、选择性增强异常帧的对照。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "d36",
@@ -1992,7 +2148,8 @@
     "pdf": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2023.1133881/pdf",
     "note": "以水下低照度序列检验增强前后轨迹误差，可对照收益方向相反的真实片段。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "d37",
@@ -2007,7 +2164,8 @@
     "pdf": "https://ietresearch.onlinelibrary.wiley.com/doi/pdf/10.1049/iet-ipr.2020.1129",
     "note": "以局部描述和匹配评价增强效果，为区分图像质量、对应质量及最终位姿提供中间指标。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "d38",
@@ -2022,7 +2180,8 @@
     "pdf": "https://arxiv.org/pdf/2603.26810",
     "note": "在运动模糊和失焦数据上检验前馈去模糊与三维重渲染，限定无地图方法的比较范围。",
     "core": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "d39",
@@ -2037,7 +2196,8 @@
     "pdf": "https://arxiv.org/pdf/2503.17358",
     "note": "从单帧拖影估计曝光内运动场和深度，结合邻帧消除方向歧义，揭示单帧有符号速度的限制。",
     "core": "将第 4.3 节的邻帧定号与单帧速度预测分开，辨别单帧证据的极限。",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "d40",
@@ -2052,7 +2212,8 @@
     "pdf": "https://www.frontiersin.org/journals/signal-processing/articles/10.3389/frsip.2024.1417363/pdf",
     "note": "采用惯性信息触发选择性恢复并提出 BlurVO 数据集，区分辅助传感器与纯视觉的收益。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "h01",
@@ -2067,7 +2228,8 @@
     "details": "158, 49-57",
     "note": "模糊场景知觉。用平移、旋转及复合刺激区分场景辨认的收益与相机运动参数的恢复。",
     "core": "对照三组刺激和一周后的静态测试，辨别运动线索与后续识别记忆。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h02",
@@ -2082,7 +2244,8 @@
     "details": "83(7), 1349-1362",
     "note": "模拟低视力。以步行和轮椅移动中的距离与速度高估说明保留感知能力仍可能伴有方向明确的偏差。",
     "core": "追踪速度判断与距离高估的联系，审查真实行走中保留的非视觉信息。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h03",
@@ -2097,7 +2260,8 @@
     "details": "16(1), 20416695251317148",
     "note": "航向心理物理。单眼遮滤与视流稀疏程度的交互为退化强度与有效观测密度的双因素实验提供依据。",
     "core": "逐项核对双眼条件、视流丰富度、偏差及绝对误差，不把单眼遮滤等同于单目相机。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h04",
@@ -2107,12 +2271,13 @@
     "year": 2001,
     "venue": "Nature Neuroscience",
     "doi": "10.1038/84054",
-    "pdf": "",
+    "pdf": "https://www.nature.com/articles/nn0201_213.pdf",
     "url": "https://pubmed.ncbi.nlm.nih.gov/11175884/",
     "details": "4(2), 213-216",
     "note": "步行控制。比较孤立目标与增加场景纹理后的行走轨迹，说明目标方位和全场运动可以互补。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "h05",
@@ -2127,7 +2292,8 @@
     "details": "18(2), e1009575",
     "note": "自然视网膜运动。以行走和注视记录区分眼动后的视流与头部坐标系的几何运动场。",
     "core": "核查坐标系转换和注视稳定如何改变视流结构，界定相机类比的边界。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "h06",
@@ -2142,7 +2308,8 @@
     "details": "29(49), 15601-15612",
     "note": "视觉与前庭融合。以可靠性操纵和线索冲突说明不同通道权重可随时间变化。",
     "core": "检验人和猕猴的实际权重与简单逆方差预测之间的偏离。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h07",
@@ -2157,7 +2324,8 @@
     "details": "5(4), 437-459",
     "note": "碰撞时间理论。给出可直接服务制动决策的尺度比值，用以界定行为控制所需的最低信息。 出版商 PDF 可能需要订阅。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h08",
@@ -2167,12 +2335,13 @@
     "year": 1988,
     "venue": "Journal of Experimental Psychology: Human Perception and Performance",
     "doi": "10.1037/0096-1523.14.4.646",
-    "pdf": "",
+    "pdf": "https://psycnet.apa.org/journals/xhp/14/4/646.pdf",
     "url": "https://pubmed.ncbi.nlm.nih.gov/2974874/",
     "details": "14(4), 646-660",
     "note": "平移航向知觉。通过整体放射状视流与局部线索的对照，引出视场覆盖和约束方向分布。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h09",
@@ -2187,7 +2356,8 @@
     "details": "10(11), 8",
     "note": "低视力环境识别。拆分斜坡和台阶的轮廓连续性及图像高度线索，说明退化对线索有选择性。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h10",
@@ -2202,7 +2372,8 @@
     "details": "101(6), 399-407",
     "note": "低视力照明实验。区分危险识别的客观正确率和主观信心，为置信度校准提供行为对照。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h11",
@@ -2217,7 +2388,8 @@
     "details": "415(6870), 429-433",
     "note": "视觉与触觉融合。提供方差加权的受控实验参照，同时限定由物体属性判断外推到航向任务的范围。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "h12",
@@ -2232,7 +2404,8 @@
     "details": "11(10), 1201-1210",
     "note": "灵长类多感官编码。以猕猴 MSTd 神经活动和行为选择的相关性解释群体读出的可能基础。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h13",
@@ -2247,7 +2420,8 @@
     "details": "15(1), 146-154",
     "note": "神经可靠性编码。考察单神经元对不同可靠性输入的组合，联系可调权重与行为误差。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h14",
@@ -2262,7 +2436,8 @@
     "details": "25(13), 10",
     "note": "视流分解。比较估计自身航向与判断独立物体运动所需的时间，提示动态外点应单列测试。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h15",
@@ -2277,7 +2452,8 @@
     "details": "19(10), e0311992",
     "note": "连续心理物理。把运动速度和纹理稀疏程度对判断精度及响应延迟的影响分开评估。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "h16",
@@ -2292,7 +2468,8 @@
     "details": "13(6), 20416695221133406",
     "note": "航向先验。用刺激分布对判断的影响说明固定轨迹评测可能掩盖分布偏差。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h17",
@@ -2307,7 +2484,10 @@
     "details": "154, 383-396",
     "note": "人机对照。比较前馈和循环网络的航向估计，提示应把时间上下文的贡献与单帧线索分离。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "access_label": "出版页",
+    "access_url": "https://www.sciencedirect.com/science/article/pii/S0893608022002635",
+    "pdf_status": "portal"
   },
   {
     "key": "h18",
@@ -2317,12 +2497,13 @@
     "year": 2022,
     "venue": "Journal of Neurophysiology",
     "doi": "10.1152/jn.00231.2022",
-    "pdf": "",
+    "pdf": "https://journals.physiology.org/doi/pdf/10.1152/jn.00231.2022",
     "url": "https://pubmed.ncbi.nlm.nih.gov/36259667/",
     "details": "128(5), 1355-1364",
     "note": "视触航向。用双模态航向判断中的向心偏差和触觉贡献检验最优融合假设的适用性。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h19",
@@ -2337,7 +2518,8 @@
     "details": "378(1886), 20220334",
     "note": "视前庭决策综述。区分感觉编码、跨通道整合和时序累积三个层次，限定神经机制的解释。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h20",
@@ -2352,7 +2534,8 @@
     "details": "12(1), 330",
     "note": "模拟低视力数据。提供自由探索与交互记录的实验设计，作为受控视流刺激的自然任务补充。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h21",
@@ -2367,7 +2550,8 @@
     "details": "21(5), e0348803",
     "note": "周边视野。比较站立和行走中中央与周边视流对行进距离判断的影响，提出视场裁剪对照。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "h22",
@@ -2382,7 +2566,8 @@
     "details": "14(1), 27693",
     "note": "转向实验。用虚拟转弯时的切角行为衡量纹理密度效应，区别于静态航向报告。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "h23",
@@ -2397,7 +2582,8 @@
     "details": "16(1), 17540",
     "note": "视流路径积分。比较眼动条件与距离知觉，说明固定注视的影响依赖被测任务。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h24",
@@ -2412,7 +2598,8 @@
     "details": "7(6), ENEURO.0259-20.2020",
     "note": "猕猴神经生理。通过旋转容忍性与深度、前庭线索的关系说明航向调谐有别于直接测量角速度。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h25",
@@ -2427,7 +2614,8 @@
     "details": "378(1869), 20210450",
     "note": "跨物种综述。比较人、灵长类和小鼠的视流加工，讨论自主运动状态这一潜在混杂因素。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h26",
@@ -2442,7 +2630,10 @@
     "details": "11(1), 447-474",
     "note": "自运动知觉综述。梳理真实与实验合成视流的区别，为解读刺激的几何真实性提供依据。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "access_label": "出版页",
+    "access_url": "https://www.annualreviews.org/content/journals/10.1146/annurev-vision-121423-013200",
+    "pdf_status": "portal"
   },
   {
     "key": "h27",
@@ -2457,7 +2648,8 @@
     "details": "8(1), 935",
     "note": "独立运动解析。用因果来源分离模型说明运动目标可能改变整体航向估计，支持按外点结构分层。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "h28",
@@ -2472,7 +2664,8 @@
     "details": "12(6), 20416695211055766",
     "note": "视流概念史。说明环境几何描述、观察者运动和图像亮度运动的术语来源及其区别。",
     "core": "",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "g01",
@@ -2482,12 +2675,13 @@
     "venue": "Annual Meeting Optical Society of America",
     "year": 1989,
     "doi": "10.1364/OAM.1989.MA1",
-    "pdf": "",
+    "pdf": "https://opg.optica.org/viewmedia.cfm?URI=OAM-1989-MA1&seq=0",
     "url": "https://doi.org/10.1364/OAM.1989.MA1",
     "note": "无对应运动恢复。以短文说明光流中间场在可由亮度约束直接求参时可以省去。",
     "core": "",
     "details": "MA1",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "entry"
   },
   {
     "key": "g02",
@@ -2497,12 +2691,13 @@
     "venue": "Biological Cybernetics",
     "year": 1987,
     "doi": "10.1007/BF00365219",
-    "pdf": "",
+    "pdf": "https://link.springer.com/content/pdf/10.1007/BF00365219.pdf",
     "url": "https://doi.org/10.1007/BF00365219",
     "note": "视流信息量。将自运动、运动视差与场景的相对接近度联系起来，提示几何退化可与低信噪比叠加。",
     "core": "",
     "details": "56(4), 247-254",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "g03",
@@ -2517,7 +2712,8 @@
     "note": "微分本质矩阵。把完整像速度的代数恢复作为法向约束的对照，辨析输入维数和尺度自由度。",
     "core": "沿测量向量、谱投影与速度恢复三步核查噪声从哪里进入平移方向。",
     "details": "36(1), 71-89",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "g04",
@@ -2532,7 +2728,8 @@
     "note": "连续单目运动估计。以残差统计和异常流处理讨论少量错误向量如何影响全局解。",
     "core": "",
     "details": "773-780",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "g05",
@@ -2547,7 +2744,8 @@
     "note": "光流概率表示。解释孔径问题产生的方向性不确定性为何需要随观测一起传递。",
     "core": "",
     "details": "310-315",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "g06",
@@ -2562,7 +2760,8 @@
     "note": "事件邻域学习。用点集模型估计局部法向流，检验学习是否一定要补全切向运动。 所链预印本题名以 Event Neighborhoods 结尾。",
     "core": "",
     "details": "7969-7979",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "g07",
@@ -2577,7 +2776,8 @@
     "note": "事件对齐。比较对比度最大化求运动、深度和光流时采用的不同运动参数化。",
     "core": "",
     "details": "46(12), 7742-7759",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "g08",
@@ -2592,7 +2792,8 @@
     "note": "视觉惯性估计。区分 KLT 前端的光照处理与滤波器的惯性传播，限定纯视觉基线。",
     "core": "",
     "details": "4666-4672",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "g09",
@@ -2607,7 +2808,8 @@
     "note": "特征式定位。用多地图系统说明重定位和轨迹连续性可能掩盖相邻帧失败。",
     "core": "",
     "details": "37(6), 1874-1890",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "g10",
@@ -2622,7 +2824,8 @@
     "note": "稀疏直接法。对照光度校准、窗口状态和结构变量，区分直接配准与无地图瞬时求解。",
     "core": "",
     "details": "40(3), 611-625",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "g11",
@@ -2637,7 +2840,8 @@
     "note": "微型飞行器数据。规定单相机时间戳、外参和机体真值的处理，用于真实运动测试。 出版商 PDF 可能需要订阅。",
     "core": "",
     "details": "35(10), 1157-1163",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "g12",
@@ -2652,7 +2856,8 @@
     "note": "道路基准。检验远景、前向运动和动态目标对平移方向估计的共同影响。",
     "core": "",
     "details": "3354-3361",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "g13",
@@ -2667,7 +2872,8 @@
     "note": "室内 RGB-D 基准。将深度只用于生成或核验可见性标签，区分相对位姿与全程漂移。",
     "core": "",
     "details": "573-580",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "g14",
@@ -2682,7 +2888,10 @@
     "note": "法向流形状恢复。比较从投影速度构造约束与先补齐二维流这两种路径。",
     "core": "逐项识别哪些限制来自法向流，哪些来自后续的结构和运动交替求解。",
     "details": "48(2), 422-437",
-    "kind": "J"
+    "kind": "J",
+    "access_label": "出版页",
+    "access_url": "https://www.sciencedirect.com/science/article/pii/S0031320314003264",
+    "pdf_status": "portal"
   },
   {
     "key": "g15",
@@ -2697,7 +2906,10 @@
     "note": "自运动算法综述。提供多种几何估计器及共同评价问题的历史参照。",
     "core": "",
     "details": "116(5), 606-633",
-    "kind": "J"
+    "kind": "J",
+    "access_label": "出版页",
+    "access_url": "https://www.sciencedirect.com/science/article/pii/S1077314212000021",
+    "pdf_status": "portal"
   },
   {
     "key": "g16",
@@ -2712,7 +2924,8 @@
     "note": "正深度与法向流。用分段约束和结构细化解释省略光流插值后仍需面对的可辨识性问题。",
     "core": "先读正深度代价，再单独审查引入三维结构后的精化，避免把两阶段收益归给第一阶段。",
     "details": "113, 107759",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "g17",
@@ -2727,7 +2940,8 @@
     "note": "事件惯性运动估计。对照正深度、平面和共点约束，辨析低频惯性先验所增加的信息。 正式卷期为 2027 年 1 月，2026 年已有在线全文。",
     "core": "",
     "details": "274, 105008",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "g19",
@@ -2742,7 +2956,8 @@
     "note": "直接亮度导数法。明确纯旋转、纯平移和已知旋转这几种前提，追溯无对应估计的来源。",
     "core": "在原推导中标明哪些量已知，避免把受限运动结论推广到一般五自由度。",
     "details": "2(1), 51-76",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "g20",
@@ -2757,7 +2972,8 @@
     "note": "子空间消元。说明从完整运动场消去部分未知量后，剩余约束仍受测量噪声影响。",
     "core": "",
     "details": "7(2), 95-117",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "g21",
@@ -2772,7 +2988,8 @@
     "note": "SLAM 扰动评测。采用独立与组合扰动的比较思路，区分鲁棒性与标准场景的平均精度。",
     "core": "",
     "details": "5320-5327",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "g22",
@@ -2787,7 +3004,8 @@
     "note": "事件法向流几何。比较瞬时线性与连续时间求解，展示异步观测直接进入几何约束的方式。",
     "core": "逐种检查运动类别、场景条件和时间模型，划清事件法向流与帧差法的适用范围。",
     "details": "108-125",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "g23",
@@ -2802,7 +3020,8 @@
     "note": "子空间法偏差。用平移方向偏向光轴的实例说明即使前端误差较小也要检验后端偏差。",
     "core": "",
     "details": "Vol. 2, 753–758",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "g24",
@@ -2817,7 +3036,8 @@
     "note": "定性自运动。以法向流约束逐步缩小运动可行集，区分排除错误方向与唯一确定参数。",
     "core": "",
     "details": "15(1-2), 7-29",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "g25",
@@ -2832,7 +3052,8 @@
     "note": "光流误差分析。解释图像导数带噪时估计的系统性偏差，连接生物错觉与几何估计。",
     "core": "沿梯度法和相关法的噪声模型比较偏差，核对独立同分布假设的适用条件。",
     "details": "82(1), 1-32",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "g26",
@@ -2842,12 +3063,13 @@
     "venue": "自动化学报",
     "year": 2015,
     "doi": "10.16383/j.aas.2015.c120936",
-    "pdf": "",
+    "pdf": "https://www.aas.net.cn/cn/article/pdf/preview/10.16383/j.aas.2015.c120936.pdf",
     "url": "https://www.aas.net.cn/cn/article/doi/10.16383/j.aas.2015.c120936",
     "note": "国内仿生导航。比较运动增量的路径积分与视流匹配校正所需的环境记忆。",
     "core": "",
     "details": "41(6), 1102–1112",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   },
   {
     "key": "g27",
@@ -2862,7 +3084,10 @@
     "note": "惯性辅助匹配。用 PSF 补偿与跟踪初值两个作用点说明复原收益需要拆开测量。",
     "core": "",
     "details": "39(10), 3174–3178, 3185",
-    "kind": "J"
+    "kind": "J",
+    "access_label": "期刊下载区",
+    "access_url": "https://www.arocmag.cn/abs/2022.02.0075#downloadSection",
+    "pdf_status": "portal"
   },
   {
     "key": "g28",
@@ -2877,7 +3102,10 @@
     "note": "无人机导航综述。界定避障、定位和自主飞行对视觉运动估计的不同要求。",
     "core": "",
     "details": "53(3), 651–685",
-    "kind": "J"
+    "kind": "J",
+    "access_label": "期刊页",
+    "access_url": "https://www.ejournal.org.cn/zh/article/doi/10.12263/DZXB.20240699/",
+    "pdf_status": "portal"
   },
   {
     "key": "g29",
@@ -2892,7 +3120,8 @@
     "note": "仿真避障。说明轻量光流网络可用于控制，并界定成功通过障碍与运动解算精度的区别。",
     "core": "",
     "details": "12(4), 39–50",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "entry"
   },
   {
     "key": "g30",
@@ -2907,7 +3136,8 @@
     "note": "模块化 SLAM 平台。提供替换前端的实现背景，模糊补救分支另据源码核对。",
     "core": "",
     "details": "2502.11955",
-    "kind": "EB/OL"
+    "kind": "EB/OL",
+    "pdf_status": "signature"
   },
   {
     "key": "g31",
@@ -2922,7 +3152,8 @@
     "note": "退化基准。以静态、时变与复合扰动构建配对测试，辨别任务和传感器数量造成的差异。",
     "core": "核对退化生成顺序、时序模式和失败样本处理，设计单目逐帧对评测。",
     "details": "",
-    "kind": "C"
+    "kind": "C",
+    "pdf_status": "signature"
   },
   {
     "key": "g32",
@@ -2937,7 +3168,8 @@
     "note": "空间变化模糊。说明如何用基核及逐像素权重得到局部 PSF，对照按核扩展范围筛除关键点的实现。",
     "core": "",
     "details": "2102.01026",
-    "kind": "EB/OL"
+    "kind": "EB/OL",
+    "pdf_status": "signature"
   },
   {
     "key": "h29",
@@ -2952,6 +3184,7 @@
     "pdf": "https://www.cns.nyu.edu/heegerlab/content/publications/Burlingham-PNAS2020.pdf",
     "note": "时间演化与航向。固定呈现时间并改变视流随时间的演化，检验瞬时视流在人类旋转伴随平移条件下的局限。",
     "core": "核对非变化相位运动刺激，区分瞬时几何可求与人类感知实际使用的信息。",
-    "kind": "J"
+    "kind": "J",
+    "pdf_status": "signature"
   }
 ]

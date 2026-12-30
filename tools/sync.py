@@ -43,7 +43,14 @@ def validate(rows, keys):
             raise ValueError(f'{k} 分类或文献类型无效')
         if not re.fullmatch('[a-z][0-9]+', k):
             raise ValueError(f'无效引用键 {k}')
-        for field in ('url', 'pdf'):
+        status = row.get('pdf_status', 'entry' if row['pdf'] else 'portal')
+        if status not in ('entry', 'signature', 'portal') or (status == 'portal') == bool(row['pdf']):
+            raise ValueError(f'{k} PDF 链接状态与地址不符')
+        if row.get('access_url') and not row.get('access_label'):
+            raise ValueError(f'{k} 缺少入口说明')
+        for field in ('url', 'pdf', 'access_url'):
+            if field == 'access_url' and not row.get(field):
+                continue
             if not row[field] and field == 'pdf':
                 continue
             url = urlparse(row[field])
@@ -122,7 +129,12 @@ def table(pairs, core=False):
     buff = ['| ' + ' | '.join(heading) + ' |', '|---:|---|---|---|---|---|---|']
     for i, r in pairs:
         doi = link(r['doi'], 'https://doi.org/'+r['doi']) if r['doi'] else '未核实'
-        pdf = link('PDF',r['pdf']) if r['pdf'] else '未核实直链'
+        if r['pdf']:
+            pdf = link('PDF' if r.get('pdf_status') == 'signature' else 'PDF 入口', r['pdf'])
+        elif r.get('access_url'):
+            pdf = link(r['access_label'], r['access_url']) + '<br>未核实直链'
+        else:
+            pdf = '未核实直链'
         publication = f"{r['venue']}, {r['year']}" + (', '+r['details'] if r['details'] else '')
         note = r['core'] if core else r['note']
         values = [str(i), link(r['title'],r['url']),clean(r['authors'].replace('; ','；')),
@@ -146,6 +158,9 @@ def readme(rows, count):
                         for key,label in GROUPS.items())
     stats = {'N':len(rows), 'CORE':len(core), 'RECENT':sum(recent_ct.values()),
              'DOI':sum(bool(r['doi']) for r in rows), 'PDF':sum(bool(r['pdf']) for r in rows),
+             'TESTED':sum(r.get('pdf_status')=='signature' for r in rows),
+             'RESTRICTED':sum(bool(r['pdf']) and r.get('pdf_status')!='signature' for r in rows),
+             'NOFILE':sum(not r['pdf'] for r in rows),
              'HAN':count, 'BIO':ct['human']+ct['insect']+ct['bionic'],
              'E':sum(not re.search(r'[\u4e00-\u9fff]', r['title']) for r in rows),
              'COUNTS':counts,'PRECISION':table(core,True),'ALL':table(numbered)}
@@ -154,19 +169,41 @@ def readme(rows, count):
     text = re.sub(r'@@ref:([a-z][0-9]+)@@', lambda m: index[m[1]], text)
     def substitute(m):
         return str(stats[m[1]])
-    return re.sub(r'@@([A-Z]+)@@',substitute,text)
+    result = re.sub(r'@@([A-Z]+)@@',substitute,text)
+    if '@@' in result:
+        raise ValueError('模板中存在未替换的字段')
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true',help='check for stale outputs without writing')
+    parser.add_argument('--aux', type=Path, help='check citation numbers against a compiled main.aux')
     args=parser.parse_args()
     data=json.loads((ROOT/'literature.json').read_text(encoding='utf-8'))
     keys, count=cited()
     validate(data,keys)
     by_key={r['key']:r for r in data}
     rows=[by_key[k] for k in keys]
+    if args.aux:
+        compiled = re.findall(r'\\bibcite\{(\w+)\}\{(\d+)\}', args.aux.read_text(encoding='utf-8'))
+        if compiled != [(k,str(i)) for i,k in enumerate(keys,1)]:
+            sys.exit('编译结果的引用编号与正文顺序不符，请重新生成书目并编译')
     files={'references.tex':bibliography(rows), 'README.md':readme(rows,count)}
+    for core, section in [(True, 'core'), (False, 'all')]:
+        block = files['README.md'].split(f'<a id="{section}"></a>',1)[1].split('<a id=',1)[0]
+        ids = set()
+        for line in block.splitlines():
+            if not re.match(r'^\| \d+ \|', line):
+                continue
+            fields = re.split(r'(?<!\\)\|', line)[1:-1]
+            number = int(fields[0])
+            rec = rows[number-1]
+            if number in ids or len(fields) != 7 or link(rec['title'],rec['url']) != fields[1].strip():
+                raise ValueError(f'{section} 文献表第 {number} 项重复、列数异常或题名不匹配')
+            ids.add(number)
+        if ids != {n for n,r in enumerate(rows,1) if not core or r['core']}:
+            raise ValueError(f'{section} 文献表与书目不符')
     for fn, body in files.items():
         path=ROOT/fn
         if args.check:
