@@ -30,8 +30,51 @@
 据此可以提出一个更窄的研究问题。在计算预算固定、观测限于普通相机的相邻两帧、只能使用同一组像素时，哪些退化条件下，直接使用法向光流比先补全二维光流带来更小的相机平移方向误差？如果一条长边两侧深度差异很大，平滑补全容易把不同运动混合；如果窗口内确实只有一个运动，平滑或共享结构可能反而提供有效约束。这两种情况需要在同一成像模型内对照。已有正深度方法、模糊场预测和稠密建图结果都不能单独回答这一比较问题。
 
 \reviewtopic{未知退化与运动参数的相互混淆}
+\label{sec:breathing}
 
-模糊识别可以服务于运动估计，但精确复原物理成因未必总是必要。以式~\eqref{eq:gauss} 为例，给每个像素独立的 $\dot s_i$ 后，只要 $\Delta B_i\ne0$，任一候选运动产生的标量残差都能由 $\dot s_i$ 抵消。反过来，若在一个区域共享一个变化率，该项只能解释残差向量的一个方向。约束增强的代价是可能在跨深度区域引入偏差。因而可辨识性随模糊模型自由度改变，实验中应同时给出共享规则和破坏该规则的样本。
+\textbf{已有的镜头标定证据。} 调焦除了改变点扩散函数，还可能改变成像倍率和视场，这种现象称为焦点呼吸效应（focus breathing）。Willson 与 Shafer 用标定点的相对间距和平均位置求放大中心\cite{mg03}。其表~1 中，同一装置的调焦中心为 $(324.2,164.8)$ 像素，变焦中心为 $(310.7,182.3)$ 像素。两个中心不能当然地视为同一点。Mannan 与 Langer 在标定失焦核之前，先根据圆盘阵列的质心估计仿射变换以校正倍率变化\cite{mb09}。Maximov 等在多焦点深度估计的补充材料第~1 节中也讨论了调焦引起的尺度变化\cite{mb10}。
+
+\textbf{本文综合推导的观测模型。} 为隔离倍率的作用，仍取命题~\ref{prop:moment-translation} 的平面和亮度条件，用第一帧内参归一化两帧坐标。允许第二帧在几何投影后、光学扩散前，绕固定中心 $\mathbf c$ 额外放大 $\rho>0$ 倍。对 $T_z\ne0$，由式~\eqref{eq:moment-map} 得
+\begin{equation}
+ \begin{aligned}
+ \mathbf p'_2&=\rho\mathbf p_2+(1-\rho)\mathbf c=L\mathbf p_1+\mathbf a,\\
+ L&=\rho\lambda,\qquad
+ \mathbf a=\rho(1-\lambda)\mathbf e+(1-\rho)\mathbf c .
+ \end{aligned}
+ \label{eq:breathing}
+\end{equation}
+若各帧的核积分为 1，两个一阶原点矩均为 0，则观测总对比度比值的正平方根为 $L$。若忽略呼吸，当 $L\ne1$ 时，由质心恢复的是表观中心
+\begin{equation}
+ \mathbf e_{\rm app}=-\frac{\mathbf a}{L-1}
+ =\frac{\rho(\lambda-1)\mathbf e+(\rho-1)\mathbf c}{\rho\lambda-1}.
+ \label{eq:apparent-center}
+\end{equation}
+对静止相机，直接代入 $\mathbf p_2=\mathbf p_1$ 得 $\mathbf p'_2=\rho\mathbf p_1+(1-\rho)\mathbf c$。此时只调焦就能产生以 $\mathbf c$ 为中心的放大。该例说明扩张来源有歧义。由于静止时平移方向无定义，还需比较两种非零平移，才能检验方向的唯一性。
+
+\textbf{本文反例。不同的前进方向生成完全相同的图像。} 取已知 $\mathbf c=\mathbf 0$，固定同一第一帧场景、深度 $Z_1$、纹理和亮度。设 $L>1$、$\mathbf a\ne\mathbf 0$。允许未知倍率与两帧的扩散核独立取值。对任意 $1\le\rho<L$，选取
+\begin{equation}
+ \lambda=\frac{L}{\rho},\qquad
+ \frac{\mathbf T}{Z_1}=
+ \begin{bmatrix}-\mathbf a/L\\1-\rho/L\end{bmatrix},\qquad
+ \mathbf e=-\frac{\mathbf a}{L-\rho}.
+ \label{eq:breathing-family}
+\end{equation}
+此时 $Z_2=Z_1\rho/L>0$ 且 $T_z>0$。横向位移保持非零且不变，轴向位移随 $\rho$ 改变，故单位平移方向不同。将式~\eqref{eq:breathing-family} 代回式~\eqref{eq:breathing}，每个场景点都投影到同一位置 $L\mathbf p_1+\mathbf a$。于是第二帧在扩散前均为 $f_1((\mathbf p-\mathbf a)/L)$。对所有候选采用同一对核 $h_1,h_2$，即使 $h_1\ne h_2$，整对无噪声图像也完全相同。
+
+例如 $L=1.05$、$\mathbf a=(-0.01,0)^\mathsf T$ 时，
+\begin{equation}
+ \begin{array}{cccc}
+ \rho & \lambda & \mathbf T^\mathsf T/Z_1 & \mathbf e^\mathsf T\\[2pt]
+ 1 & 21/20 & (1/105,0,1/21) & (0.2,0)\\
+ 41/40 & 42/41 & (1/105,0,1/42) & (0.4,0)
+ \end{array}
+ \label{eq:breathing-example}
+\end{equation}
+两种运动的表观中心均为 $(0.2,0)^\mathsf T$。连续解族还说明，在区间内部任意小的邻域内都能找到另一方向。在允许倍率独立变化的模型中，平移方向局部及全局均不可辨识。即使真实倍率 $\rho=1$，只要允许邻近的其他倍率，歧义就已存在。因此这个反例没有给出随失焦增强而首次失效的阈值。若已知 $\rho$ 和 $\mathbf c$，先将第二帧质心还原为 $(\mathbf q'_2-(1-\rho)\mathbf c)/\rho$，再以 $L/\rho$ 代替 $L$，即可回到命题~\ref{prop:moment-translation}。若真实镜头的调焦位置、倍率与扩散核之间有已知联系，候选解还须满足该标定关系。不能据此反例断言所有时变失焦都会使航向不可辨识。
+
+\textbf{局部亮度约束中的干扰量。}
+
+模糊识别可以服务于运动估计，但精确复原物理成因未必总是必要。以式~\eqref{eq:gauss} 为例，若在代数上放宽空间不变的假设，给每个像素独立的 $\dot s_i$ 后，只要 $\Delta B_i\ne0$，任一候选运动产生的标量残差都能由 $\dot s_i$ 抵消。这些逐点选取的变化率未必能由同一物理成像过程实现。反过来，若在一个区域共享一个变化率，该项只能解释残差向量的一个方向。约束增强的代价是可能在跨深度区域引入偏差。因而可辨识性随模糊模型自由度改变，实验中应同时给出共享规则和破坏该规则的样本。
 
 \textbf{已有研究中的噪声歧义。} Adiv 研究了不同三维运动和结构产生的光流场相差很小，以至于测量噪声足以掩盖差别的情形\cite{g37}。Young 和 Chellappa 进一步分析了运动参数估计的 Cramér--Rao 下界\cite{g38}。以平面场景为例，真实运动、平面位置与朝向、视场和采样密度都会影响精度下界。这解释了为何同一噪声水平下，不同运动的估计难度可以相差很大。无偏估计的方差下界并不排除无噪声方程具有唯一解。
 

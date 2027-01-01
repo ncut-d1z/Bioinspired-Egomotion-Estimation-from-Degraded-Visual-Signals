@@ -7,7 +7,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,array}
 \usepackage{placeins}
 \usepackage{tikz}
-% 默认显示本轮摘要修订。clean.tex 接受全部改动，开题版不排摘要。
+% 默认显示累计摘要修订。clean.tex 接受全部改动，开题版不排摘要。
 \ifproposal\else
   \ifdefined\AcceptAbstractChanges
     \newcommand{\reviewDel}[1]{}
@@ -34,7 +34,7 @@
 \IfFontExistsTF{SimSun}{\setCJKmainfont[AutoFakeBold=2]{SimSun}}{%
   \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{%
   \setCJKmainfont[AutoFakeBold=2]{FandolSong-Regular.otf}}}
-\IfFontExistsTF{SimHei}{\setCJKsansfont{SimHei}}{%
+\IfFontExistsTF{SimHei}{\setCJKsansfont[BoldFont=SimHei]{SimHei}}{%
   \IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{%
   \setCJKsansfont{FandolHei-Regular.otf}}}
 \IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{%
@@ -143,6 +143,7 @@
 
 \ifproposal\else\section{直接自运动估计的几何约束与可辨识性}\fi
 \input{sections/geometry}
+\input{sections/moments}
 \input{sections/comparison}
 
 \ifproposal

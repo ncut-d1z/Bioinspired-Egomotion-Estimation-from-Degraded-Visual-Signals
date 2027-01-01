@@ -1,0 +1,91 @@
+\reviewtopic{由两帧低阶图像矩恢复扩张中心与平移方向}
+\label{sec:moments}
+
+\textbf{已有文献给出了哪些关系。} Jain 直接优化扩张中心的位置，Negahdaripour 与 Horn 从亮度的时空导数和正深度条件定位扩张中心\cite{mg01,mg02}。两者都省去了预先计算二维光流的步骤。另一条路线将整幅图像压缩成少数统计量。林靖等选取零阶与两个一阶灰度矩作为特征，用目标图像与纯背景的矩差构造三维相对平动的图像雅可比矩阵\cite{mg04}。其式（11）虽借助亮度约束推导，控制器计算这些特征时无需逐点求速度。
+
+Tahri 与 Chaumette 研究了如何利用点集矩和区域矩的交互矩阵实现平移控制的解耦\cite{mg05,mg07}。在物平面平行于像平面且无相对转动时，他们在位姿估计工作中的式（6）和（8）直接用面积与质心构成的三个特征之差求平移\cite{mg06}。Chen 等在平面位姿求解中也给出质心、深度与平移的关系，见其式（31）和（38）\cite{mg08}。一般平面姿态的估计还使用了高阶信息。Mebarki 与 Lippiello 则融合图像矩与惯性测量估计飞行器速度\cite{mg09}，所用输入超出单目帧对。
+
+\textbf{本文综合推导的观测条件。} 相机只平移，内参固定且已知。静止目标在与像平面平行的平面上，两帧均完整可见。背景亮度为已知常数 $b$，曝光增益一致，目标各点的投影亮度沿对应关系保持不变。忽略曝光积分和采样，令 $\mathbf p=(x,y)^\mathsf T$ 为归一化坐标，$f_i=I_i-b$ 为第 $i$ 帧的清晰对比度图像。假设 $\int_{\mathbb R^2}(1+\|\mathbf p\|)|f_i(\mathbf p)|\,\mathrm d\mathbf p<\infty$。下文积分均覆盖全平面。定义
+\begin{equation}
+ M_i=\int f_i\,\mathrm d\mathbf p,\qquad
+ \mathbf Q_i=\int\mathbf p f_i\,\mathrm d\mathbf p,\qquad
+ \mathbf q_i=\mathbf Q_i/M_i,\qquad M_i\ne0 .
+ \label{eq:low-moments}
+\end{equation}
+这里 $M_i=m_{00}^{(i)}$ 是有符号的总对比度，$\mathbf Q_i=(m_{10}^{(i)},m_{01}^{(i)})^\mathsf T$ 由一阶原点矩组成。若 $f_i$ 在目标区域内恒为 $c\ne0$、区域外为零，则 $M_i$ 为面积乘以 $c$。暗目标的 $M_i$ 可以为负。亮暗相消使 $M_i=0$ 时质心无定义。
+
+\begin{proposition}[等深纯平移的两帧解，本文综合推导]
+\label{prop:moment-translation}
+在上述条件下，设相机中心位移为 $\mathbf T=(\mathbf T_{xy}^{\mathsf T},T_z)^\mathsf T$，目标深度 $Z_2=Z_1-T_z>0$，$Z_1>0$。每帧只需式~\eqref{eq:low-moments} 的三个原点矩，就能唯一确定
+\begin{equation}
+ \lambda=\sqrt{M_2/M_1},\qquad
+ \mathbf w=\begin{bmatrix}\lambda\mathbf q_1-\mathbf q_2\\ \lambda-1\end{bmatrix}
+ =\frac{\mathbf T}{Z_2}.
+ \label{eq:moment-translation}
+\end{equation}
+当 $\mathbf w\ne\mathbf 0$ 时，有向平移方向为 $\mathbf d=\mathbf w/\|\mathbf w\|$。若 $T_z\ne0$，投影变换的有限不动点为
+\begin{equation}
+ \mathbf e=\frac{\lambda\mathbf q_1-\mathbf q_2}{\lambda-1}
+           =\frac{\mathbf T_{xy}}{T_z}.
+ \label{eq:moment-center}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+静止点在第二帧的相机坐标为 $(X-T_x,Y-T_y,Z_2)$。令 $\lambda=Z_1/Z_2>0$，投影变换及面积元满足
+\begin{equation}
+ \mathbf p_2=\lambda\mathbf p_1-\mathbf T_{xy}/Z_2,\qquad
+ \mathrm d\mathbf p_2=\lambda^2\,\mathrm d\mathbf p_1 .
+ \label{eq:moment-map}
+\end{equation}
+由 $f_2(\mathbf p_2)=f_1(\mathbf p_1)$，换元得到
+\begin{equation}
+ M_2=\lambda^2 M_1,\qquad
+ \mathbf Q_2=\lambda^2\bigl(\lambda\mathbf Q_1-M_1\mathbf T_{xy}/Z_2\bigr).
+ \label{eq:moment-change}
+\end{equation}
+两帧总对比度同号，正深度只允许取正平方根。两式相除得 $\mathbf q_2=\lambda\mathbf q_1-\mathbf T_{xy}/Z_2$。又有 $\lambda-1=T_z/Z_2$，故任一与这六个数相容的解都有相同的 $\mathbf T/Z_2$。令 $\mathbf p_2=\mathbf p_1$ 即得式~\eqref{eq:moment-center}。
+\end{proof}
+
+以第二帧为参考，将文献\cite{mg06} 的参考深度记为 $Z_2$，其第一帧的深度特征为 $Z_2\sqrt{A_2/A_1}$，其中 $A_i$ 是清晰投影面积。在对比度均匀的区域上，两帧特征之差正是 $Z_2\mathbf w$。即便区域质心与灰度质心不重合，只要两者都服从式~\eqref{eq:moment-map}，用任一质心计算 $\lambda\mathbf q_1-\mathbf q_2$ 都得到同一结果。在相同假设下，文献\cite{mg08} 的 $Z_1\sqrt{A_1}=Z_2\sqrt{A_2}$ 也给出同一倍率。令时间间隔趋零，在本文主动运动约定下，式~\eqref{eq:moment-change} 给出
+\begin{equation}
+ \dot M=2Mv_z/Z,\qquad
+ \dot{\mathbf Q}=(3v_z\mathbf Q-M\mathbf v_{xy})/Z,\qquad
+ \mathbf e=\mathbf q-\frac{2M}{\dot M}\dot{\mathbf q}\quad(\dot M\ne0).
+ \label{eq:moment-rate}
+\end{equation}
+这给出与林靖等的微分关系相衔接的写法。清晰平面上的平移解已有代数等价的先例。这里统一用扣除背景的有符号灰度矩表述，以便分析失焦后可以直接测得的量。
+
+当 $\lambda>1$ 时，$\mathbf e$ 是扩张中心。$0<\lambda<1$ 时，它是收缩中心，方向须保留 $\lambda-1$ 的符号。若 $\lambda=1$，非零横移仍可由 $\mathbf q_1-\mathbf q_2$ 定向，但没有有限的扩张中心。若质心也不变，则在本模型中相机静止。缺少深度尺度时无法确定平移长度。对 $\lambda\ne1$，一阶扰动满足
+\begin{equation}
+ \delta\mathbf e=
+ \frac{\lambda\,\delta\mathbf q_1-\delta\mathbf q_2+
+       (\mathbf q_1-\mathbf e)\delta\lambda}{\lambda-1}.
+ \label{eq:moment-sensitivity}
+\end{equation}
+因此弱扩张时中心定位可能很不稳定。计算方向可直接归一化 $\mathbf w$，避免先求一个很远的中心。若 $\|\mathbf w\|$ 也很小，方向仍对噪声敏感。上述唯一性限于指定的场景和运动类，不能推广到未知旋转与任意深度下的五自由度问题。
+
+\textbf{已有卷积矩关系与本文的失焦推论。} Flusser 等讨论模糊不变特征，Hui Zhang 等在引理~1 中给出卷积的质心关系\cite{mb01,mb02}。Huiling Chen 等的式（7）给出原点矩的卷积展开，并用二阶矩构造调焦依据\cite{mb03}。一阶中心矩按定义恒为零。这里需要考察的是一阶原点矩。
+
+设实际观测扣除背景后为 $g_i=B_i-b=h_i*f_i$。每帧的核 $h_i$ 空间不变、非负、积分为 1，绝对一阶矩有限。记 $\boldsymbol\eta_i=\int\mathbf r h_i(\mathbf r)\,\mathrm d\mathbf r$。在卷积积分中取 $\mathbf p=\mathbf u+\mathbf r$，交换积分次序，得到
+\begin{equation}
+ \begin{aligned}
+ M[g_i]&=M_i,\\
+ \mathbf Q[g_i]&=\iint(\mathbf u+\mathbf r)f_i(\mathbf u)h_i(\mathbf r)
+                    \,\mathrm d\mathbf u\,\mathrm d\mathbf r
+                 =\mathbf Q_i+M_i\boldsymbol\eta_i,\qquad
+ \mathbf q[g_i]=\mathbf q_i+\boldsymbol\eta_i .
+ \end{aligned}
+ \label{eq:moment-blur}
+\end{equation}
+若每帧 $\boldsymbol\eta_i=\mathbf 0$，则固定核与帧间不同的核均保持上述三个矩。关于原点中心对称是充分条件，核宽度无需已知。将观测矩代入式~\eqref{eq:moment-translation}、\eqref{eq:moment-center}，即可直接求方向及存在时的有限中心，无需反卷积、像素匹配或光流。式~\eqref{eq:expansion-blur} 描述单点亮度的变化，式~\eqref{eq:moment-blur} 描述全域积分，两者可以同时成立。若核有偏心，代入后 $\mathbf w$ 的横向分量会增加 $\lambda\boldsymbol\eta_1-\boldsymbol\eta_2$。
+
+这里的时变失焦仅允许两次瞬时成像的扩散核不同。有限窗口会截去扩散到窗外的信号，重新阈值分割会改变积分权重，自动曝光还会改变 $M_2/M_1$。这些操作都需要另行验证。对能写成 $g(\mathbf p)=\int H(\mathbf p,\mathbf u)f(\mathbf u)\,\mathrm d\mathbf u$ 的空间变化成像，若每个源点满足 $\int H(\mathbf p,\mathbf u)\,\mathrm d\mathbf p=1$ 和 $\int\mathbf p H(\mathbf p,\mathbf u)\,\mathrm d\mathbf p=\mathbf u$，且积分绝对收敛，同一换序仍保持零阶和一阶矩。这里的模型作用于扣除背景后的信号。若直接对整幅亮度图像成像，还须扣除经过同一算子成像的背景，或另行保证平坦背景保持不变。真实遮挡边界处能否满足这两个逐点条件，要由具体光学模型判断。
+
+\textbf{本文对 ON/OFF 编码的推论。} 对理想帧差 $D=g_2-g_1$，令 $D_+=\max(D,0)$、$D_-=\max(-D,0)$。两路都保留时，$D_+-D_-=D$，故
+\begin{equation}
+ \int(D_+-D_-)=M[g_2]-M[g_1],\qquad
+ \int\mathbf p(D_+-D_-)=\mathbf Q[g_2]-\mathbf Q[g_1] .
+ \label{eq:onoff-moment}
+\end{equation}
+上式省略面积元。保存首帧三个原点矩，便可由两路的差分矩重建次帧三个矩。仅知增量通常无法确定两帧总对比度之比。若只保留两路各自的总量，将两帧图像一起平移仍得到相同总量，但扩张中心随之平移。式~\eqref{eq:competition} 的标量读出还舍去了两路之差的符号。该推论针对理想分路，侧抑制、分组、时间记忆与阈值作用后能保留多少信息，需在实际网络中逐层检验。

@@ -19,6 +19,7 @@ GROUPS = {
 }
 CUTOFF = date(2026, 12, 30)
 YEAR = CUTOFF.year
+KEY = r'[a-z]+[0-9]+'
 COLS = ('序号', '论文标题', '作者', '期刊/会议/出版社', '引用论文的目的', 'DOI', 'PDF 下载链接')
 
 
@@ -91,7 +92,7 @@ def validate(rows, keys):
                 raise ValueError(f'{k} missing {field}')
         if row['group'] not in GROUPS or row['kind'] not in {'J','C','D','R','EB/OL'}:
             raise ValueError(f'{k} 分类或文献类型无效')
-        if not re.fullmatch('[a-z][0-9]+', k):
+        if not re.fullmatch(KEY, k):
             raise ValueError(f'无效引用键 {k}')
         status = row.get('pdf_status', 'entry' if row['pdf'] else 'portal')
         if status not in ('entry', 'signature', 'portal') or (status == 'portal') == bool(row['pdf']):
@@ -241,7 +242,7 @@ def readme(rows, count):
              'COUNTS':counts,'PRECISION':table(core,True),'ALL':table(numbered)}
     text = (ROOT/'tools/README.in.md').read_text(encoding='utf-8')
     index = {row['key']: str(i) for i, row in numbered}
-    text = re.sub(r'@@ref:([a-z][0-9]+)@@', lambda m: index[m[1]], text)
+    text = re.sub(rf'@@ref:({KEY})@@', lambda m: index[m[1]], text)
     def substitute(m):
         return str(stats[m[1]])
     result = re.sub(r'@@([A-Z]+)@@',substitute,text)

@@ -17,7 +17,7 @@
   \node[signal] (restore) at (0,-1.8) {\textbf{复原或模糊均衡}\\估计清晰帧或共同核};
   \node[signal] (local) at (2,-1.8) {\textbf{局部方向响应}\\频带选择与速度标定};
   \node[readout] (corr) at (0,-3.65) {\textbf{二维运动观测}\\稀疏对应或稠密光流};
-  \node[readout] (photo) at (1,-3.65) {\textbf{直接光度比较}\\显式建模曝光内轨迹};
+  \node[readout] (photo) at (1,-3.65) {\textbf{直接光度观测}\\图像矩或曝光积分};
   \node[readout] (grad) at (2,-3.65) {\textbf{法向光流或方向证据}\\亮度导数或响应模板};
   \node[readout,text width=.946\linewidth] (geom) at (1,-5.5)
     {\textbf{相机运动与场景约束}\quad 投影几何、深度共享、正深度与时间一致性\\
@@ -57,6 +57,8 @@
  $\mathbf g_i,\ \mathbf n_i,\ \widehat v_{\mathrm n,i}$ & 图像亮度梯度、沿亮度增加方向的单位法向量及法向光流的有符号估计值。后两者要求 $\mathbf g_i\ne0$。\\
  $\boldsymbol\omega,\mathbf v,\mathbf d,\mu_i$ & 相机角速度、线速度、单位平移方向及尺度化逆深度 $\|\mathbf v\|/Z_i$。以秒为时间单位时，$\mu_i$ 的单位为 $\mathrm{s}^{-1}$。\\
  $R,\mathbf d$ & 帧对评测中 $R$ 表示相对旋转，沿用 $\mathbf d$ 表示相机中心有限位移的单位方向。曲线运动时该方向可与瞬时速度方向不同。\\
+ $M_i,\mathbf Q_i,\mathbf q_i$ & 第 $i$ 帧扣除背景后的零阶矩、两个一阶原点矩组成的向量及质心。积分使用归一化像平面坐标。\\
+ $\mathbf T,\mathbf e,\lambda,\rho$ & 两帧间相机中心的位移、平移投影的有限中心、等深平面投影的几何倍率及调焦引起的额外倍率。\\
  \bottomrule
  \end{tabularx}
 \end{table}
