@@ -34,43 +34,183 @@
 
 \textbf{已有的镜头标定证据。} 调焦除了改变点扩散函数，还可能改变成像倍率和视场，这种现象称为焦点呼吸效应（focus breathing）。Willson 与 Shafer 用标定点的相对间距和平均位置求放大中心\cite{mg03}。其表~1 中，同一装置的调焦中心为 $(324.2,164.8)$ 像素，变焦中心为 $(310.7,182.3)$ 像素。两个中心不能当然地视为同一点。Mannan 与 Langer 在标定失焦核之前，先根据圆盘阵列的质心估计仿射变换以校正倍率变化\cite{mb09}。Maximov 等在多焦点深度估计的补充材料第~1 节中也讨论了调焦引起的尺度变化\cite{mb10}。
 
-\textbf{本文综合推导的观测模型。} 为隔离倍率的作用，仍取命题~\ref{prop:moment-translation} 的平面和亮度条件，用第一帧内参归一化两帧坐标。允许第二帧在几何投影后、光学扩散前，绕固定中心 $\mathbf c$ 额外放大 $\rho>0$ 倍。对 $T_z\ne0$，由式~\eqref{eq:moment-map} 得
+\textbf{本文用作对照的独立倍率模型。} 先沿用第~\ref{sec:moments} 节的亮度恒常假设。以第一帧内参归一化两帧坐标，第二帧绕已知中心 $\mathbf c$ 额外放大 $\rho>0$ 倍。对 $T_z\ne0$，式~\eqref{eq:moment-map} 给出
+\[
+ \mathbf p'_2=L\mathbf p_1+\mathbf a,\qquad
+ L=\rho\lambda,\qquad
+ \mathbf a=\rho(1-\lambda)\mathbf e+(1-\rho)\mathbf c .
+\]
+当 $L\ne1$ 时，变换的不动点为 $-\mathbf a/(L-1)$，一般偏离真实中心 $\mathbf e$。取 $\mathbf c=\mathbf 0$，固定 $L>1$ 和 $\mathbf a\ne\mathbf 0$。对每个 $1\le\rho<L$ 都有
+\[
+ \lambda=L/\rho,\qquad
+ \mathbf T/Z_1=(-\mathbf a^\mathsf T/L,\,1-\rho/L)^\mathsf T,\qquad
+ \mathbf e=-\mathbf a/(L-\rho).
+\]
+横向位移不变，前进距离连续变化，每一点的最终投影却相同。如果还能对所有候选选用同一对扩散核，整对图像就相同，区间内部的方向连局部也不唯一。这里预设了倍率可独立于核选取，同时单位像面面积的亮度不随调焦变化。下面分别检查这两个条件。
+
+\textbf{薄透镜的物理耦合。} Goodsell 等通过控制入瞳位置和移动镜组来减小焦点呼吸\cite{mr07}。实际镜头的视点和视场怎样随调焦变化，取决于镜组设计。本文采用几何光学中的一种具体装置\cite{mr02,mt02}。焦距 $f$ 和圆孔半径 $R$ 固定，孔径位于薄透镜平面，通过改变镜片到传感器的间距 $s_i>f$ 调焦。光轴方向不变，主点固定，忽略畸变、衍射、像差和曝光内运动。静止平面正对相机，物距为 $Z_i>f$，其清晰像距为 $v_i$，当前对焦的物距为 $U_i$。由薄透镜公式及中心光线的相似三角形，
+\[
+ \frac1f=\frac1{Z_i}+\frac1{v_i}=\frac1{U_i}+\frac1{s_i},
+ \qquad m_i=\frac{s_i}{Z_i},\qquad
+ \delta_i=\frac{s_i}{f}-1-m_i=s_i\left(\frac1{U_i}-\frac1{Z_i}\right).
+\]
+$m_i$ 是传感器上主光线投影的倍率。来自一点的光束在镜片处半径为 $R$，在 $v_i$ 处会聚，故到达传感器时半径为
+\[
+ r_i=R|1-s_i/v_i|=R|\delta_i|,\qquad
+ h_{r_i}(\mathbf x)=\frac{\mathbf 1_{\{\|\mathbf x\|\le r_i\}}}{\pi r_i^2}\quad(r_i>0).
+\]
+均匀填充的圆孔在近轴近似下给出上式的均匀圆盘核，$h_0$ 取单位点质量。改变 $s_i$ 同时改变 $m_i$ 和 $\delta_i$。圆盘只保留失焦量的绝对值，丢失了传感器位于会聚面哪一侧的信息。
+
+\textbf{本文综合推导的几何约束。} 以下 $\mathbf T$ 指两次曝光之间透镜中心的位移。将像倒转为正像，用以主点为原点的传感器长度坐标 $\mathbf x$ 计算矩，两轴单位相同，$s_1$ 已标定，$s_2$ 未知。令 $\mathbf X$ 为物点在第一帧相机坐标系中的横向坐标。由 $Z_2=Z_1-T_z$ 得
+\[
+ \begin{aligned}
+ \mathbf x_1&=m_1\mathbf X,\qquad
+ \mathbf x_2=m_2(\mathbf X-\mathbf T_{xy})=L\mathbf x_1+\mathbf b,\\
+ L&=m_2/m_1=\rho\lambda,\quad
+ \rho=s_2/s_1,\quad \lambda=Z_1/Z_2,\quad \mathbf b=-m_2\mathbf T_{xy}.
+ \end{aligned}
+\]
+此时 $\mathbf c=\mathbf 0$，$\mathbf a=\mathbf b/s_1$。轴向分量满足 $m_2T_z=Ls_1-s_2$。将 $s_i=f(1+m_i+\delta_i)$ 代入，利用 $Lm_1=m_2$ 消去未知的绝对倍率，得到
+\[
+ m_2\mathbf T=
+ \begin{bmatrix}-\mathbf b\\Ls_1-s_2\end{bmatrix}
+ =\begin{bmatrix}-\mathbf b\\ f(L-1+L\delta_1-\delta_2)\end{bmatrix}.
+\]
+给定 $L,\mathbf b$，只要两次间距已知，或已知 $f$ 和有符号组合 $L\delta_1-\delta_2$，非零平移方向即唯一。若另知 $f,R$ 和两个半径，代入 $\delta_i=\pm r_i/R$ 至多得到四个候选向量。首帧合焦时至多两个。还要删去不符合物距、调焦行程等条件的解，并合并同向向量。候选数上界本身不能证明有多解。
+
+半径也未必能由图像读出。以圆盘核为例，若已知 $L$ 且四阶绝对矩有限，可取任一轴，将各帧除以其非零总量，记该轴的方差和四阶累积量为 $\kappa_{2,i}$、$\kappa_{4,i}$，后者为四阶中心矩减去三倍方差平方。圆盘沿该轴的二、四阶矩分别为 $r^2/4$ 和 $r^4/8$，故四阶累积量为 $-r^4/16$。卷积使累积量相加，坐标伸缩使第 $k$ 阶累积量乘 $L^k$。消去同一纹理的贡献，有
+\[
+ A=4(\kappa_{2,2}-L^2\kappa_{2,1})=r_2^2-L^2r_1^2,\qquad
+ B=-16(\kappa_{4,2}-L^4\kappa_{4,1})=r_2^4-L^4r_1^4 .
+\]
+当 $A\ne0$ 时，$B/A=r_2^2+L^2r_1^2$，联立即得两个半径平方，符号仍然未知。$A=0$ 时这一步失效。下面的方向解不需要估计半径，也不使用四阶矩。
+
+\textbf{已有文献中的辐射度学依据。} Greivenkamp 讲义第~11-8 至 11-10 页给出了物面微元向入瞳输送通量的关系\cite{mr01}。Hasinoff 的式（2.6）给出了像面辐照度与孔径、投影距离和视场角的关系\cite{mr02}。固定入瞳面积和透过率时，近轴物面微元向镜头张开的立体角随 $Z_i^{-2}$ 变化，像面单位面积接收的辐射功率则含 $s_i^{-2}$ 因子。以下忽略视场角引起的余弦四次方变化。
+
+像素求和测距已有应用。Lee 等主动使发光二极管成像失焦以减轻饱和，用光斑内像素总和及一米处的参考功率测距，见其式（7）和图~6\cite{mr03}。Lázaro 等使用不同曝光下经响应校正的窗口灰度均值之差\cite{mr04}。王冰等利用已知距离与灰度和反演目标红外辐射强度\cite{mr05}。Younus 等结合光斑像素总和与中心方位定位\cite{mr06}。这些工作说明总量携带距离信息，也说明光源方向性、传输损失与相机响应需要控制。本文考察同一静止目标的帧间比值，无需预先测量该目标的辐射强度。
+
+\textbf{已有文献中的二阶矩依据。} Hu 在第~185 页第 V-A 节及脚注~9 将二阶不变量与两主轴二阶矩之差联系起来\cite{mi01}。Abu-Mostafa 和 Psaltis 的式（2.8）使用二阶复矩定主轴方向，式（2.9）用零阶矩和二阶矩之和分离尺度与对比度\cite{mi02}。二阶矩之和会随失焦变化，Huiling Chen 等正是利用这一类变化调焦\cite{mb03}。求方向时可以保留两主轴之差，舍去这一共同增量。
+
+Flusser 和 Zitová 的定理~1 已列出圆对称卷积保持二阶复矩的结论\cite{mi03}。Flusser 等的式（12）对三重及更高重旋转对称核也给出归一化二阶复矩这一特例\cite{mi05}。Mo 等的摘要报告了多重旋转对称模糊下五个 Hu 不变量的适用条件\cite{mi06}。Badra 等曾用匹配点邻域的 Zernike 矩模之比近似估计缩放\cite{mi07}。Beijing Chen 等进一步给出相似变换与圆对称模糊下的 Zernike 矩关系\cite{mi04}。下文将其二阶特例与本文所用的矩阵写法逐项对照。
+
+\begin{proposition}[调焦时由六个原点矩恢复平移方向，本文综合推导]
+\label{prop:thin-lens}
+沿用上述薄透镜和等深纯平移模型。物面辐亮度分布固定且与观察方向无关，目标及扩散后的信号完整入镜。两帧在同一物理坐标系中连续线性成像，矩按全域积分精确取得，曝光、增益、入瞳面积和透过率固定，背景按帧准确扣除，无饱和。各帧的空间不变核归一、居中且二阶矩各向同性。若目标的绝对矩至二阶有限，总对比度非零，且首帧归一化二阶中心矩阵的两特征值不等，则仅用每帧的 $(m_{00},m_{10},m_{01},m_{20},m_{11},m_{02})$ 和 $s_1$，即可唯一确定 $\mathbf T/Z_1$。不要求两帧核宽相同。
+\end{proposition}
+
+\begin{proof}
+\textbf{总量给出深度比。} 令 $F(\mathbf X)$ 为扣除背景的物面辐亮度，$F_i(\mathbf x)$ 为按主光线位置投影的辐亮度图，故 $F_2(L\mathbf x+\mathbf b)=F_1(\mathbf x)$。物面面积元 $\mathrm d\mathbf X$ 对应的通量正比于 $F(\mathbf X)\mathrm d\mathbf X/Z_i^2$，投影面积元为 $m_i^2\mathrm d\mathbf X$。两者相除，再计入归一化扩散，得
+\[
+ g_i=G_i(h_i*F_i),\qquad G_i=K/s_i^2,\qquad
+ G=G_2/G_1=\rho^{-2}.
+\]
+$K>0$ 包括两帧共同的光学与记录系数。记 $M_i=\int g_i(\mathbf x)\,\mathrm d\mathbf x$，$\mathbf q_i=\int\mathbf x g_i(\mathbf x)\,\mathrm d\mathbf x/M_i$。由核积分为 1 和投影换元，
 \begin{equation}
  \begin{aligned}
- \mathbf p'_2&=\rho\mathbf p_2+(1-\rho)\mathbf c=L\mathbf p_1+\mathbf a,\\
- L&=\rho\lambda,\qquad
- \mathbf a=\rho(1-\lambda)\mathbf e+(1-\rho)\mathbf c .
+ M_i&=G_i m_i^2\int F(\mathbf X)\,\mathrm d\mathbf X
+       =\frac{K}{Z_i^2}\int F(\mathbf X)\,\mathrm d\mathbf X,\\
+ \frac{M_2}{M_1}&=G L^2=\rho^{-2}(\rho\lambda)^2=\lambda^2,
+ \qquad \lambda=\sqrt{M_2/M_1}.
  \end{aligned}
- \label{eq:breathing}
+ \label{eq:lens-flux}
 \end{equation}
-若各帧的核积分为 1，两个一阶原点矩均为 0，则观测总对比度比值的正平方根为 $L$。若忽略呼吸，当 $L\ne1$ 时，由质心恢复的是表观中心
-\begin{equation}
- \mathbf e_{\rm app}=-\frac{\mathbf a}{L-1}
- =\frac{\rho(\lambda-1)\mathbf e+(\rho-1)\mathbf c}{\rho\lambda-1}.
- \label{eq:apparent-center}
-\end{equation}
-对静止相机，直接代入 $\mathbf p_2=\mathbf p_1$ 得 $\mathbf p'_2=\rho\mathbf p_1+(1-\rho)\mathbf c$。此时只调焦就能产生以 $\mathbf c$ 为中心的放大。该例说明扩张来源有歧义。由于静止时平移方向无定义，还需比较两种非零平移，才能检验方向的唯一性。
+正深度消除了平方根的符号歧义。物面总对比度可以为负，两帧必须同号。若改为保持投影亮度的模型 $G=1$，同一比值的正平方根变成 $L$。
 
-\textbf{本文反例。不同的前进方向生成完全相同的图像。} 取已知 $\mathbf c=\mathbf 0$，固定同一第一帧场景、深度 $Z_1$、纹理和亮度。设 $L>1$、$\mathbf a\ne\mathbf 0$。允许未知倍率与两帧的扩散核独立取值。对任意 $1\le\rho<L$，选取
+\textbf{二阶中心矩分离总倍率。} 对任一帧定义
+\[
+ \mu_{pq}^{(i)}=\int (x-q_{ix})^p(y-q_{iy})^q g_i(\mathbf x)\,\mathrm d\mathbf x,\quad
+ \Sigma_i=\frac1{M_i}
+ \begin{bmatrix}\mu_{20}^{(i)}&\mu_{11}^{(i)}\\
+                 \mu_{11}^{(i)}&\mu_{02}^{(i)}\end{bmatrix},\quad
+ D_i=\Sigma_i-\tfrac12\operatorname{tr}(\Sigma_i)I_2 .
+\]
+$\Sigma_i$ 也等于原点二阶矩阵除以 $M_i$ 再减 $\mathbf q_i\mathbf q_i^\mathsf T$。对有符号对比度它未必半正定。核居中，故由式~\eqref{eq:moment-blur} 得 $\mathbf q_i=\mathbf q[F_i]$，换元即得 $\mathbf q_2=L\mathbf q_1+\mathbf b$。在卷积积分中令 $\mathbf x=\mathbf u+\mathbf r$、$\mathbf z=\mathbf u-\mathbf q_i$。展开
+\[
+ \Sigma_i=\frac{\iint(\mathbf z+\mathbf r)(\mathbf z+\mathbf r)^\mathsf T
+         F_i(\mathbf u)h_i(\mathbf r)\,\mathrm d\mathbf u\,\mathrm d\mathbf r}
+         {\int F_i(\mathbf u)\,\mathrm d\mathbf u}.
+\]
+两项交叉积分因 $\int\mathbf r h_i=\mathbf 0$ 消失。核的二阶矩阵为 $\sigma_i^2 I_2$，圆盘核有 $\sigma_i^2=r_i^2/4$。清晰投影的中心化坐标在两帧间相差倍率 $L$，归一化抵消了面积因子，故 $\Sigma[F_2]=L^2\Sigma[F_1]$。逐帧扣除一半迹乘单位阵，得
 \begin{equation}
- \lambda=\frac{L}{\rho},\qquad
- \frac{\mathbf T}{Z_1}=
- \begin{bmatrix}-\mathbf a/L\\1-\rho/L\end{bmatrix},\qquad
- \mathbf e=-\frac{\mathbf a}{L-\rho}.
- \label{eq:breathing-family}
+ \begin{aligned}
+ \Sigma_i&=\Sigma[F_i]+\sigma_i^2 I_2,\\
+ \Sigma_2&=L^2\Sigma_1+(\sigma_2^2-L^2\sigma_1^2)I_2,
+ \qquad D_2=L^2D_1 .
+ \end{aligned}
+ \label{eq:lens-dev}
 \end{equation}
-此时 $Z_2=Z_1\rho/L>0$ 且 $T_z>0$。横向位移保持非零且不变，轴向位移随 $\rho$ 改变，故单位平移方向不同。将式~\eqref{eq:breathing-family} 代回式~\eqref{eq:breathing}，每个场景点都投影到同一位置 $L\mathbf p_1+\mathbf a$。于是第二帧在扩散前均为 $f_1((\mathbf p-\mathbf a)/L)$。对所有候选采用同一对核 $h_1,h_2$，即使 $h_1\ne h_2$，整对无噪声图像也完全相同。
-
-例如 $L=1.05$、$\mathbf a=(-0.01,0)^\mathsf T$ 时，
+只需核的二阶矩各向同性。对两边取 Frobenius 范数，因 $D_1\ne0$ 且 $L>0$，有
 \begin{equation}
- \begin{array}{cccc}
- \rho & \lambda & \mathbf T^\mathsf T/Z_1 & \mathbf e^\mathsf T\\[2pt]
- 1 & 21/20 & (1/105,0,1/21) & (0.2,0)\\
- 41/40 & 42/41 & (1/105,0,1/42) & (0.4,0)
+ L=\sqrt{\frac{\|D_2\|_{\mathrm F}}{\|D_1\|_{\mathrm F}}}.
+ \label{eq:lens-scale}
+\end{equation}
+
+\textbf{用复矩核对呼吸倍率。} 令 $C_i=\mu_{20}^{(i)}-\mu_{02}^{(i)}+2\mathrm i\mu_{11}^{(i)}$。直接展开得 $2\|D_i\|_{\mathrm F}^2=|C_i|^2/M_i^2$。其平方根为 $\Sigma_i$ 的两特征值之差的绝对值。以 $\eta_{pq}^{(i)}=\mu_{pq}^{(i)}/M_i^2$ 归一化二阶矩，定义第二个 Hu 不变量 $H_{2,i}=(\eta_{20}^{(i)}-\eta_{02}^{(i)})^2+4(\eta_{11}^{(i)})^2$。由式~\eqref{eq:lens-dev}，$C_2/M_2=L^2 C_1/M_1$，故 $C_2=GL^4 C_1$。代入得
+\begin{equation}
+ H_{2,i}=\frac{|C_i|^2}{M_i^4},\qquad
+ \frac{H_{2,2}}{H_{2,1}}=\frac{G^2 L^8}{(G L^2)^4}
+ =G^{-2}=\rho^4,\qquad
+ \rho=\left(\frac{H_{2,2}}{H_{2,1}}\right)^{1/4}.
+ \label{eq:lens-hu}
+\end{equation}
+几何缩放在 $H_{2,i}$ 中相消，辐照度增益的变化仍然保留。式~\eqref{eq:lens-hu} 与式~\eqref{eq:lens-flux}、\eqref{eq:lens-scale} 利用的是同一组矩，不能当作三条相互独立的尺度观测。
+
+\textbf{合并两种尺度并求平移。} 由质心变换和 $L=\rho\lambda$，
+\begin{equation}
+ \lambda=\sqrt{M_2/M_1},\qquad
+ L=\lambda\left(\frac{H_{2,2}}{H_{2,1}}\right)^{1/4},\qquad
+ \rho=L/\lambda,\qquad \mathbf b=\mathbf q_2-L\mathbf q_1 .
+ \label{eq:lens-ratios}
+\end{equation}
+由于 $m_2Z_1=Ls_1$，有 $\mathbf T_{xy}/Z_1=-\mathbf b/(Ls_1)$。又由 $Z_2=Z_1-T_z$ 得 $T_z/Z_1=1-1/\lambda$。于是
+\begin{equation}
+ \mathbf w=\begin{bmatrix}(\mathbf q_1-\mathbf q_2/L)/s_1\\1-1/\lambda\end{bmatrix}
+ =\frac{\mathbf T}{Z_1},\qquad
+ \mathbf d=\frac{\mathbf w}{\|\mathbf w\|}\quad(\mathbf w\ne\mathbf 0).
+ \label{eq:lens-direction}
+\end{equation}
+任何给出相同六个原点矩的帧对都给出相同的 $\lambda,L,\mathbf b$，因此在命题条件下非零平移方向全局唯一。求解无需计算光流、估计失焦宽度或读入第二帧的调焦位置。
+\end{proof}
+
+这里 $\mathbf w$ 按 $Z_1$ 归一化，与式~\eqref{eq:moment-translation} 中按 $Z_2$ 归一化的向量同向。若 $T_z\ne0$，去掉呼吸后归一化坐标的有限中心为 $\mathbf e=\mathbf w_{xy}/w_z$，前进时为扩张中心，后退时为收缩中心。纯横移没有有限中心，静止时方向无定义。以上唯一性针对连续成像，有限像素求积的误差须另行评估。若传感器固定在机身上而透镜沿光轴移动，令 $\mathbf B$ 为传感器位移，$\mathbf e_z$ 指向物方，则 $\mathbf T=\mathbf B+(s_2-s_1)\mathbf e_z$。求机身方向还须知道视点相对机身的位移及其与场景深度的尺度关系。
+
+\textbf{本文反例一。丢弃相对光度后，失焦符号造成两个解。} 若先除去 $G_i$ 且丢弃校正系数，或只保留每帧归一化的强度分布，式~\eqref{eq:lens-flux} 中的跨帧辐射信息便不可直接使用。以下所有长度以毫米计。取 $f=30$，$R=3$，$Z_1=120$，$s_1=40$，则 $m_1=1/3$、$\delta_1=0$。固定同一物面纹理，要求 $m_2=7/20$ 且 $r_2=1/20$。由 $s_2=f(1+m_2\pm r_2/R)$ 和 $Z_2=s_2/m_2$ 得
+\begin{equation}
+ \begin{array}{c|ccccc}
+ &s_2& Z_2 & \delta_2 &\mathbf T^\mathsf T &\mathbf e^\mathsf T\\[2pt]
+ \mathrm A&40&800/7&-1/60&(8/7,0,40/7)&(1/5,0)\\
+ \mathrm B&41&820/7&+1/60&(8/7,0,20/7)&(2/5,0)
  \end{array}
  \label{eq:breathing-example}
 \end{equation}
-两种运动的表观中心均为 $(0.2,0)^\mathsf T$。连续解族还说明，在区间内部任意小的邻域内都能找到另一方向。在允许倍率独立变化的模型中，平移方向局部及全局均不可辨识。即使真实倍率 $\rho=1$，只要允许邻近的其他倍率，歧义就已存在。因此这个反例没有给出随失焦增强而首次失效的阈值。若已知 $\rho$ 和 $\mathbf c$，先将第二帧质心还原为 $(\mathbf q'_2-(1-\rho)\mathbf c)/\rho$，再以 $L/\rho$ 代替 $L$，即可回到命题~\ref{prop:moment-translation}。若真实镜头的调焦位置、倍率与扩散核之间有已知联系，候选解还须满足该标定关系。不能据此反例断言所有时变失焦都会使航向不可辨识。
+两组均有 $L=21/20$、$\mathbf b=(-2/5,0)^\mathsf T$。每个物点的投影位置相同，扩散圆盘也相同。因此即使选用 $D_1\ne0$ 的纹理，两个候选在去除像面增益后也产生逐点相同的帧对。只保留逐帧单位总量的图像亦然。若保留原始相对光度，A、B 的 $M_2/M_1$ 分别为 $441/400$、$1764/1681$，可以区分。对于给定的 $m_2,r_2$，两个根是分离的。这个构造证明了归一化观测下存在全局歧义，未证明局部不可辨识。
+
+\textbf{本文反例二。固定曝光下，投影圆盘与失焦圆盘可交换。} 取黑背景上半径为 $a=9/10$、辐亮度为 1 的均匀圆盘，第一帧圆心在光轴上。仍取 $f=30$、$R=3$，令 $Z_1=150$、$s_1=75/2$，首帧合焦。固定 $Z_2=120$，故 $T_z=30$、$v_2=40$。令第二帧圆心 $\mathbf c_2=(-1,0)^\mathsf T$。取 $T_y=0$，由 $-s_2 T_x/Z_2=-1$ 得 $T_x=Z_2/s_2$（长度数值以毫米计）。记第二帧的清晰投影半径 $p=a s_2/Z_2$、失焦半径 $r=R|1-s_2/v_2|$。在 $s_-<v_2<s_+$ 两侧令 $p(s_-)=r(s_+)$、$p(s_+)=r(s_-)$，即
+\[
+ \frac{a s_-}{Z_2}=R(s_+/v_2-1),\qquad
+ \frac{a s_+}{Z_2}=R(1-s_-/v_2).
+\]
+解此线性方程组得到
+\begin{equation}
+ \begin{array}{c|cccc}
+ &s_2&T_x&p&r\\[2pt]
+ \mathrm A&3600/101&101/30&27/101&33/101\\
+ \mathrm B&4400/101&303/110&33/101&27/101
+ \end{array}
+ \label{eq:lens-swap}
+\end{equation}
+清晰圆盘指示函数等于 $\pi p^2 h_p$。在固定曝光和同一 $K$ 下，完整的第二帧为
+\[
+ g_2(\mathbf x)=\frac{K\pi p^2}{s_2^2}(h_p*h_r)(\mathbf x-\mathbf c_2)
+              =\frac{K\pi a^2}{Z_2^2}(h_p*h_r)(\mathbf x-\mathbf c_2).
+\]
+两组前因子相同，核交换后卷积不变，第一帧又完全相同。因此即使保留所有原始像素，$T_x/T_z$ 仍有两个不同的值。这里 $D_1=0$，总量确定了 $\lambda$，却不能由式~\eqref{eq:lens-scale} 确定 $L$。该例表明去掉二阶非退化条件后存在全局多解。它不能推出所有二阶各向同性目标均有多解，也没有给出从清晰到失焦的首次失效阈值。
+
+\textbf{与已有公式的对应及原创性边界。} 式~\eqref{eq:lens-flux} 是已有通量关系在固定物面区域上的应用。式~\eqref{eq:lens-dev} 的复矩形式已有等价结果\cite{mi03,mi05}。按文献\cite{mi04} 的定理~2、注~3 和式（23）、（24），把两帧移到各自质心后放在同一尺度的单位圆域内并保证无截断，零阶和二阶的最高角频率项分别按 $GL^2$ 和 $GL^4$ 变化。具体地，$Z_{00}=M/\pi$、$Z_{22}=3\overline C/\pi$，故 $|Z_{22}/Z_{00}|=3|C/M|$。比较两帧再开平方即得式~\eqref{eq:lens-scale}。这一步是已有变换律的直接推论。
+
+式~\eqref{eq:lens-hu} 至~\eqref{eq:lens-direction} 将 Hu 不变量、辐射度学和已有平移几何\cite{mi01,mr02,mg06} 置于同一个未知调焦模型中。本文给出的是这组条件下的综合推导和两个界定适用范围的反例。所核文献中尚未见在相同观测条件下将上述各步合并为同一两帧方向解的表述。检索范围不足以确立优先权，尤其不能把二阶模糊不变量或由其读出尺度单列为新发现。
+
+\textbf{待验证的研究假设。} 若第二帧多出未知正增益 $\gamma$，式~\eqref{eq:lens-scale} 给出的 $L$ 不变，按固定曝光反演却得到 $\widehat\lambda=\sqrt{\gamma}\lambda$、$\widehat\rho=\rho/\sqrt{\gamma}$。这是代入可得的偏差，单凭它不能判定整幅图像是否多解。当 $|M_i|$、$\|D_1\|_{\mathrm F}$ 或 $\|\mathbf w\|$ 很小时，分母或归一化对误差敏感。实际镜头中，校正曝光和入瞳变化后能否降低航向误差，接近圆对称时六矩法是否比光流法更早超出容限，仍需按第~\ref{sec:moment-questions} 节的方案检验。
 
 \textbf{局部亮度约束中的干扰量。}
 
