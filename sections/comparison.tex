@@ -22,7 +22,8 @@
  匹配滤波\cite{b36} & 稠密球面\newline 光流观测 & 近球面视场 & 无 & 输入 & 瞬时，\newline 距离模型 & 旋转与平移，尺度依赖距离\\
  事件对齐\cite{b46} & 异步事件 & 无帧拖影，\newline 纯旋转 & 无 & 无 & 事件窗，无图 & 角速度，3\\
  Barranco 等\cite{g16} & 时空梯度 & 通用 & 无 & 无 & 局部时窗，\newline 估计结构 & 5 及相对结构\\
- 低阶矩\newline \eqref{eq:moment-translation}、\eqref{eq:lens-direction} & 扣背景的灰度帧 & 等深平面，纯平移 & 无 & 无 & 两帧，无图 & 平移方向，2\\
+ 低阶矩\newline \eqref{eq:moment-translation}、\eqref{eq:lens-direction} & 扣背景的灰度帧 & 等深平面，纯平移 & 无 & 无 & 两帧，无图 & 视点平移方向，2\\
+ 低阶矩与测距\newline \eqref{eq:body-vector} & 线性灰度帧 & 等深平面，纯平移 & 无 & 无 & 两帧，无图 & 机身绝对平移，3\\
  \addlinespace[4pt]
  MBA-VO\cite{d23} & 单目视频 & 运动模糊 & 关键帧 & 无 & 多帧，局部图 & 位姿轨迹，\newline 尺度未定\\
  Chen 与 Clark\cite{d39} & 强度图、\newline 曝光时长 & 运动模糊 & 无 & 预测\newline 位移 & 三帧定号，\newline 无图 & 角速度与\newline 线速度，6\\
@@ -30,7 +31,7 @@
  \end{tabularx}
  \par\smallskip
  \begin{minipage}{\linewidth}\small
- 低阶矩一行在固定内参时使用三个原点矩，调焦时另需命题~\ref{prop:thin-lens} 的光度和二阶矩条件。“通用”表示未专门建模某类模糊。近球面视场对应匹配滤波器的简化更新。事件对齐一行限于纯旋转模型。“无图”表示不维护跨帧三维地图。“复原”指估计清晰图像。“稠密场”一列区分稠密光流的输入、联合估计或输出，以及曝光内位移场的内部预测。末列数字表示运动自由度，单点位移维数与相机自由度分开计。
+ 视点方向在固定内参时用三个原点矩，调焦时用命题~\ref{prop:thin-lens} 的六矩条件。绝对位移另需命题~\ref{prop:body-motion} 的圆盘核标定和 $\Delta\ne0$。“通用”表示未专门建模某类模糊。近球面视场对应匹配滤波器的简化更新。事件对齐一行限于纯旋转模型。“无图”表示不维护跨帧三维地图。“复原”指估计清晰图像。“稠密场”一列区分稠密光流的输入、联合估计或输出，以及曝光内位移场的内部预测。末列数字表示运动自由度，单点位移维数与相机自由度分开计。
  \end{minipage}
 \end{table}
 \FloatBarrier

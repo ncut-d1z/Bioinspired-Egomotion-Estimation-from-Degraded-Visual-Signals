@@ -133,9 +133,121 @@ def check_disk_exchange():
     assert slopes[0] != slopes[1]
 
 
+def ellipse_pair(s1, s2, z1, z2, tx, axes=(Q(1, 3), Q(3, 5)), brightness=1):
+    """Project a uniform ellipse with given *first-image* sharp semiaxes.
+
+    The physical semiaxes stay fixed within each pair. A profile specifies the
+    entire image by center, sharp semiaxes, irradiance and disk PSF radius.
+    """
+    m1 = s1 / z1
+    a, b = (axis / m1 for axis in axes)
+    raws, profiles = [], []
+    for s, z, shift in ((s1, z1, 0), (s2, z2, tx)):
+        m, _, r = optics(s, z)
+        x, p, q = -m * shift, m * a, m * b
+        intensity = brightness / s**2
+        mass = intensity * p * q  # omit pi, as in observe()
+        profiles.append((x, p, q, intensity, r))
+        raws.append(tuple(mass * value for value in
+                          (1, x, 0, x*x + (p*p + r*r) / 4, 0, (q*q + r*r) / 4)))
+    return raws, profiles
+
+
+def recover_body(first, second, s1, f=30, radius=3):
+    """Recover metric translation from the two sets of six moments when possible."""
+    lam, scale, rho, w = recover(first, second, s1)
+    s2 = rho * s1
+    a1, a2 = s1 / f - 1, s2 / f - 1
+    delta = a2 - scale * a1
+    xx1, _, yy1 = features(first)[2]
+    xx2, _, yy2 = features(second)[2]
+    e = 2 * (xx2 + yy2 - scale**2 * (xx1 + yy1)) / radius**2
+    if not delta:
+        assert e == 0
+        return delta, e, None
+    m1 = (a2 + scale * a1 - e / delta) / (2 * scale)
+    z1 = s1 / m1
+    z2 = z1 / lam
+    _, _, r1 = optics(s1, z1, f, radius)
+    _, _, r2 = optics(s2, z2, f, radius)
+    assert e == (r2**2 - scale**2 * r1**2) / radius**2
+    t = tuple(z1 * v for v in w)
+    body = (t[0], t[1], t[2] - (s2 - s1))
+    return delta, e, (s2, m1, z1, z2, t, body)
+
+
+def check_body_recovery():
+    s1, s2 = Q(40), Q(45)
+    # Opposite signed defocus, zero trace residual, unique metric solution.
+    z1, z2, tx = Q(320, 3), Q(100), Q(20, 3)
+    raws, _ = ellipse_pair(s1, s2, z1, z2, tx)
+    assert [features(raw)[1] for raw in raws] == [(0, 0), (-3, 0)]
+    assert recover(*raws, s1)[:2] == (Q(16, 15), Q(6, 5))
+    assert recover_body(*raws, s1) == (
+        Q(1, 10), 0, (s2, Q(3, 8), z1, z2, (tx, 0, tx), (tx, 0, Q(5, 3))))
+
+    # Same scale ratios, nonzero trace residual and mixed moment.
+    z1, z2 = Q(120), Q(225, 2)
+    first, second = observe(s1, z1, 0, 0), observe(s2, z2, 3, -2)
+    assert first[4] and second[4]
+    assert recover(first, second, s1)[:2] == (Q(16, 15), Q(6, 5))
+    assert recover_body(first, second, s1) == (
+        Q(1, 10), Q(1, 100), (s2, Q(1, 3), z1, z2, (3, -2, Q(15, 2)), (3, -2, Q(5, 2))))
+
+    # Focusing with a stationary sensor moves the lens center by five mm.
+    z2 = Q(115)
+    _, _, result = recover_body(first, observe(s2, z2, 0, 0), s1)
+    assert result == (s2, Q(1, 3), z1, z2, (0, 0, 5), (0, 0, 0))
+
+
+def check_body_ambiguity():
+    s1, s2 = Q(40), Q(45)
+    samples, slopes = [], []
+    for z1, z2, tx in ((Q(96), Q(72), Q(6)), (Q(160), Q(120), Q(10)),
+                       (Q(120), Q(90), Q(15, 2))):
+        # Keep p^2+r1^2, q^2+r1^2 and the flux fixed while varying m1.
+        # At the middle depth, r1 vanishes and the sharp ellipse is wider.
+        if z1 == 120:
+            sample = ellipse_pair(s1, s2, z1, z2, tx, (Q(5, 12), Q(13, 20)), Q(48, 65))
+        else:
+            sample = ellipse_pair(s1, s2, z1, z2, tx)
+        raws, profiles = sample
+        samples.append(sample)
+        assert [features(raw)[1] for raw in raws] == [(0, 0), (-Q(15, 4), 0)]
+        assert recover(*raws, s1) == (Q(4, 3), Q(3, 2), Q(9, 8), (Q(1, 16), 0, Q(1, 4)))
+        assert recover_body(*raws, s1) == (0, 0, None)
+        assert tx / (z1 - z2) == Q(1, 4)
+        slopes.append(tx / (z1 - z2 - (s2 - s1)))
+    # Reflect the first magnification about the in-focus value.
+    m1 = s1 / 96
+    k = (2 * (s1 / 30 - 1) - m1) / m1
+    assert k == Q(3, 5) and (96 / k, 72 / k) == (160, 120)
+    assert Q(6) / k == 10 and 35 - 19 / k == (1 / k - 1) * (s2 - s1)
+    assert samples[0] == samples[1]  # identical full profiles in both frames
+    assert samples[0][0] == samples[2][0] and samples[0][1] != samples[2][1]
+    assert slopes == [Q(6, 19), Q(2, 7), Q(3, 10)]
+
+    # Even the sign of a purely axial sensor displacement can be ambiguous.
+    s1, s2 = Q(45), Q(90)
+    axial = []
+    for m1, expected_bz in ((Q(2, 5), Q(45, 4)), (Q(3, 5), -Q(15, 2))):
+        z1 = s1 / m1
+        z2 = z1 / 2
+        raws, profiles = ellipse_pair(s1, s2, z1, z2, 0)
+        axial.append(profiles)
+        assert recover(*raws, s1) == (2, 4, 2, (0, 0, Q(1, 2)))
+        assert recover_body(*raws, s1) == (0, 0, None)
+        assert z1 - z2 - (s2 - s1) == expected_bz
+    assert axial[0] == axial[1]
+
+
 if __name__ == "__main__":
     check_recovery()
     check_disk_cumulants()
     check_sign_ambiguity()
     check_disk_exchange()
+    check_body_recovery()
+    check_body_ambiguity()
     print("Exact checks passed: 32 six-moment cases, gain errors, disk cumulants and both ambiguities.")
+    print("Body checks passed: zero and nonzero trace residuals, stationary sensor, "
+          "three equal-moment pairs, identical images and opposite axial directions.")

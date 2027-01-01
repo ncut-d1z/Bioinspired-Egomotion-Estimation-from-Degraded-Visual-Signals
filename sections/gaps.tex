@@ -29,7 +29,7 @@
 
 据此可以提出一个更窄的研究问题。在计算预算固定、观测限于普通相机的相邻两帧、只能使用同一组像素时，哪些退化条件下，直接使用法向光流比先补全二维光流带来更小的相机平移方向误差？如果一条长边两侧深度差异很大，平滑补全容易把不同运动混合；如果窗口内确实只有一个运动，平滑或共享结构可能反而提供有效约束。这两种情况需要在同一成像模型内对照。已有正深度方法、模糊场预测和稠密建图结果都不能单独回答这一比较问题。
 
-\reviewtopic{未知退化与运动参数的相互混淆}
+\reviewtopic{未知调焦下的平移可辨识性与其他退化因素}
 \label{sec:breathing}
 
 \textbf{已有的镜头标定证据。} 调焦除了改变点扩散函数，还可能改变成像倍率和视场，这种现象称为焦点呼吸效应（focus breathing）。Willson 与 Shafer 用标定点的相对间距和平均位置求放大中心\cite{mg03}。其表~1 中，同一装置的调焦中心为 $(324.2,164.8)$ 像素，变焦中心为 $(310.7,182.3)$ 像素。两个中心不能当然地视为同一点。Mannan 与 Langer 在标定失焦核之前，先根据圆盘阵列的质心估计仿射变换以校正倍率变化\cite{mb09}。Maximov 等在多焦点深度估计的补充材料第~1 节中也讨论了调焦引起的尺度变化\cite{mb10}。
@@ -76,7 +76,7 @@ $m_i$ 是传感器上主光线投影的倍率。来自一点的光束在镜片�
  \begin{bmatrix}-\mathbf b\\Ls_1-s_2\end{bmatrix}
  =\begin{bmatrix}-\mathbf b\\ f(L-1+L\delta_1-\delta_2)\end{bmatrix}.
 \]
-给定 $L,\mathbf b$，只要两次间距已知，或已知 $f$ 和有符号组合 $L\delta_1-\delta_2$，非零平移方向即唯一。若另知 $f,R$ 和两个半径，代入 $\delta_i=\pm r_i/R$ 至多得到四个候选向量。首帧合焦时至多两个。还要删去不符合物距、调焦行程等条件的解，并合并同向向量。候选数上界本身不能证明有多解。
+给定 $L,\mathbf b$，只要两次间距已知，或已知 $f$ 和有符号组合 $L\delta_1-\delta_2$，透镜中心的非零平移方向即唯一。若另知 $f,R$ 和两个半径，代入 $\delta_i=\pm r_i/R$ 至多得到四个候选向量。首帧合焦时至多两个。还要删去不符合物距、调焦行程等条件的解，并合并同向向量。候选数上界本身不能证明有多解。
 
 半径也未必能由图像读出。以圆盘核为例，若已知 $L$ 且四阶绝对矩有限，可取任一轴，将各帧除以其非零总量，记该轴的方差和四阶累积量为 $\kappa_{2,i}$、$\kappa_{4,i}$，后者为四阶中心矩减去三倍方差平方。圆盘沿该轴的二、四阶矩分别为 $r^2/4$ 和 $r^4/8$，故四阶累积量为 $-r^4/16$。卷积使累积量相加，坐标伸缩使第 $k$ 阶累积量乘 $L^k$。消去同一纹理的贡献，有
 \[
@@ -93,7 +93,7 @@ $m_i$ 是传感器上主光线投影的倍率。来自一点的光束在镜片�
 
 Flusser 和 Zitová 的定理~1 已列出圆对称卷积保持二阶复矩的结论\cite{mi03}。Flusser 等的式（12）对三重及更高重旋转对称核也给出归一化二阶复矩这一特例\cite{mi05}。Mo 等的摘要报告了多重旋转对称模糊下五个 Hu 不变量的适用条件\cite{mi06}。Badra 等曾用匹配点邻域的 Zernike 矩模之比近似估计缩放\cite{mi07}。Beijing Chen 等进一步给出相似变换与圆对称模糊下的 Zernike 矩关系\cite{mi04}。下文将其二阶特例与本文所用的矩阵写法逐项对照。
 
-\begin{proposition}[调焦时由六个原点矩恢复平移方向，本文综合推导]
+\begin{proposition}[调焦时由六个原点矩恢复透镜中心的平移方向，本文综合推导]
 \label{prop:thin-lens}
 沿用上述薄透镜和等深纯平移模型。物面辐亮度分布固定且与观察方向无关，目标及扩散后的信号完整入镜。两帧在同一物理坐标系中连续线性成像，矩按全域积分精确取得，曝光、增益、入瞳面积和透过率固定，背景按帧准确扣除，无饱和。各帧的空间不变核归一、居中且二阶矩各向同性。若目标的绝对矩至二阶有限，总对比度非零，且首帧归一化二阶中心矩阵的两特征值不等，则仅用每帧的 $(m_{00},m_{10},m_{01},m_{20},m_{11},m_{02})$ 和 $s_1$，即可唯一确定 $\mathbf T/Z_1$。不要求两帧核宽相同。
 \end{proposition}
@@ -172,7 +172,7 @@ $\Sigma_i$ 也等于原点二阶矩阵除以 $M_i$ 再减 $\mathbf q_i\mathbf q_
 任何给出相同六个原点矩的帧对都给出相同的 $\lambda,L,\mathbf b$，因此在命题条件下非零平移方向全局唯一。求解无需计算光流、估计失焦宽度或读入第二帧的调焦位置。
 \end{proof}
 
-这里 $\mathbf w$ 按 $Z_1$ 归一化，与式~\eqref{eq:moment-translation} 中按 $Z_2$ 归一化的向量同向。若 $T_z\ne0$，去掉呼吸后归一化坐标的有限中心为 $\mathbf e=\mathbf w_{xy}/w_z$，前进时为扩张中心，后退时为收缩中心。纯横移没有有限中心，静止时方向无定义。以上唯一性针对连续成像，有限像素求积的误差须另行评估。若传感器固定在机身上而透镜沿光轴移动，令 $\mathbf B$ 为传感器位移，$\mathbf e_z$ 指向物方，则 $\mathbf T=\mathbf B+(s_2-s_1)\mathbf e_z$。求机身方向还须知道视点相对机身的位移及其与场景深度的尺度关系。
+这里 $\mathbf w$ 按 $Z_1$ 归一化，与式~\eqref{eq:moment-translation} 中按 $Z_2$ 归一化的向量同向。若 $T_z\ne0$，去掉呼吸后归一化坐标的有限中心为 $\mathbf e=\mathbf w_{xy}/w_z$，前进时为扩张中心，后退时为收缩中心。纯横移没有有限中心，静止时方向无定义。以上唯一性针对连续成像，有限像素求积的误差须另行评估。若传感器固定在机身上而透镜沿光轴移动，令 $\mathbf B$ 为传感器位移，$\mathbf e_z$ 指向物方，则 $\mathbf T=\mathbf B+(s_2-s_1)\mathbf e_z$。能否用同一组矩确定这一轴向修正量及深度尺度，将由命题~\ref{prop:body-motion} 回答。
 
 \textbf{本文反例一。丢弃相对光度后，失焦符号造成两个解。} 若先除去 $G_i$ 且丢弃校正系数，或只保留每帧归一化的强度分布，式~\eqref{eq:lens-flux} 中的跨帧辐射信息便不可直接使用。以下所有长度以毫米计。取 $f=30$，$R=3$，$Z_1=120$，$s_1=40$，则 $m_1=1/3$、$\delta_1=0$。固定同一物面纹理，要求 $m_2=7/20$ 且 $r_2=1/20$。由 $s_2=f(1+m_2\pm r_2/R)$ 和 $Z_2=s_2/m_2$ 得
 \begin{equation}
@@ -210,7 +210,204 @@ $\Sigma_i$ 也等于原点二阶矩阵除以 $M_i$ 再减 $\mathbf q_i\mathbf q_
 
 式~\eqref{eq:lens-hu} 至~\eqref{eq:lens-direction} 将 Hu 不变量、辐射度学和已有平移几何\cite{mi01,mr02,mg06} 置于同一个未知调焦模型中。本文给出的是这组条件下的综合推导和两个界定适用范围的反例。所核文献中尚未见在相同观测条件下将上述各步合并为同一两帧方向解的表述。检索范围不足以确立优先权，尤其不能把二阶模糊不变量或由其读出尺度单列为新发现。
 
-\textbf{待验证的研究假设。} 若第二帧多出未知正增益 $\gamma$，式~\eqref{eq:lens-scale} 给出的 $L$ 不变，按固定曝光反演却得到 $\widehat\lambda=\sqrt{\gamma}\lambda$、$\widehat\rho=\rho/\sqrt{\gamma}$。这是代入可得的偏差，单凭它不能判定整幅图像是否多解。当 $|M_i|$、$\|D_1\|_{\mathrm F}$ 或 $\|\mathbf w\|$ 很小时，分母或归一化对误差敏感。实际镜头中，校正曝光和入瞳变化后能否降低航向误差，接近圆对称时六矩法是否比光流法更早超出容限，仍需按第~\ref{sec:moment-questions} 节的方案检验。
+\textbf{已有文献如何区分视点与机身。} Chen 等标定电动变焦镜头时，把透视中心相对固定像面的轴向位移列为随变焦和调焦设置变化的参数\cite{mc01}。Fayman 等以像面为坐标基准，其厚透镜投影式（3）的分母为 $Z+l-f$，其中 $l$ 为主平面间的有符号距离\cite{mc02}。按该文符号，有效视点偏置为 $f-l$。Martínez 和 Torras 在已知变焦比时，用轮廓变换估计按初始深度归一化的平移\cite{mc03}。这些几何关系提示，必须明确位移针对哪个物理点。多镜组的视点偏移需按镜头结构标定，不能把任一镜片的行程直接当作视点位移。
+
+\textbf{已有专利公开的测距方法。} Morgan-Mar 和 Arnison 在佳能的美国专利申请公开文本 US20160321819A1 中联合使用图像块尺度变化和模糊变化\cite{mm06}。第~[0074] 至 [0075] 段讨论由频谱比提取模糊量，其中一种方法是在有限频带拟合其实部。第~[0082] 至 [0093] 段用标定映射从两次距离 $d_1,d_2$ 和轴向距离变化 $d_2-d_1$ 中确定至少两项。第~[0119] 至 [0121] 段及图~8 还给出不同深度轨迹在观测空间相交的情形，并讨论增加第三次拍摄。该专利已公开两帧联合测距与轴向运动估计的思路。图~8 针对特定标定映射，不能直接用来证明下述六矩观测的退化条件。
+
+\textbf{本文综合推导的观测条件。} 式~\eqref{eq:lens-direction} 只用到二阶矩阵的无迹部分。被减去的迹记录了目标投影尺寸和失焦扩散的共同变化。若已知光学参数，就可以把第一帧的扩散量换算到第二帧的尺度上，再消去纹理本身的二阶矩。镜片调焦与机身平移发生在两次曝光之间，单次曝光内二者均视为静止。所有长度用同一物理单位表示，若按像素积分，须由像元间距换算。$R$ 在这里是圆孔半径。
+
+\begin{proposition}[未知第二帧调焦位置时机身平移的全局可辨识性，本文综合推导]
+\label{prop:body-motion}
+在命题~\ref{prop:thin-lens} 的条件下，传感器与机身固连，薄透镜沿光轴调焦，失焦核为均匀圆盘。给定焦距 $f$、孔径半径 $R>0$ 和首帧镜片到传感器的间距 $s_1$。令 $a_i=s_i/f-1$。若 $a_2-La_1\ne0$，则每帧的六个原点矩唯一确定 $s_2,Z_1,Z_2$ 和机身的三维绝对平移向量 $\mathbf B$。当 $\mathbf B\ne\mathbf 0$ 时，其有向平移方向也唯一。目标的纹理、尺寸和绝对深度均无需事先给定。
+\end{proposition}
+
+\begin{proof}
+\textbf{先确定调焦位置。} 由式~\eqref{eq:lens-flux}、\eqref{eq:lens-scale}，正深度与正投影倍率给出唯一的 $\lambda$ 和 $L$，故
+\[
+ s_2=s_1\frac{L}{\lambda},\qquad
+ U_i=\frac{fs_i}{s_i-f},\qquad
+ a_i=\frac{s_i}{U_i}.
+\]
+由此可直接检查命题中的不等式。对焦物距 $U_i$ 由镜头设置决定，只有目标合焦时才等于真实物距 $Z_i$。
+
+\textbf{由二阶矩阵的迹分离深度。} 由式~\eqref{eq:lens-dev} 及圆盘的单轴方差 $r_i^2/4$，定义有符号的无量纲观测量
+\[
+ E=\frac{2}{R^2}\operatorname{tr}(\Sigma_2-L^2\Sigma_1)
+   =\frac{r_2^2-L^2r_1^2}{R^2}.
+\]
+这里 $L^2$ 同时作用于第一帧的清晰投影二阶矩和核方差。由 $r_i=R|a_i-m_i|$ 及 $m_2=Lm_1$，得
+\begin{equation}
+ \begin{aligned}
+ E&=(a_2-Lm_1)^2-L^2(a_1-m_1)^2\\
+  &=a_2^2-L^2a_1^2-2L(a_2-La_1)m_1\\
+  &=(a_2-La_1)(a_2+La_1-2Lm_1).
+ \end{aligned}
+ \label{eq:body-trace}
+\end{equation}
+两项的 $L^2m_1^2$ 完全相消。令
+\begin{equation}
+ \Delta=a_2-La_1
+ =s_2\left(\frac1{U_2}-\frac{\lambda}{U_1}\right).
+ \label{eq:body-delta}
+\end{equation}
+当 $\Delta\ne0$ 时，依次得到
+\begin{equation}
+ m_1=\frac{a_2+La_1-E/\Delta}{2L},
+ \label{eq:body-mag}
+\end{equation}
+\begin{equation}
+ Z_1=\frac{s_1}{m_1}=\frac{2Ls_1}{a_2+La_1-E/\Delta},
+ \label{eq:body-depth}
+\end{equation}
+\begin{equation}
+ Z_2=\frac{Z_1}{\lambda}
+ =\frac{s_2}{Lm_1}.
+ \label{eq:body-depth-two}
+\end{equation}
+物理可行的观测必有 $s_i>f$、$m_1>0$ 和 $Z_i>f$。径向扩散为这一反演提供了有长度单位的标尺。仅知核二阶矩各向同性，无法据此把方差换算成物距。
+
+\textbf{从透镜中心换算到机身。} 在同一世界坐标系中，记传感器中心为 $\mathbf C_i$，镜片中心为 $\mathbf O_i=\mathbf C_i+s_i\mathbf e_z$。因相机不旋转，机身各点的位移相同。对两帧作差得到 $\mathbf B=\mathbf C_2-\mathbf C_1=\mathbf T-(s_2-s_1)\mathbf e_z$。利用 $(s_2-s_1)/Z_1=(\rho-1)m_1$ 和式~\eqref{eq:lens-direction}，
+\begin{equation}
+ \mathbf w_B=\frac{\mathbf B}{Z_1}
+ =\begin{bmatrix}
+ (\mathbf q_1-\mathbf q_2/L)/s_1\\
+ 1-1/\lambda-(\rho-1)m_1
+ \end{bmatrix}.
+ \label{eq:body-scaled}
+\end{equation}
+因 $Z_1>0$，有向机身平移方向为
+\begin{equation}
+ \mathbf d_B=\frac{\mathbf w_B}{\|\mathbf w_B\|}
+ \qquad(\mathbf w_B\ne\mathbf 0).
+ \label{eq:body-direction}
+\end{equation}
+将式~\eqref{eq:body-mag} 代回，可以直接由矩计算方向所需的向量
+\begin{equation}
+ \mathbf w_B=
+ \begin{bmatrix}
+ (\mathbf q_1-\mathbf q_2/L)/s_1\\[3pt]
+ 1-\dfrac1\lambda-\dfrac{\rho-1}{2L}
+ \left(a_2+La_1-\dfrac E\Delta\right)
+ \end{bmatrix}.
+ \label{eq:body-direct}
+\end{equation}
+若还需位移的绝对尺度，将式~\eqref{eq:body-scaled} 乘以 $Z_1$，得到
+\begin{equation}
+ \mathbf B=\begin{bmatrix}
+ (\mathbf q_1-\mathbf q_2/L)/m_1\\[2pt]
+ \dfrac{s_1}{m_1}(1-1/\lambda)-(s_2-s_1)
+ \end{bmatrix}
+ =\begin{bmatrix}
+ Z_1\mathbf q_1/s_1-Z_2\mathbf q_2/s_2\\
+ (Z_1+s_1)-(Z_2+s_2)
+ \end{bmatrix}.
+ \label{eq:body-vector}
+\end{equation}
+最后一行也可由目标到传感器的两次轴向距离直接核对。若机身静止而只移动镜片，则 $Z_1+s_1=Z_2+s_2$，校正后轴向位移为零。
+
+\textbf{全局唯一性。} 允许另一组候选具有不同的静止物面纹理和实际尺寸。若两组逐帧六矩相同，则 $M_i,\mathbf q_i,\Sigma_i$ 逐帧相同，因而 $\lambda,L,\rho,s_2,E,\Delta$ 相同。两组候选的式~\eqref{eq:body-trace} 相减得 $2L\Delta(m_1-m'_1)=0$。由 $L>0$ 和 $\Delta\ne0$ 得 $m_1=m'_1$，随之两次物距及式~\eqref{eq:body-vector} 给出的 $\mathbf B$ 均相同。这里证明的是运动和所列光学量的唯一性，未要求纹理唯一。
+\end{proof}
+
+\textbf{本文推导与已有测距公式的对应。} 令 $x=L\delta_1$、$y=\delta_2$，则
+\[
+ y=x+\Delta,\qquad E=y^2-x^2=2\Delta x+\Delta^2 .
+\]
+Subbarao 的式（17）至（20）联立两个模糊量的平方差与仿射关系\cite{ms01}。Mannan 和 Langer 在式（15）后的第二种情形中讨论了斜率为 1、截距非零时的唯一解\cite{ms05}。将第一帧的有符号失焦量换算到第二帧尺度，上式正好具有这种代数结构。以逆距离重写，还可以看出是哪两个量在退化处重合。令 $p=1/U_2$、$h=\lambda/U_1$、$z=1/Z_2$，则
+\[
+ E/s_2^2=(p-z)^2-(h-z)^2,\qquad
+ z=\tfrac12\left(p+h-\frac{E}{s_2^2(p-h)}\right)\quad(p\ne h).
+\]
+已知相对放大率时，Bhavsar 在第~2.2 节对核方差作了相同的尺度换算\cite{ms04}。本节由通量和无迹二阶矩分别确定 $\lambda,L$，使物距和镜片位置都可变化。
+
+二阶矩也能直接与频域方法比较。将扣背景的图像按质心居中，定义归一化频谱
+\[
+ \Phi_i(\boldsymbol\omega)=\frac{1}{M_i}\int
+ g_i(\mathbf x)\exp[-\mathrm i\boldsymbol\omega^{\mathsf T}
+ (\mathbf x-\mathbf q_i)]\,\mathrm d\mathbf x .
+\]
+由二阶绝对矩有限，可在原点对积分求两次导数。一次项为零，二次项由 $-\Sigma_i$ 给出\cite{ms02}。分母在原点为 1，故在其邻域内有
+\[
+ \begin{aligned}
+ \frac{\Phi_2(\boldsymbol\omega)}{\Phi_1(L\boldsymbol\omega)}
+ &=1-\tfrac12\boldsymbol\omega^{\mathsf T}
+ (\Sigma_2-L^2\Sigma_1)\boldsymbol\omega+o(\|\boldsymbol\omega\|^2)\\
+ &=1-\tfrac18 R^2E\|\boldsymbol\omega\|^2+o(\|\boldsymbol\omega\|^2).
+ \end{aligned}
+\]
+Yang 与 Schonfeld 的式（20）至（21）给出圆盘核的二次系数 $-(R_1^2-R_0^2/s^2)/8$\cite{ms03}。仅就频谱自变量而言，令该式的 $1/s$ 对应 $L$，$R_0,R_1$ 对应 $r_1,r_2$，便得到同一系数。这一对应不要求两文的成像倍率定义相同。佳能公开文本也用频谱比的二次项估计相对模糊\cite{mm06}。在原点求导与在有限频带拟合抛物线可能有不同的噪声偏差。
+
+\textbf{原创性边界。} 由模糊平方差解深度、用失焦恢复绝对尺度、联合尺度与模糊求轴向运动以及修正视点偏置均有先例。式~\eqref{eq:body-trace} 至~\eqref{eq:body-depth-two} 复用了已有的消元关系，式~\eqref{eq:body-scaled} 至~\eqref{eq:body-vector} 采用刚性机身的坐标换算。本文将这些结果连成一个可检验的充分条件，明确在第二帧镜片位置未知时，如何从单一等深平面的每帧六矩求出三维机身位移，并在下文分别检验该表示与完整图像的歧义。所核文献与专利中尚未见全部条件及证明同时出现。这里将其列为本文综合推导，检索结果不足以认定首创。
+
+\textbf{迹差为零但解唯一的算例。} 以下例子均以毫米为长度单位。取 $f=30$、$R=3$、$s_1=40$，令观测给出 $\lambda=16/15$、$L=6/5$、$\mathbf q_1=\mathbf 0$、$\mathbf q_2=(-3,0)^{\mathsf T}$ 和 $E=0$，且 $D_1\ne0$。可得 $s_2=45$、$\Delta=1/10$、$m_1=3/8$、$Z_1=320/3$、$Z_2=100$。此时 $\delta_1=-1/24$、$\delta_2=1/20$，两次失焦异号，仍有 $r_2=Lr_1$。透镜中心与机身的位移分别为
+\[
+ \mathbf T=(20/3,0,20/3)^{\mathsf T},\qquad
+ \mathbf B=(20/3,0,5/3)^{\mathsf T}.
+\]
+由此可见，只检查 $E=0$ 会误拒绝可解的帧对。
+
+\textbf{退化条件与六矩的局部多解。} 在前述可行域内，
+\[
+ \Delta=0\iff \frac{U_1}{U_2}=\frac{Z_1}{Z_2}
+ \quad\Longrightarrow\quad
+ \delta_2=L\delta_1,\quad r_2=Lr_1,\quad
+ E=0,\quad\Sigma_2=L^2\Sigma_1 .
+\]
+此时物距与对焦物距按同一比例改变。即使精确知道 $s_2$，迹方程对 $m_1$ 仍是恒等式。要证明不唯一，还须说明不同的 $m_1$ 确实能产生给定观测。
+
+取 $M_1>0$、$D_1\ne0$，固定可行的六矩观测。令 $m$ 表示候选首帧倍率。若 $m>0$、$Z_i>f$ 且
+\[
+ S(m)=\Sigma_1-\tfrac14R^2(a_1-m)^2I_2
+\]
+正定，则在 $m$ 的某个开邻域内仍正定。对每个 $m$，取质心为 $\mathbf q_1$ 的均匀椭圆作为第一帧清晰投影，主轴沿 $S(m)$ 的特征向量，半轴长为对应特征值平方根的两倍。单位圆盘的单轴方差为 $1/4$，故该投影的归一化二阶中心矩阵恰为 $S(m)$。调整亮度使成像总量为 $M_1$，再按倍率 $m$ 反投影到 $Z_1=s_1/m$ 处。每个候选用同一静止目标生成两帧，选取 $\mathbf T=(s_1/m)\mathbf w$。第一帧卷积后恢复 $\Sigma_1$，第二帧必有 $M_2=\lambda^2 M_1$、$\mathbf q_2=L\mathbf q_1+\mathbf b$ 和 $\Sigma_2=L^2\Sigma_1$。这些量唯一还原全部原点矩。在入镜边界留有余量时，可将区间缩小至所有候选均完整可见。
+
+当 $\rho\ne1$ 且 $\mathbf w_{xy}\ne\mathbf 0$，式~\eqref{eq:body-scaled} 的横向分量固定非零，轴向分量随 $m$ 严格变化。两个不同的 $m$ 不可能给出同向向量。因此此族的机身方向和向量对六矩观测连局部也不唯一。清晰椭圆的大小随 $m$ 改变，以上构造只保证零至二阶的矩相同。
+
+\textbf{从六矩到完整图像。} 当 $\Delta=0$ 时，两帧的清晰投影和失焦核按相同倍率伸缩。由 $h_{Lr}(L\mathbf x)=L^{-2}h_r(\mathbf x)$ 在卷积中换元得
+\[
+ g_2(\mathbf x)=\rho^{-2}g_1\big((\mathbf x-\mathbf b)/L\big).
+\]
+该式也适用于点质量核，但它没有说明能否把同一幅 $g_1$ 分解成不同的清晰投影与核。以下给出一种保持核不变的变换。将首帧倍率关于合焦值 $a_1$ 反射，令
+\[
+ m'_1=2a_1-m_1,\qquad k=m'_1/m_1,\qquad
+ Z'_i=Z_i/k,\quad \mathbf T'=\mathbf T/k,\quad
+ F'(\mathbf X)=F(k\mathbf X).
+\]
+保持 $s_i$ 不变，要求 $k>0$、$k\ne1$、$Z'_i>f$。则 $m'_i=km_i$，两个投影中的物面坐标都缩小至原来的 $1/k$，故清晰投影相同。又有 $\delta'_1=-\delta_1$、$\delta'_2=L\delta'_1=-\delta_2$。两帧的核及增益不变，完整图像逐帧相同。机身位移却满足
+\[
+ \mathbf B'-\mathbf B/k=(1/k-1)(s_2-s_1)\mathbf e_z .
+\]
+若调焦行程和横向位移均非零，横向分量限定了可能的比例因子 $1/k$，上式排除了两组机身位移同向的可能。已知目标实际尺寸或首帧失焦符号可排除这对解中的一个。
+
+\textbf{本文反例三。透镜同向且完整图像相同，机身方向不同。} 仍取 $f=30$、$R=3$、$s_1=40$、$s_2=45$。令 $\lambda=4/3$、$L=3/2$、$\mathbf q_1=\mathbf 0$、$\mathbf b=(-15/4,0)^{\mathsf T}$。有 $\rho=9/8$、$\Delta=0$。以下两组物理参数均满足这些约束。
+\begin{equation}
+ \begin{array}{c|ccc|cc}
+  & Z_1 & Z_2 & m_1 & \mathbf T^{\mathsf T} & \mathbf B^{\mathsf T}\\[2pt]
+ \mathrm{I}  &96 &72 &5/12 &(6,0,24)&(6,0,19)\\
+ \mathrm{II} &160&120&1/4 &(10,0,40)&(10,0,35)
+ \end{array}
+ \label{eq:body-pair}
+\end{equation}
+第一组的 $(\delta_1,\delta_2)=(-1/12,-1/8)$，第二组为 $(1/12,1/8)$，两组半径均为 $(1/4,3/8)$。取有限支撑、二阶矩各向异性且质心在原点的亮目标。此时 $k=3/5$，故 $F_{\mathrm{II}}(\mathbf X)=F_{\mathrm I}(3\mathbf X/5)$。两组目标的真实尺寸不同，各自在两帧间静止。上述变换保证两帧完整图像分别相同。两组 $T_x/T_z$ 均为 $1/4$，而 $B_x/B_z$ 分别为 $6/19$ 与 $2/7$。这证明机身方向对完整图像存在全局歧义。该对离散解没有证明完整图像存在连续多解。
+
+\textbf{本文反例四。纯轴向机身运动也可能反号。} 当 $\Delta=0$ 且横向位移为零，代入 $L=a_2/a_1$ 得
+\[
+ B_z=(s_2-s_1)\left(\frac{1}{a_2m_1}-1\right).
+\]
+若 $s_2\ne s_1$，可行的 $m_1$ 全在 $1/a_2$ 同一侧时，运动符号仍可确定。若恰为 $1/a_2$，机身静止。取 $f=30$、$R=3$、$s_1=45$、$s_2=90$、$\lambda=2$、$L=4$ 和 $\mathbf b=\mathbf 0$。选 $m_1=2/5$ 或 $3/5$，两组 $(Z_1,Z_2)$ 分别为 $(112.5,56.25)$ 与 $(75,37.5)$，两帧半径均为 $0.3$ 和 $1.2$。将第二组物面尺寸缩至第一组的 $2/3$，依式~\eqref{eq:body-pair} 后的换元，两帧图像仍分别相同。两组机身轴向位移却为 $11.25$ 和 $-7.5$。本例使用较大的理想调焦行程，实际镜头能否容纳这两组参数须单独检查。
+
+\textbf{退化结论的范围。} 当 $s_2=s_1$ 时，$\mathbf B=\mathbf T$，即使 $\Delta=0$，非零方向仍由式~\eqref{eq:lens-direction} 确定。此时 $\lambda=L=1$，纯横移的绝对长度仍可能多解。若另知首帧准确合焦，则 $Z_1=U_1$ 直接给出尺度。若 $M_i=0$ 或 $D_1=0$，本节的质心或倍率求法失效，须另查可用约束。若 $R$ 未标定，观测直接给出的是 $R^2E$。当迹差非零时，单凭迹方程无法分开孔径与深度。以上各情形都不能单凭公式分母为零就判定任意场景存在多解。
+
+\textbf{本文推导的误差敏感性。} 固定 $L,\lambda,s_1,f,R$，仅扰动迹差时，由式~\eqref{eq:body-mag} 至~\eqref{eq:body-scaled} 可得
+\[
+ \frac{\partial m_1}{\partial E}=-\frac1{2L\Delta},\qquad
+ \frac{\partial Z_1}{\partial E}=\frac{Z_1^2}{2Ls_1\Delta},\qquad
+ \frac{\partial w_{B,z}}{\partial E}=\frac{\rho-1}{2L\Delta}.
+\]
+小而非零的 $|\Delta|$ 会放大深度误差，方向误差还取决于调焦行程和 $\|\mathbf w_B\|$。这些偏导只刻画一类扰动，不能替代多解证明。
+
+若第二帧多出未知正增益 $\gamma$，式~\eqref{eq:lens-scale} 给出的 $L$ 不变，按固定曝光反演却得到 $\widehat\lambda=\sqrt{\gamma}\lambda$、$\widehat\rho=\rho/\sqrt{\gamma}$。这是代入可得的偏差，单凭它不能判定整幅图像是否多解。当 $|M_i|$、$\|D_1\|_{\mathrm F}$ 或 $\|\mathbf w\|$ 很小时，分母或归一化对误差敏感。
+
+\textbf{待验证的研究假设。} 实际镜头中，校正曝光和入瞳变化后能否降低机身方向与绝对位移误差，接近圆对称时六矩法是否比光流法更早超出容限，仍需按第~\ref{sec:moment-questions} 节的方案检验。
 
 \textbf{局部亮度约束中的干扰量。}
 

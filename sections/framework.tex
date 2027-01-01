@@ -58,7 +58,8 @@
  $\boldsymbol\omega,\mathbf v,\mathbf d,\mu_i$ & 相机角速度、线速度、单位平移方向及尺度化逆深度 $\|\mathbf v\|/Z_i$。以秒为时间单位时，$\mu_i$ 的单位为 $\mathrm{s}^{-1}$。\\
  $R,\mathbf d$ & 帧对评测中 $R$ 表示相对旋转，沿用 $\mathbf d$ 表示相机中心有限位移的单位方向。曲线运动时该方向可与瞬时速度方向不同。\\
  $M_i,\mathbf Q_i,\mathbf q_i$ & 第 $i$ 帧扣除背景后的零阶矩、两个一阶原点矩组成的向量及质心。第~\ref{sec:moments} 节用归一化坐标，第~\ref{sec:breathing} 节的薄透镜推导用传感器长度坐标。\\
- $\mathbf T,\mathbf e,\lambda,\rho$ & 两帧间相机中心的位移、平移投影的有限中心、等深平面投影的几何倍率及调焦引起的额外倍率。\\
+ $\mathbf T,\mathbf B,\mathbf e$ & 视点位移（薄透镜模型中为透镜中心位移）、机身位移、平移投影的有限中心。\\
+ $\lambda,\rho,E,\Delta$ & 物距比 $Z_1/Z_2$、调焦倍率 $s_2/s_1$、按孔径归一化的二阶矩迹差和式~\eqref{eq:body-delta} 的有符号失焦差。\\
  $s_i,m_i,r_i,L$ & 薄透镜到传感器的间距、主光线投影倍率、失焦圆半径和总倍率 $L=m_2/m_1=\rho\lambda$。间距和半径使用同一长度单位。\\
  $\Sigma_i,D_i,H_{2,i}$ & 归一化二阶中心矩阵、该矩阵的无迹部分与第二个 Hu 不变量。\\
  \bottomrule

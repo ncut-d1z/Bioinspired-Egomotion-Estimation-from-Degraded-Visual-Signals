@@ -20,7 +20,7 @@ GROUPS = {
 CUTOFF = date(2026, 12, 30)
 YEAR = CUTOFF.year
 KEY = r'[a-z]+[0-9]+'
-COLS = ('序号', '论文标题', '作者', '期刊/会议/出版社', '引用论文的目的', 'DOI', 'PDF 下载链接')
+COLS = ('序号', '文献题名', '作者或发明人', '出版信息或申请人', '引用目的', 'DOI 或专利号', 'PDF 下载链接')
 
 
 def check_terminology(path, text):
@@ -90,7 +90,7 @@ def validate(rows, keys):
         for field in ('key', 'title', 'authors', 'venue', 'note', 'year', 'kind', 'url'):
             if not row[field]:
                 raise ValueError(f'{k} missing {field}')
-        if row['group'] not in GROUPS or row['kind'] not in {'J','C','D','R','EB/OL'}:
+        if row['group'] not in GROUPS or row['kind'] not in {'J','C','D','R','P','EB/OL'}:
             raise ValueError(f'{k} 分类或文献类型无效')
         if not re.fullmatch(KEY, k):
             raise ValueError(f'无效引用键 {k}')
@@ -99,14 +99,20 @@ def validate(rows, keys):
             raise ValueError(f'{k} PDF 链接状态与地址不符')
         if row.get('access_url') and not row.get('access_label'):
             raise ValueError(f'{k} 缺少入口说明')
-        for field in ('url', 'pdf', 'access_url'):
-            if field == 'access_url' and not row.get(field):
+        for field in ('url', 'pdf', 'access_url', 'grant_url'):
+            if field in ('access_url', 'grant_url') and not row.get(field):
                 continue
             if not row[field] and field == 'pdf':
                 continue
             url = urlparse(row[field])
             if url.scheme != 'https' or not url.netloc or re.search(r'\s', row[field]):
                 raise ValueError(f'{k} 无效 URL {row[field]}')
+        if row['kind'] == 'P':
+            if not all(row.get(field) for field in ('patent_number', 'publication_date', 'grant_number', 'grant_url')):
+                raise ValueError(f'{k} 专利记录缺少公开号、公开日或授权记录')
+            published = date.fromisoformat(row['publication_date'])
+            if published.year != row['year'] or published > CUTOFF:
+                raise ValueError(f'{k} 专利公开日无效')
         if row['kind'] == 'EB/OL':
             if not re.fullmatch(r'v[1-9][0-9]*', row['version']) or date.fromisoformat(row['version_date']) > CUTOFF:
                 raise ValueError(f'{k} 预印本版本或日期无效')
@@ -136,6 +142,9 @@ def name(full):
         return full
     p = full.split()
     suffix = ' ' + p.pop() if p[-1].strip('.').lower() in {'jr', 'sr', 'ii', 'iii'} else ''
+    # Retain both family names as credited in the contour-based zoom paper.
+    if full in {'Elisa Martínez Marroquín', 'Carme Torras Genís'}:
+        return ' '.join(p[1:]).upper() + ' ' + p[0][0]
     last = [p.pop()]
     while p and p[-1].lower() in {'da','de','der','den','del','van','von','la','di','dos','do','du'}:
         last.insert(0,p.pop())
@@ -169,6 +178,8 @@ def bibliography(rows):
             imprint = f'// {venue}, {year}' + (f': {det}' if det else '')
         elif kind == 'D':
             imprint = f". {r['place']}: {venue}, {year}. {det}"
+        elif kind == 'P':
+            imprint = f". {venue}, {r['patent_number']}, {r['publication_date']}. 授权号 {r['grant_number']}"
         elif kind == 'EB/OL':
             imprint = f". arXiv:{det}{r['version']} ({r['version_date']}) [{CUTOFF.isoformat()}]"
         else:
@@ -206,6 +217,9 @@ def table(pairs, core=False):
         publication = f"{r['venue']}, {r['year']}" + (', '+r['details'] if r['details'] else '')
         if r['kind'] == 'D':
             publication = f"{r['place']}: {r['venue']}, {r['year']}. {r['details']}"
+        elif r['kind'] == 'P':
+            publication = f"{r['venue']}，专利申请公开日 {r['publication_date']}"
+            doi = link(r['patent_number'], r['url']) + '<br>' + link(r['grant_number'], r['grant_url'])
         elif r['kind'] == 'EB/OL':
             publication = (f"arXiv:{r['details']}{r['version']}（预印本，{r['year']} 年首发，"
                            f"所引版本 {r['version_date']}）")
@@ -233,6 +247,7 @@ def readme(rows, count):
     titles = dict(re.findall(r'^\\newcommand\{\\(cnTitle|enTitle)\}\{([^{}]+)\}$', src, re.M))
     stats = {'TITLE':titles['cnTitle'], 'ENGLISH':titles['enTitle'],
              'N':len(rows), 'CORE':len(core), 'RECENT':sum(recent_ct.values()),
+             'PATENTS':sum(r['kind']=='P' for r in rows),
              'DOI':sum(bool(r['doi']) for r in rows), 'PDF':sum(bool(r['pdf']) for r in rows),
              'TESTED':sum(r.get('pdf_status')=='signature' for r in rows),
              'RESTRICTED':sum(bool(r['pdf']) and r.get('pdf_status')!='signature' for r in rows),
