@@ -241,6 +241,118 @@ def check_body_ambiguity():
     assert axial[0] == axial[1]
 
 
+def directional_moments(profile, direction):
+    """Centered projection of a uniform ellipse convolved with the PSF disk."""
+    _, a, b, _, r = profile
+    u, v = direction
+    assert u*u + v*v == 1
+    h = (a*u)**2 + (b*v)**2  # squared half-width of the sharp projection
+    variance = (h + r**2) / 4
+    fourth = (h**2 + r**4) / 8 + 6 * h * r**2 / 16
+    k4 = fourth - 3 * variance**2
+    assert k4 == -(h**2 + r**4) / 16
+    return variance, fourth, k4
+
+
+def check_fourth_order(profiles, scale):
+    """Compare the two cumulant differences with Yang and Schonfeld, Eq. (21)."""
+    u, v = profiles[1][-1]**2, (scale * profiles[0][-1])**2
+    for axis in ((1, 0), (0, 1), (Q(3, 5), Q(-4, 5))):
+        v1, m4a, k1 = directional_moments(profiles[0], axis)
+        v2, m4b, k2 = directional_moments(profiles[1], axis)
+        a = 4 * (v2 - scale**2 * v1)
+        b = -16 * (k2 - scale**4 * k1)
+        assert a != 0 and (a, b) == (u - v, u**2 - v**2)
+        assert ((b / a + a) / 2, (b / a - a) / 2) == (u, v)
+        # Divide the centered image spectra through order four in angular frequency.
+        c1 = (scale**2 * v1 - v2) / 2
+        c2 = (m4b - scale**4 * m4a) / 24 + scale**2 * v1 * c1 / 2
+        assert c1 == -(u - v) / 8 and c2 == (u**2 - v**2) / 192 + v * c1 / 8
+        assert (a, b) == (-8 * c1, 192 * (c1**2 - 2 * c2))
+    return a / 3**2, b / 3**4  # E and J for aperture radius 3 mm
+
+
+def check_rescaled_texture():
+    """Eq. (50) at asymmetric object points, with lateral motion on both axes."""
+    p = (Q(1), Q(-2, 3))
+    for s, m in ((Q(44), Q(8, 15)), (Q(46), Q(7, 15)), (Q(52), Q(2, 3))):
+        c, k = s / 38, m / Q(1, 3)
+        for frame in (0, 1):
+            s0, s_new = Q(38) * 2**frame, s * 2**frame
+            m0, m_new = Q(1, 3) * 4**frame, m * 4**frame
+            assert optics(s0, s0 / m0)[2] == optics(s_new, s_new / m_new)[2]
+            for x, y, radiance in ((-3, 1, 2), (2, 4, 1), (6, -2, 3)):
+                for coord, shift in zip((x, y), p):
+                    old = m0 * (coord - frame * shift / Q(1, 3))
+                    new = m_new * (coord / k - frame * shift / m)
+                    assert old == new
+                assert Q(radiance, s0**2) == c**2 * radiance / s_new**2
+
+
+def check_unknown_focus():
+    """Four sign branches with identical full images, including absolute flux."""
+    lam, rho, scale = Q(2), Q(2), Q(4)
+    expected = {38: (Q(3), Q(19)), 44: (Q(15, 8), Q(-11, 4)),
+                46: (Q(15, 7), Q(23, 7)), 52: (Q(3, 2), Q(-13))}
+    for p in (0, 1):
+        images, directions = [], set()
+        for d1 in (Q(-1, 15), Q(1, 15)):
+            for d2 in (Q(-1, 5), Q(1, 5)):
+                delta = d2 - scale * d1
+                s1 = 30 * (delta + 1 - scale) / (rho - scale)
+                m1 = s1 / 30 - 1 - d1
+                z1, tx = s1 / m1, p / m1
+                s2, z2 = rho * s1, z1 / lam
+                raws, profiles = ellipse_pair(s1, s2, z1, z2, tx, brightness=s1**2)
+                assert [row[-1] for row in profiles] == [Q(1, 5), Q(3, 5)]
+                assert recover(*raws, s1)[:3] == (lam, scale, rho)
+                assert check_fourth_order(profiles, scale) == (Q(-7, 225), Q(-7, 2025))
+                offset, e, result = recover_body(*raws, s1)
+                assert (offset, e) == (delta, Q(-7, 225))
+                bx, bz = expected[s1]
+                assert result[-1] == (p * bx, 0, bz) == (tx, 0, z1 - z2 - s2 + s1)
+                images.append(profiles)
+                directions.add(bz / tx if tx else bz / abs(bz))
+        assert images == [images[0]] * 4
+        if p:
+            assert len(directions) == 4
+        else:
+            assert directions == {-1, 1}
+
+    # Equal object distances: the same pair of images admits a continuous family.
+    images, slopes = [], set()
+    rho, p = Q(6, 5), Q(5, 6)
+    for s1 in map(Q, (36, 39, 42, 45)):
+        m1 = s1 / 30 - 1 - Q(1, 10)
+        z, tx, s2 = s1 / m1, p / m1, rho * s1
+        assert (optics(s1, z)[1], optics(s2, z)[1]) == (Q(1, 10), Q(8, 25))
+        raws, profiles = ellipse_pair(s1, s2, z, z, tx, brightness=s1**2)
+        assert recover(*raws, s1)[:3] == (1, rho, rho)
+        delta, e, result = recover_body(*raws, s1)
+        assert (delta, e) == (Q(1, 5), Q(11, 125))
+        assert result[-1] == (tx, 0, -s1 / 5)
+        images.append(profiles)
+        slopes.add(-s1 / (5 * tx))
+    assert images == [images[0]] * 4 and len(slopes) == 4
+
+
+def check_equal_six_moments():
+    """Vary the first PSF radius while preserving both raw moment vectors."""
+    samples, fourths, slopes = [], set(), set()
+    for s1, a, b in ((43, 24, 12), (44, 21, 3), (46, 21, 3), (47, 24, 12)):
+        s1, a, b = Q(s1), Q(a, 80), Q(b, 80)
+        delta = 3 - s1 / 15
+        d1 = (Q(-7, 225) / delta - delta) / 8
+        m1 = s1 / 30 - 1 - d1
+        z1 = s1 / m1
+        raws, profiles = ellipse_pair(s1, 2*s1, z1, z1/2, 1/m1, (a, b), s1**2/(a*b))
+        assert recover_body(*raws, s1)[:2] == (delta, Q(-7, 225))
+        samples.append(raws)
+        fourths.add(check_fourth_order(profiles, Q(4))[1])
+        slopes.add((z1/2 - s1) * m1)
+    assert samples == [samples[0]] * 4 and len(fourths) == 2 and len(slopes) == 4
+
+
 if __name__ == "__main__":
     check_recovery()
     check_disk_cumulants()
@@ -248,6 +360,11 @@ if __name__ == "__main__":
     check_disk_exchange()
     check_body_recovery()
     check_body_ambiguity()
+    check_rescaled_texture()
+    check_unknown_focus()
+    check_equal_six_moments()
     print("Exact checks passed: 32 six-moment cases, gain errors, disk cumulants and both ambiguities.")
     print("Body checks passed: zero and nonzero trace residuals, stationary sensor, "
           "three equal-moment pairs, identical images and opposite axial directions.")
+    print("Unknown focus checks passed: four sign branches, equal-depth family, "
+          "equal six moments with different fourth cumulants, and spectral coefficients.")

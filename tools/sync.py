@@ -85,6 +85,7 @@ def cited():
 
 def validate(rows, keys):
     seen = {k: set() for k in ['key', 'doi', 'title']}
+    patent_ids = set()
     for row in rows:
         k = row['key']
         for field in ('key', 'title', 'authors', 'venue', 'note', 'year', 'kind', 'url'):
@@ -108,8 +109,14 @@ def validate(rows, keys):
             if url.scheme != 'https' or not url.netloc or re.search(r'\s', row[field]):
                 raise ValueError(f'{k} 无效 URL {row[field]}')
         if row['kind'] == 'P':
-            if not all(row.get(field) for field in ('patent_number', 'publication_date', 'grant_number', 'grant_url')):
-                raise ValueError(f'{k} 专利记录缺少公开号、公开日或授权记录')
+            if not row.get('patent_number') or not row.get('publication_date'):
+                raise ValueError(f'{k} 专利记录缺少文献号或公布日期')
+            if bool(row.get('grant_number')) != bool(row.get('grant_url')):
+                raise ValueError(f'{k} 补充授权号时须同时给出对应链接')
+            for number in filter(None, (row['patent_number'], row.get('grant_number'))):
+                if number in patent_ids:
+                    raise ValueError(f'{k} 专利文献号重复 {number}')
+                patent_ids.add(number)
             published = date.fromisoformat(row['publication_date'])
             if published.year != row['year'] or published > CUTOFF:
                 raise ValueError(f'{k} 专利公开日无效')
@@ -179,7 +186,9 @@ def bibliography(rows):
         elif kind == 'D':
             imprint = f". {r['place']}: {venue}, {year}. {det}"
         elif kind == 'P':
-            imprint = f". {venue}, {r['patent_number']}, {r['publication_date']}. 授权号 {r['grant_number']}"
+            imprint = f". {venue}, {r['patent_number']}, {r['publication_date']}"
+            if r.get('grant_number'):
+                imprint += f". 授权号 {r['grant_number']}"
         elif kind == 'EB/OL':
             imprint = f". arXiv:{det}{r['version']} ({r['version_date']}) [{CUTOFF.isoformat()}]"
         else:
@@ -218,8 +227,11 @@ def table(pairs, core=False):
         if r['kind'] == 'D':
             publication = f"{r['place']}: {r['venue']}, {r['year']}. {r['details']}"
         elif r['kind'] == 'P':
-            publication = f"{r['venue']}，专利申请公开日 {r['publication_date']}"
-            doi = link(r['patent_number'], r['url']) + '<br>' + link(r['grant_number'], r['grant_url'])
+            event = '授权公告日' if re.search(r'B\d?$', r['patent_number']) else '申请公开日'
+            publication = f"{r['venue']}，{event} {r['publication_date']}"
+            doi = link(r['patent_number'], r['url'])
+            if r.get('grant_number'):
+                doi += '<br>' + link(r['grant_number'], r['grant_url'])
         elif r['kind'] == 'EB/OL':
             publication = (f"arXiv:{r['details']}{r['version']}（预印本，{r['year']} 年首发，"
                            f"所引版本 {r['version_date']}）")
