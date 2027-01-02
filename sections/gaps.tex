@@ -32,7 +32,7 @@
 \reviewtopic{未知调焦下的平移可辨识性与其他退化因素}
 \label{sec:breathing}
 
-本节逐步减少可用的调焦信息。命题~\ref{prop:thin-lens} 和~\ref{prop:body-motion} 在首帧间距已知时分别求视点方向和机身向量。撤去该读数后，命题~\ref{prop:blind-local} 和~\ref{prop:blind-equal} 分析六矩的局部多解及非零迹差时四阶矩的作用。定理~\ref{thm:zero-strict} 处理零迹差，比较有限阶矩、全部阶矩与完整图像，并区分连续像面和有限像素阵列。最后再考察其他退化参数对局部亮度约束的影响。
+本节逐步减少可用的调焦信息。命题~\ref{prop:thin-lens} 和~\ref{prop:body-motion} 在首帧间距已知时分别求视点方向和机身向量。撤去该读数后，命题~\ref{prop:blind-local} 和~\ref{prop:blind-equal} 分析六矩的局部多解及非零迹差时四阶矩的作用。迹差为零时，定理~\ref{thm:zero-strict} 比较任一固定有限阶与完整图像，定理~\ref{thm:intersection} 再问哪些运动能通过每一阶的检验。反例九和推论~\ref{cor:intersection-bound} 说明物面辐亮度的约束为何会改变答案。最后再考察其他退化参数对局部亮度约束的影响。
 
 \textbf{已有的镜头标定证据。} 调焦除了改变点扩散函数，还可能改变成像倍率和视场，这种现象称为焦点呼吸效应（focus breathing）。Willson 与 Shafer 用标定点的相对间距和平均位置求放大中心\cite{mg03}。其表~1 中，同一装置的调焦中心为 $(324.2,164.8)$ 像素，变焦中心为 $(310.7,182.3)$ 像素。两个中心不能当然地视为同一点。Mannan 与 Langer 在标定失焦核之前，先根据圆盘阵列的质心估计仿射变换以校正倍率变化\cite{mb09}。Maximov 等在多焦点深度估计的补充材料第~1 节中也讨论了调焦引起的尺度变化\cite{mb10}。
 
@@ -809,7 +809,7 @@ $T_k(r)$ 为左式按总次数递增排列的矩变换。因 $m_0(h_r)=1$，它�
  \sum_{p,q\ge0}\frac{(-i)^{p+q}}{p!\,q!}
  m_{pq}(w)\,\xi^p\eta^q=0 .
 \]
-傅里叶变换的唯一性给出 $w=0$ 几乎处处。由图像相同推得各阶矩相同则直接成立。注意 $\bigcap_{k\ge2}\mathcal B_{\le k}$ 允许为同一向量随 $k$ 更换纹理，不能仅凭上式便把这个交集等同于 $\mathcal B_\infty$。即便同一候选匹配所有阶，反例八的五重歧义仍然存在。
+傅里叶变换的唯一性给出 $w=0$ 几乎处处。由图像相同推得各阶矩相同则直接成立。随 $k$ 更换纹理时，能否得到同一组运动依赖于连续或离散的观测模型。即便同一候选匹配所有阶，反例八的五重歧义仍然存在。
 
 \textbf{有限像素的适用边界。} 令 $P$ 为固定 $N\times M$ 网格上的像素读数矩阵，$x_i,y_j$ 在各自轴上互异。对像素值作加权幂和，取 $0\le p<N$、$0\le q<M$，有
 \begin{equation}
@@ -820,9 +820,185 @@ $T_k(r)$ 为左式按总次数递增排列的矩变换。因 $m_0(h_r)=1$，它�
 \end{equation}
 两个 Vandermonde 矩阵均可逆，所取矩的最高总阶为 $N+M-2$，故在精确算术下足以逐帧重建全部读数，亦见文献~\cite{ez06} 第~5.3 节式（5.9）。该阶数是充分上界。即使像素值来自面积积分，重建的也只是这些读数，不能由此推出采样前的连续辐照度唯一。有限网格上的频谱采样通常不穿过精确零圆，高阶矩反演还可能病态。因此定理~\ref{thm:zero-strict} 不直接适用于有限像素阵列。
 
-\textbf{证据与原创性边界。} 倍率归一化、卷积矩反演、截断矩局部可实现性、多项式重加权、贝塞尔零点和椭圆频谱性质均有上述先例。全部阶矩的等价性是紧支撑矩唯一性的推论。半径至多可数来自圆盘零环和整函数零点孤立性。本文综合推导将这些条件与两条光学分支、镜片行程修正和同一静止物面的可实现性结合，比较消去纹理后机身向量及方向集合的基数，给出严格分离和反例七、八。所查论文与专利中尚未见在相同条件下给出这组结论，检索结果不足以认定首创。
+\ifproposal\pdfbookmark[4]{有限阶运动集合的交集与全部阶矩}{intersection}\else\pdfbookmark[3]{有限阶运动集合的交集与全部阶矩}{intersection}\fi
+\textbf{每一阶都能通过检验，是否就能解释完整图像？} 回到采样前的连续像面。定理~\ref{thm:zero-strict} 说明任一固定有限阶都保留错误运动。随着阶数增加，这些错误运动会不会逐个被排除？记 $\mathcal H$ 为非零、非负、紧支撑的 $L^1(\mathbb R^2)$ 首帧清晰投影类。以 $\theta=(t,m)$ 记可行光学参数，以 $C_k(\mathbf B,\theta,H)$ 表示同一静止物面在两帧均匹配截至 $k$ 阶的全部原点矩。记 $\mathcal B_\cap(\mathcal H)=\bigcap_{k\ge2}\mathcal B_{\le k}(\mathcal H)$。固定 $\mathbf B$，比较
+\begin{equation}
+ \begin{aligned}
+ \mathbf B\in\mathcal B_\cap(\mathcal H)
+ &\Longleftrightarrow\quad
+ \forall k\ge2\ \exists\,\theta_k,H_k\quad C_k(\mathbf B,\theta_k,H_k),\\
+ \mathbf B\in\mathcal B_\infty(\mathcal H)
+ &\Longleftrightarrow\quad
+ \exists\,\theta,H\ \forall k\ge2\quad C_k(\mathbf B,\theta,H).
+ \end{aligned}
+ \label{eq:intersection-order}
+\end{equation}
+第一行只固定运动，第二行还固定镜片位置和物面。由式~\eqref{eq:zero-infinite}，第二行等价于完整图像可行。下文先刻画第一行，再给出同一对图像上两行解数不同的例子。
 
-\textbf{待验证的研究假设。} 在真实镜头上，若采样带宽覆盖首个暗环且纹理有足够的频率成分，全图估计在 $|E|$ 很小时可能比四阶矩反演更少误选候选。若核随失焦符号呈现可测的不对称像差，也可能排除部分同图分支。需按第~\ref{sec:moment-questions} 节分层改变采样、曝光和入瞳，比较方向、绝对位移和候选覆盖率。上述无噪声集合关系不预言估计误差的排序。
+\textbf{已有光学研究。} Favaro、Mennucci 和 Soatto 在一般成像框架中考虑含点质量的辐亮度分布，定义了场景的不可区分性\cite{mcap04}。他们在附录 C 式（47）和命题~6 中研究等深平面、有限能量辐亮度和圆盘卷积，证明半径解局部孤立。脚注~9 要求半径为正且两两不同。本文将第二帧换回首帧尺度后，有效半径 $r_2/L$ 在 $E=0$ 时恰等于 $r_1$，该命题不能直接应用。Favaro 和 Soatto 后来用正交投影消去未知辐亮度以估计几何，见式（12）和（13）\cite{mcap05}。上述工作未比较式~\eqref{eq:intersection-order} 中的两种要求。
+
+核的矩和观测图像的矩也须区分。EP0466252A2 权利要求~1、3、8 利用核矩复原图像，包含二维均匀圆盘核\cite{ip01}。US20080075444A1 以核矩描述扩散程度\cite{ep01}。另有用分块二阶矩评价聚焦、直接探测目标矩选焦的方案\cite{ip02,mp06}。US4965442A 借助非中心对称投影孔径判别失焦方向\cite{ip03}，US20050206874A1 用点光源模糊圆的边界测距\cite{ip04}，实际亮边与下文理想圆盘的数学跳变须加区分。这些方法和佳能的尺度与模糊联合估计\cite{mm06}所用的观测量不同，均不能据此认定某个机身向量能通过任意有限阶检验。
+
+\textbf{已有矩理论及其直接推论。} Ambrozie 的定理~2.5、2.6 将截断矩锥的内部、非负可积表示密度与多项式严格正性联系起来\cite{ez01}。di Dio 的定理~2.5 及推论~2.6、3.1 还允许在适当条件下用光滑紧支撑密度实现指定的有限组矩\cite{mcap01}。Curto 和 di Dio 在热核问题中已考察截断可行时间区间的交与完整序列的端点（作者稿定理~2.10 的证明，步骤 b-i、b-ii）\cite{ez04}。该文允许一般非负表示测度。这里须检验圆盘反卷积得到的对象有无可积密度。
+
+设 $\mathcal M_{\rm nd}$ 为非零有限非负紧支撑测度中满足下式者，
+\begin{equation}
+ \int P^2\,\mathrm d\mu>0
+ \ (0\ne P\in\mathbb R[x,y])
+ \quad\Longleftrightarrow\quad
+ G_d(\mu)=\int\mathbf z_d\mathbf z_d^{\mathsf T}\,\mathrm d\mu\succ0
+ \quad(d=0,1,\ldots).
+ \label{eq:intersection-nd}
+\end{equation}
+这里 $\mathbf z_d$ 收集总次数至多 $d$ 的单项式。这一条件等价于支撑不完全落在任何非零多项式的零点集上。由上述文献可得，对给定非零非负紧支撑测度，式~\eqref{eq:intersection-nd} 恰好保证每一有限阶截断都能由 $\mathcal H$ 中的某个密度实现。
+
+具体地，若每阶都可实现，取 $k\ge2\deg P$，则 $\int P^2\,\mathrm d\mu=\int P^2H_k\,\mathrm d\mathbf x>0$，因为 $H_k$ 在正面积的集合上为正。反之，用有限个闭矩形的并包住支撑，可使其处于任意给定的支撑邻域内。对该并集上任一非零非负多项式 $Q$，支撑中必有一点满足 $Q>0$，因而 $\int Q\,\mathrm d\mu>0$。归一化质量后，对每个总次数截断应用 Ambrozie 的定理~2.6，再恢复质量，即得所需密度。此处已给定正测度并检查所有阶，单个截断矩矩阵正定一般不足以推出多元矩的可实现性。
+
+\begin{theorem}[有限阶矩运动可行集交集的测度表示，本文综合推导]
+\label{thm:intersection}
+沿用定理~\ref{thm:zero-strict} 的连续成像模型，$E=0$、$\lambda\ne1$，两次镜片间距未知，$M_i>0$、$D_1\ne0$，扩散后仍有入镜余量。仅将首帧清晰投影从 $\mathcal H$ 扩至 $\mathcal M_{\rm nd}$，其余几何、光度和同一静止物面的要求保持不变，则
+\begin{equation}
+ \mathcal B_{\rm full}(\mathcal H)=\mathcal B_\infty(\mathcal H)
+ \ \subseteq\ \mathcal B_\cap(\mathcal H)
+ =\mathcal B_{\rm full}(\mathcal M_{\rm nd}).
+ \label{eq:intersection-rep}
+\end{equation}
+右端用卷积测度的相等定义完整匹配。若 $\mathbf p\ne\mathbf0$，将 $\mathcal B$ 换成 $\mathcal D$，并令 $\mathcal D_\cap=\bigcap_{k\ge2}\mathcal D_{\le k}$，结论仍成立。
+\end{theorem}
+\begin{proof}
+\textbf{固定运动后只需保留一组光学参数。} 两帧二阶及以下矩已固定 $\lambda,\rho,L,\mathbf p,E$。式~\eqref{eq:zero-branches} 第一支固定 $t$，由 $B_z=ft(A/m-h)$ 和 $A\ne0$ 至多解出一个 $m$。第二支令 $m=at-b_0$，则
+\[
+ (B_z+fht)(at-b_0)=fAt .
+\]
+若 $h\ne0$，二次项非零。若 $h=0$，恒等成立需 $B_zb_0=0$，继而需 $A=0$，矛盾。故即使纯轴向运动也只剩有限对 $(t,m)$。对固定方向且 $\mathbf p\ne\mathbf0$，由式~\eqref{eq:blind-motion} 固定的是 $K_B$。定理~\ref{thm:zero-strict} 的证明已给出两支上 $K_B$ 分别为非常数的一次和至多二次多项式，故参数对仍有限。这一步单独处理方向，避免把向量单位化与集合求交直接交换。
+
+\textbf{由交集得到表示测度。} 取交集中一个向量或上述方向。必有同一对 $(t,m)$ 对应一列无界递增阶数 $k_j$。固定其半径 $q=R|t-1-m|$。式~\eqref{eq:zero-triangular} 的逆变换只用本阶及更低阶的矩，故 $\mathbf M_d(H_{k_j})$ 从 $k_j\ge d$ 起恒为 $T_d(q)^{-1}\mathbf M_d(g_1)$。这些相容的数值定义了全部多项式上的线性泛函 $\ell$。每个非零非负多项式均有 $\ell(P)>0$，因为总能取一项合法密度计算该积分。由 Riesz--Haviland 定理（见文献~\cite{ez01} 定理~1.1），存在正测度 $\mu$ 表示 $\ell$，其质量为 $M_1$，且 $\ell(P^2)>0$ 对每个非零 $P$ 成立。
+
+令 $\nu=h_q*\mu$，则 $\nu$ 与 $g_1\,\mathrm d\mathbf x$ 各阶矩相同。若 $g_1$ 支撑在半径 $D$ 的闭球内，对每个 $u>D$ 有
+\[
+ \nu(\|\mathbf x\|\ge u)
+ \le u^{-2j}\int\|\mathbf x\|^{2j}\,\mathrm d\nu
+ \le M_1(D/u)^{2j}\longrightarrow0 .
+\]
+因此 $\nu$ 紧支撑。式~\eqref{eq:zero-infinite} 的傅里叶论证同样适用于紧支撑测度，故 $\nu=g_1\,\mathrm d\mathbf x$。由非负性和 $0\in\operatorname{supp} h_q$，有 $\operatorname{supp}\mu\subseteq\operatorname{supp}\nu$。于是 $\mu\in\mathcal M_{\rm nd}$。第二帧为首帧经 $\mathbf x\mapsto L(\mathbf x-\mathbf p)$ 推前再乘 $\lambda^2$，即式~\eqref{eq:zero-pair} 的测度形式，因而也精确匹配。
+
+\textbf{由表示测度回到各有限阶。} 固定右端的同一组参数和 $\mu$。由式~\eqref{eq:intersection-nd} 后的推论，每个 $k$ 都可在支撑的充分小邻域内选取 $H_k\in\mathcal H$ 精确匹配 $\mathbf M_k(\mu)$。入镜余量允许这种选择。令 $F_k(\mathbf X)=(ft)^2 H_k(m\mathbf X)/K$，同一阶的两次曝光共用 $F_k$。由式~\eqref{eq:zero-triangular} 和~\eqref{eq:zero-pair}，两帧均满足 $C_k$，运动不变。结合式~\eqref{eq:zero-infinite} 即得结论。
+\end{proof}
+
+\ifproposal\pdfbookmark[4]{反例九：交集五解而全图唯一}{intersectionexample}\else\pdfbookmark[3]{反例九：交集五解而全图唯一}{intersectionexample}\fi
+\textbf{本文反例九。同一对图像的有限阶交集有五解，全部阶矩只有一解。} 在反例七、八中，零圆的必要条件对有限测度仍成立，保留下来的每个半径也都有普通清晰密度，故由定理~\ref{thm:intersection}，交集分别仍是一解和五解。下面保持表~\ref{tab:zero-five} 的几何参数，只换生成图像的纹理。Lasserre 在研究测度的 Lebesgue 分解时已用到均匀分布与点质量的混合，另有二维高斯分布与点质量的例子（预印本例~1、3）\cite{mcap02}。这里用混合测度构造可拍摄的有界图像，再比较不同观测要求下的运动。
+
+\textbf{构造实际观测。} 长度以毫米计，取 $f=30$、$R=3$、$\lambda=\rho=2$、$L=4$、$\mathbf p=(1,0)^{\mathsf T}$。取矩形均匀概率密度 $U=\tfrac12\mathbf 1_{[-1,1]\times[-1/2,1/2]}$，令
+\begin{equation}
+ \begin{aligned}
+ r_*&=3/16,\qquad
+ \mu_*=\tfrac12 U\,\mathrm d\mathbf x+\tfrac12\delta_{\mathbf0},\\
+ g_1&=h_{r_*}*\mu_*=\tfrac12 h_{r_*}*U+\tfrac12 h_{r_*},\qquad
+ g_2(\mathbf x)=\tfrac14 g_1(\mathbf x/4+\mathbf p).
+ \end{aligned}
+ \label{eq:intersection-pair}
+\end{equation}
+$\delta_{\mathbf0}$ 是单位点质量。$\mu_*$ 满足式~\eqref{eq:intersection-nd}，但没有普通密度。它只用于构造图像。实际两帧均合焦，取 $t=3/2$、$m=1/2$，则 $(s_1,s_2)=(45,90)$、$(Z_1,Z_2)=(90,45)$，首帧清晰投影就是有界、非负、紧支撑的 $g_1$。物面 $F(\mathbf X)=45^2g_1(\mathbf X/2)/K$ 在两帧间不变，机身位移 $\mathbf B_0=(2,0,0)^{\mathsf T}$。两帧总量为 $1,4$，$\Sigma_2=16\Sigma_1$，且圆盘只增加各向同性方差，故 $\Sigma_{1,xx}-\Sigma_{1,yy}=(1/3-1/12)/2=1/8$。于是 $D_1\ne0$、$E=0$。
+
+\textbf{四个固定错误运动通过每个有限阶检验。} 将本例参数代入式~\eqref{eq:blind-trace} 和~\eqref{eq:blind-motion}，其中 $t>1$、$0<m<t/2$，得
+\begin{equation}
+ (3-2t)(6t-5-8m)=0,\qquad
+ \mathbf B=\big(1/m,\,0,\,30t[1/(2m)-1]\big)^{\mathsf T}.
+ \label{eq:intersection-motion}
+\end{equation}
+正半径 $(r_*,4r_*)$ 对应表~\ref{tab:zero-five} 前四行。每行的镜片位置都可以保持不变，只需随 $k$ 选择普通纹理。具体地，记 $G_k=G_k(U\,\mathrm d\mathbf x)$，以半径 $\varepsilon$ 的小圆盘替换原子，并对矩形重加权\cite{ez02}，
+\begin{equation}
+ \begin{aligned}
+ \mathbf e_k&=\mathbf z_k(\mathbf0)-\mathbf M_k(h_\varepsilon),\\
+ H_{k,\varepsilon}&=\tfrac12 h_\varepsilon+
+ \tfrac12 U\big[1+\mathbf z_k^{\mathsf T}G_k^{-1}\mathbf e_k\big].
+ \end{aligned}
+ \label{eq:intersection-density}
+\end{equation}
+$G_k$ 正定。固定 $k$ 时，$\mathbf e_k\to0$，方括号在矩形上一致趋于 1。取充分小的 $0<\varepsilon<1/2$ 即保证非负。积分时补偿项恰为 $\tfrac12G_kG_k^{-1}\mathbf e_k$，故 $\mathbf M_k(H_{k,\varepsilon})=\mathbf M_k(\mu_*)$。再按定理~\ref{thm:intersection} 换回物面，两帧矩都精确相等。每一阶的物面都不含原子。
+
+\begin{lemma}[圆周上的本质跳变，本文推导]
+\label{lem:circle-jump}
+设 $q,r>0$，$\nu$ 为有限非负测度。在圆周 $C_r=\{\mathbf x:\|\mathbf x\|=r\}$ 上，$h_q*\nu$ 由内侧减外侧的本质极限差，在弧长几乎处处等于
+\begin{equation}
+ \frac{\nu(\{\mathbf0\})}{\pi q^2}\,\mathbf1_{\{q=r\}} .
+ \label{eq:intersection-jump}
+\end{equation}
+\end{lemma}
+\begin{proof}
+写 $\nu=a_0\delta_{\mathbf0}+\nu'$，其中 $\nu'(\{\mathbf0\})=0$。记 $\sigma_r$ 为 $C_r$ 上的弧长测度。用闭圆盘指示函数作核的代表，余项为 $\nu'(\overline B(\mathbf x,q))/(\pi q^2)$。由 Tonelli 定理，
+\[
+ \int_{C_r}\nu'(\partial B(\mathbf x,q))\,\mathrm d\sigma_r(\mathbf x)
+ =
+ \int_{\mathbb R^2}\sigma_r\big(C_r\cap\partial B(\mathbf y,q)\big)\,\mathrm d\nu'(\mathbf y)=0 .
+\]
+两个不重合的圆周至多交于两点。只有 $\mathbf y=\mathbf0$ 且 $q=r$ 时可能重合，而 $\nu'$ 不给原点质量。因此对弧长几乎所有 $\mathbf x\in C_r$，边界 $\partial B(\mathbf x,q)$ 的 $\nu'$ 测度为零。在这样的点，圆盘中心趋于 $\mathbf x$ 时指示函数 $\nu'$ 几乎处处收敛，控制收敛定理给出余项连续。剩余的 $a_0h_q$ 只在 $q=r$ 时贡献所示跳变。比较两侧的本质极限，结论不依赖圆周上或其他面积零集上的赋值。
+\end{proof}
+
+\textbf{排除第六解并验证全图唯一。} 式~\eqref{eq:intersection-pair} 中 $h_{r_*}*U$ 连续，因平移在 $L^1$ 中连续且 $h_{r_*}$ 有界。故 $g_1$ 在 $C_{r_*}$ 上的跳变量为 $1/(2\pi r_*^2)=128/(9\pi)$。若 $g_1=h_q*\nu$ 且 $q>0$，引理~\ref{lem:circle-jump} 强制 $q=r_*$ 且 $\nu(\{\mathbf0\})=1/2$。于是测度表示只剩该正半径和 $q=0$，普通密度表示只剩 $q=0$。后者由双合焦条件唯一给出 $\mathbf B_0$。表~\ref{tab:zero-five} 末列五个斜率各异，结合定理~\ref{thm:zero-strict} 和~\ref{thm:intersection}，在 $\mathcal H$ 中有
+\begin{equation}
+ \begin{aligned}
+ |\mathcal B_{\le k}|=|\mathcal D_{\le k}|&=\mathfrak c\quad(2\le k<\infty),&
+ |\mathcal B_\cap|=|\mathcal D_\cap|&=5,\\
+ \mathcal B_\infty=\mathcal B_{\rm full}&=\{\mathbf B_0\},&
+ |\mathcal D_\infty|=|\mathcal D_{\rm full}|&=1 .
+ \end{aligned}
+ \label{eq:intersection-five}
+\end{equation}
+这里不另限镜片行程。反例八的五组运动都能复现完整图像。反例九中，仅双合焦行能用普通纹理复现全图。真实两帧均严格失焦时能否同样分离，尚不能由该例判定。
+
+\ifproposal\pdfbookmark[4]{统一辐亮度上界与错误候选的峰值}{intersectionbound}\else\pdfbookmark[3]{统一辐亮度上界与错误候选的峰值}{intersectionbound}\fi
+\textbf{文献中的有界密度判据。} Lasserre 研究了紧基本半代数集上的有界密度矩问题\cite{mcap03}。在紧盒上以面积测度 $\eta$ 为参考，给定有限正测度 $\mu$，存在满足 $0\le\mathrm d\mu/\mathrm d\eta\le C$ 的密度，当且仅当 $G_d(\mu)\preceq C G_d(\eta)$ 对所有 $d$ 同时成立，见文献~\cite{mcap02} 的预印本定理~2.4。紧盒上的 $\eta$ 满足该定理要求的 Carleman 条件。该判据要求各阶共用一个 $C$。
+
+\begin{corollary}[统一辐亮度上界下的等价性，本文应用]
+\label{cor:intersection-bound}
+在定理~\ref{thm:intersection} 的模型下，首帧清晰投影支撑均在共同紧集 $S$ 内，所有候选物面满足同一上界 $0\le F\le C_F<\infty$。将这两项限制同时用于各个集合，以 $[C_F]$ 标记，则
+\begin{equation}
+ \bigcap_{k\ge2}\mathcal B_{\le k}[C_F]
+ =\mathcal B_\infty[C_F]=\mathcal B_{\rm full}[C_F].
+ \label{eq:intersection-cap}
+\end{equation}
+若直接给清晰投影统一上界 $0\le H\le C_H$，结论相同。有横移时两种情形的方向集合也分别相等。
+\end{corollary}
+\begin{proof}
+沿用定理~\ref{thm:intersection} 的有限分支论证，固定运动后抽取同一对 $(t,m)$ 和递增无界的 $k_j$。由 $H(\mathbf x)=K F(\mathbf x/m)/(ft)^2$，该分支上所有 $H_{k_j}$ 均介于 0 和 $C=KC_F/(ft)^2$ 之间。若直接约束清晰投影，取 $C=C_H$。在 $L^\infty(S)$ 中，满足上述界且积分为 $M_1$ 的集合弱星闭且有界。由 Banach--Alaoglu 定理和 $L^1(S)$ 的可分性，可取子列弱星收敛到同样受限的 $H$。各单项式在 $S$ 上可积，故任一固定阶矩都传至极限。卷积矩和仿射换元只用本阶及更低阶矩，故同一个 $H$ 同时匹配两帧的所有阶。由式~\eqref{eq:zero-infinite} 得完整图像相同，从而保留实际图像的入镜余量。换回静止物面也保留辐亮度上界。反向包含由定义成立。
+\end{proof}
+
+这里约束的是成像前的物面或清晰投影。即使各阶 $H_k$ 的峰值没有共同上界，反例九中仍有 $\|h_{r_*}*H_k\|_\infty\le1/(\pi r_*^2)$。只限制拍到的图像峰值无法排除亮斑集中。若只知道每个候选分别有界，式~\eqref{eq:intersection-density} 已说明交集仍可严格更大。
+
+\textbf{本文推导。维持错误运动至少需要多高的峰值？} 在反例九中固定表~\ref{tab:zero-five} 前四行任一机身向量。$B_x$ 决定 $m\ne1/2$，$B_z$ 再唯一确定 $t$。因此任何通过截至 $k$ 阶检验的该向量候选都须用 $q=r_*$。由式~\eqref{eq:zero-triangular}，其清晰投影 $H_k$ 必与 $\mu_*$ 同矩至 $k$ 阶。以下下界对所有这些 $H_k$ 成立，无需它们共用支撑。
+
+取 $D=\sqrt5/2$ 包住矩形，记 $u=\|\mathbf x\|^2/D^2$。对满足 $2n\le k$ 的正奇数 $n$，多项式 $P=(1-u)^n$ 在 $\mu_*$ 的支撑上非负，在原点取 1，在圆盘外非正。于是
+\begin{equation}
+ \tfrac12\le\int P\,\mathrm d\mu_*=\int P H_k\,\mathrm d\mathbf x
+ \le\|H_k\|_\infty\,\pi D^2\int_0^1(1-u)^n\,\mathrm du
+ =\|H_k\|_\infty\,\frac{\pi D^2}{n+1}.
+ \label{eq:intersection-test}
+\end{equation}
+取允许的最大奇数，清晰投影和物面所需峰值至少随 $k$ 线性增长，
+\begin{equation}
+ \|H_k\|_\infty\ge\frac{2(n+1)}{5\pi},\qquad
+ \|F_k\|_\infty=\frac{(ft)^2}{K}\|H_k\|_\infty
+ \ge\frac{2(ft)^2(n+1)}{5\pi K}.
+ \label{eq:intersection-peak}
+\end{equation}
+
+\textbf{进一步的二次下界。} 还可选取更集中于原点的测试多项式。用雅可比多项式的 Rodrigues 公式\cite{mcap06}（式 18.5.5、表 18.5.1），将 $P_b^{(1,0)}(1-2u)$ 除以 $b+1$。取 $b=\lfloor(k-2)/4\rfloor$，令
+\[
+ V(u)=u^{b+1}(1-u)^b,\qquad
+ Q_b(u)=\frac{V^{(b)}(u)}{(b+1)!\,u}.
+\]
+约去因子 $u$ 后，$Q_b$ 是 $b$ 次多项式，$Q_b(0)=1$。对次数小于 $b$ 的多项式 $W$，分部积分 $b$ 次得 $\int_0^1uQ_bW\,\mathrm du=0$，因为 $V$ 至 $b-1$ 阶导数在两端均为零。取 $W=(Q_b-1)/u$ 得 $\int_0^1 Q_b^2\,\mathrm du=\int_0^1 Q_b\,\mathrm du$。对后一积分把 $b$ 次导数移到 $1/u$ 上。先在 $[\varepsilon,1]$ 上积分，再令 $\varepsilon\downarrow0$。因 $V$ 含 $u^{b+1}$，下端的各边界项均趋于零，故该积分为 $\int_0^1(1-u)^b\,\mathrm du/(b+1)=1/(b+1)^2$。$b=0$ 时直接成立。改取 $P=(1-u)Q_b(u)^2$，对像面坐标的总次数为 $4b+2\le k$，仍满足式~\eqref{eq:intersection-test} 所用的符号条件。由 $\int_0^1(1-u)Q_b^2\,\mathrm du\le1/(b+1)^2$ 得
+\begin{equation}
+ \|H_k\|_\infty\ge\frac{2(b+1)^2}{5\pi},\qquad
+ \|F_k\|_\infty\ge\frac{2(ft)^2(b+1)^2}{5\pi K}.
+ \label{eq:intersection-square}
+\end{equation}
+两界可取较大者，未证明最优。给定容纳真值的统一物面上限，反例九的四个固定错误向量各自在有限阶后即被排除。此结论不保证在某个统一有限阶就能排除所有其他运动。
+
+\textbf{证据与原创性边界。} 倍率校正、卷积矩反演、截断矩可实现性、混合测度、多项式重加权、贝塞尔零点和椭圆频谱性质均有先例。逐阶有密度而全阶只有含原子测度的现象可由既有矩理论推出。统一上界下的等价性应用了经典紧性与有界密度理论。本文把这些结果与两条光学分支、镜片行程修正和同一物面的要求结合，推导定理~\ref{thm:zero-strict}、\ref{thm:intersection} 及推论~\ref{cor:intersection-bound}，以反例七至九区分固定有限阶、逐阶求交和同一候选匹配全阶。反例九的圆周跳变证明及错误候选峰值下界均为本文推导。所查论文与专利中尚未见在相同模型下给出这一组集合关系和精确计数，检索结果不能确立首创权。
+
+\textbf{待验证的研究假设。} 在真实镜头上，若采样带宽覆盖首个暗环且纹理有足够的频率成分，全图估计在 $|E|$ 很小时可能比四阶矩反演更少误选候选。若核随失焦符号呈现可测的不对称像差，也可能排除部分同图分支。Mannan 和 Langer 研究了实测核与理想核的差异\cite{mb09}。在有限精度下，已标定的峰值上限能否减少误选，仍需按第~\ref{sec:moment-questions} 节分层改变采样、曝光和入瞳，比较方向、绝对位移和候选覆盖率。上述无噪声集合关系不预言估计误差的排序。
 
 \textbf{局部亮度约束中的干扰量。}
 

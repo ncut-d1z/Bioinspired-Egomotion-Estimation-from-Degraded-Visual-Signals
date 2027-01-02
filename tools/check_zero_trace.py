@@ -1,7 +1,7 @@
 """Section 6.2: exact regression cases for E = 0 (Python 3.9+, lengths in mm).
 
-Run python tools/check_zero_trace.py from the repository root. Finite checks do
-not replace the all-orders, spectral-zero or cardinality proofs in the text.
+Run python tools/check_zero_trace.py from the repository root. The text proves
+the all-orders, zero-circle, jump and cardinality statements analytically.
 """
 from fractions import Fraction as Q
 from itertools import product
@@ -120,11 +120,11 @@ def blur(raw, r, inverse=False):
     return out
 
 
-def second_frame(sharp, t, m):
-    """Reproject first-example sharp moments before applying the second PSF."""
+def second_frame(sharp, t, m, rho=Q(3, 4), p=Q(5, 12)):
+    """Reproject sharp moments for depth ratio 2, then apply the second PSF."""
     s, z = 30*t, 30*t/m
-    m2, _, r2 = optics(Q(3, 4)*s, z/2)
-    scale, tx = m2/m, Q(5, 12)/m
+    m2, _, r2 = optics(rho*s, z/2)
+    scale, tx = m2/m, p/m
     second = {(i, j): 4 * scale**j * sum(
         comb(i, a)*scale**a*(-m2*tx)**(i-a)*sharp[a, j] for a in range(i+1))
         for i, j in sharp}  # mass ratio lambda^2
@@ -158,6 +158,105 @@ def check_gram():
         assert second_frame(adjusted, t, m) == second
 
 
+def rectangle(i, j):
+    """Moments of the unit-mass rectangle [-1,1] x [-1/2,1/2]."""
+    if i % 2 or j % 2:
+        return Q(0)
+    return Q(1, (i+1)*(j+1)*2**j)
+
+
+def radial_test(raw, n, d2):
+    """Integrate (1 - (x^2 + y^2)/d2)^n by its monomial expansion."""
+    return sum(comb(n, b)*(-1/d2)**b * sum(
+        comb(b, a)*raw[2*a, 2*(b-a)] for a in range(b+1))
+        for b in range(n+1))
+
+
+def check_peak_polynomial(b):
+    """Expand V^(b)/((b+1)! u) and integrate powers of u exactly."""
+    q = [Q((-1)**i * comb(b, i) * factorial(b+1+i),
+           factorial(b+1)*factorial(i+1)) for i in range(b+1)]
+    assert q[0] == 1
+    assert all(sum(c / (i+j+2) for i, c in enumerate(q)) == 0
+               for j in range(b))
+    square = [Q(0)] * (2*b+1)
+    for i, a in enumerate(q):
+        for j, c in enumerate(q):
+            square[i+j] += a*c
+    integral = sum(c / (i+1) for i, c in enumerate(square))
+    assert integral == Q(1, (b+1)**2)
+    test = [a-c for a, c in zip(square+[Q(0)], [Q(0)]+square)]
+    assert 0 < sum(c / (i+1) for i, c in enumerate(test)) <= integral
+    return test
+
+
+def check_intersection():
+    """Finite witnesses for the four extra motions in the intersection."""
+    r, atom = Q(3, 16), Q(1, 2)
+    # Only the point mass contributes to the jump. Work in units of 1/pi.
+    jump_pi = atom/r**2
+    assert jump_pi == Q(128, 9) and jump_pi*r**2 == Q(1, 2)
+    lam, rho, p = Q(2), Q(2), Q(1)
+    branches = list(candidates(lam, rho, p, r))
+    (_, (t0, m0), body0, _), = candidates(lam, rho, p, Q(0))
+    assert body0 == (2, 0) and (30*t0, 30*t0/m0) == (45, 90)
+    assert len({bz/bx for _, _, (bx, bz), _ in branches} | {Q(0)}) == 5
+
+    for k in (2, 6, 10):
+        indices = [(b-j, j) for b in range(k+1) for j in range(b+1)]
+        point = {ij: Q(ij == (0, 0)) for ij in indices}
+        mu = {ij: (rectangle(*ij) + point[ij])/2 for ij in indices}
+        first = blur(mu, r)  # Actual sharp image at double focus, not mu.
+        second = second_frame(first, t0, m0, rho, p)
+        assert first[0, 0] == 1 and second[0, 0] == 4
+        assert first[2, 0] - first[0, 2] == Q(1, 8)
+        six = [[frame[ij] for ij in indices[:6]] for frame in (first, second)]
+        assert recover(*six, 30*t0)[:3] == (lam, 4, rho)
+        assert recover_body(*six, 30*t0)[1] == 0
+
+        # Replace the atom by a small disk and correct the rectangle weight.
+        eps = Q(1, 10**4)
+        spot = {(i, j): eps**(i+j)*disk(i, j) for i, j in indices}
+        gram = [[rectangle(i+a, j+b) for a, b in indices] for i, j in indices]
+        c = solve(gram, [point[ij] - spot[ij] for ij in indices])
+        assert sum(abs(w)/2**j for w, (_, j) in zip(c, indices)) < Q(1, 2)
+        sharp = {(i, j): (spot[i, j] + rectangle(i, j) + sum(
+            w*rectangle(i+a, j+b) for w, (a, b) in zip(c, indices)))/2
+            for i, j in indices}
+        assert sharp == mu == blur(first, r, inverse=True)
+        for _, (t, m), _, _ in branches:
+            assert blur(sharp, optics(30*t, 30*t/m)[2]) == first
+            assert second_frame(sharp, t, m, rho, p) == second
+
+        # Integrate the positive part of the odd test polynomial over the
+        # disk of radius D. d2*disk() accounts for its area divided by pi.
+        d2, n = Q(5, 4), k//2
+        assert n % 2 == 1
+        area = {(i, j): d2**(1+(i+j)//2)*disk(i, j) for i, j in indices}
+        volume_pi = radial_test(area, n, d2)
+        observed = radial_test(sharp, n, d2)
+        assert volume_pi == d2/(n+1) and observed >= atom
+        # Bounds on pi times the required peak. The chosen witness already
+        # supplies atom/eps^2 from its small disk alone.
+        assert atom/volume_pi == Q(2*(n+1), 5)
+        assert atom/volume_pi <= observed/volume_pi <= atom/eps**2
+
+        # A sharper bound from (1-u) Q_b(u)^2. Integrate over both the
+        # radius-D disk and the actual finite-order witness.
+        b = (k-2)//4
+        poly = check_peak_polynomial(b)
+        assert 2*(len(poly)-1) <= k
+        def integral_over(raw):
+            return sum(c / d2**j * sum(comb(j, a)*raw[2*a, 2*(j-a)]
+                                       for a in range(j+1))
+                       for j, c in enumerate(poly))
+        assert integral_over(sharp) == integral_over(mu) >= atom
+        assert 0 < integral_over(area) <= d2/(b+1)**2
+        assert atom*(b+1)**2/d2 == Q(2*(b+1)**2, 5)
+        assert atom*(b+1)**2/d2 <= integral_over(sharp)/integral_over(area)
+        assert integral_over(sharp)/integral_over(area) <= atom/eps**2
+
+
 def check_boundaries():
     for rho in (Q(6, 5), Q(1)):
         motions, profiles = [], []
@@ -182,6 +281,11 @@ if __name__ == "__main__":
     check_unique()
     check_five()
     check_gram()
+    check_intersection()
+    for b in range(13):
+        check_peak_polynomial(b)
     check_boundaries()
     print("E=0 checks passed: J1 brackets, one and five motions, degree-6 Gram "
-          "compensation in both frames, equal depths and discrete reconstruction.")
+          "compensation, equal depths and discrete reconstruction.")
+    print("Intersection example: four extra motions, both frames at orders "
+          "2, 6 and 10, jump coefficient, linear and quadratic peak bounds verified.")

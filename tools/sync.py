@@ -197,7 +197,8 @@ def bibliography(rows):
             if r.get('grant_number'):
                 imprint += f". 授权号 {r['grant_number']}"
         elif kind == 'EB/OL':
-            imprint = f". arXiv:{det}{r['version']} ({r['version_date']}) [{CUTOFF.isoformat()}]"
+            accessed = r.get('access_date', CUTOFF.isoformat())
+            imprint = f". arXiv:{det}{r['version']} ({r['version_date']}) [{accessed}]"
         else:
             imprint = f'. {venue}, {year}' + (f', {det}' if det else '')
         if r.get('online_date'):
