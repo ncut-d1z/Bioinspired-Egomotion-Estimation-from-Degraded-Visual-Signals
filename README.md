@@ -2,9 +2,9 @@
 
 *Bio-Inspired Egomotion Estimation from Degraded Visual Signals*
 
-[摘要审阅稿](main.tex) · [投稿清稿](clean.tex) · [开题版](opening.tex) · [中英文摘要](sections/abstract.tex) · [分类框架图](sections/framework.tex) · [方法对照表](sections/comparison.tex) · [扩张与航向](#从扩张检测到航向估计) · [失效顺序与 RQ1–5](#order) · [低阶图像矩与 RQ6–10](#moments) · [透镜中心与式（19）至（26）](#thin-lens) · [已知首帧间距与式（27）至（36）](#body-motion) · [两次调焦均未知与式（37）至（53）](#unknown-focus) · [核心文献精读表](#core) · [参考文献总表](#all) · [源码核查](#code) · [编译与维护](#build)
+[摘要审阅稿](main.tex) · [投稿清稿](clean.tex) · [开题版](opening.tex) · [中英文摘要](sections/abstract.tex) · [分类框架图](sections/framework.tex) · [方法对照表](sections/comparison.tex) · [扩张与航向](#从扩张检测到航向估计) · [失效顺序与 RQ1–5](#order) · [低阶图像矩与 RQ6–10](#moments) · [透镜中心与式（19）至（26）](#thin-lens) · [已知首帧间距与式（27）至（36）](#body-motion) · [两次调焦均未知与式（37）至（53）](#unknown-focus) · [零迹差与式（54）至（63）](#zero-trace) · [核心文献精读表](#core) · [参考文献总表](#all) · [源码核查](#code) · [编译与维护](#build)
 
-**看不清场景细节时，还能估计自己的运动吗？** 人能借助模糊视野行走，昆虫能用局部运动线索调速和避障。把这一现象转化为单目视觉问题，需要明确相机能获得什么信息，以及算法要输出什么。本文以相邻两帧的相对旋转和有向平移方向为目标，逐一考察省去清晰图像复原、完整二维光流和长期场景结构各需付出的代价。纯旋转时，平移方向没有定义。对正对相机的静止平面，本文分别考察已知和未知首帧镜片间距时，两帧图像的低阶矩、四阶矩与全部像素能够排除哪些机身运动。
+**看不清场景细节时，还能估计自己的运动吗？** 人能借助模糊视野行走，昆虫能用局部运动线索调速和避障。把这一现象转化为单目视觉问题，需要明确相机能获得什么信息，以及算法要输出什么。本文以相邻两帧的相对旋转和有向平移方向为目标，逐一考察省去清晰图像复原、完整二维光流和长期场景结构各需付出的代价。纯旋转时，平移方向没有定义。对正对相机的静止平面，本文分别考察已知和未知首帧镜片间距时，有限阶矩、全部阶矩与完整图像能排除哪些机身运动，并单独说明有限像素阵列的边界。
 
 ## 术语约定
 
@@ -51,8 +51,8 @@
 | Warren 等 19，实验 1、2 | 打乱速率而保留方向仍支持航向辨别。方向扰动达 ±45° 时，75% 正确率对应的阈值约 2.6°。 | 这是辨别阈值，不能当作平均角误差。点只持续两帧，刺激总时长达 3.6 秒。 |
 | Strong 等 20，图 3 | 刺激 MST/TO-2 或 V3A 对扩张与收缩判断、中心位移判断的影响出现双重分离。 | 两项任务可以分开考察。脑区干预不能直接给出光学退化阈值。 |
 | Brodsky 等 228 | 在全视球及正深度等假设下，完整的运动方向分布可排除平移轴、旋转轴分别都不同的候选。 | 零点类型或法向光流符号提供的信息更少。有限视场不能直接沿用全视球结论。 |
-| Adiv 276 | 不同运动与结构可产生十分接近的场，差别可能被测量噪声掩盖。 | 含噪难分与无噪声多解须分别证明。 |
-| Young 与 Chellappa 277 | 平面场景下无偏估计的方差下界随运动、表面位置与朝向、视场和采样而变。 | 统计下界不能决定结构可辨识性，也不能给出任一算法的实测失效点。 |
+| Adiv 294 | 不同运动与结构可产生十分接近的场，差别可能被测量噪声掩盖。 | 含噪难分与无噪声多解须分别证明。 |
+| Young 与 Chellappa 295 | 平面场景下无偏估计的方差下界随运动、表面位置与朝向、视场和采样而变。 | 统计下界不能决定结构可辨识性，也不能给出任一算法的实测失效点。 |
 
 ### 本文推导与可复算的反例
 
@@ -237,7 +237,7 @@ $$
 
 ## 两次镜片间距都未知时，多算几阶矩能恢复机身运动？
 
-**一般无法恢复唯一的机身运动。** 对正对相机的静止等深目标，六矩能确定两次投影距离的比值，却通常无法分开它们的绝对值。即使保留整幅图像，也可能有四个不同的机身平移向量，甚至有连续多解。[第 6.2 节](sections/gaps.tex)的两个命题分别研究这些情况。
+**一般无法恢复唯一的机身运动。** 对正对相机的静止等深目标，六矩能确定两次投影距离的比值，却通常无法分开它们的绝对值。[第 6.2 节](sections/gaps.tex)按物距比和尺度校正后的二阶矩迹差分类。物距改变时，迹差非零则四阶及以下矩已保留全图对运动的约束。[迹差为零](#zero-trace)时，连续图像和有限像素阵列需要分开讨论。
 
 这里仍采用纯平移、薄透镜、居中均匀圆盘核、线性原始图像、固定曝光与入瞳、准确扣背景和完整可见的模型。已知 $f,R$，像面坐标以主点为原点并换成物理长度。两帧镜片到传感器的间距 $s_1,s_2$ 均未知。每组候选各用同一个静止目标解释两帧，允许不同候选的物理尺寸和整体辐亮度不同。总量非零且 $D_1\ne0$。
 
@@ -311,6 +311,33 @@ $$
 
 **原创性边界。** 本文综合推导集中在六矩局部多解的可实现性、运动集合等价证明、四解上界可达和连续同图机身运动。论文与专利检索不足以确立首创权。[有理数复算](tools/check_thin_lens.py)检验四种符号、同图反向轴移、等深连续族中的多个样本及六矩相同而四阶不同的候选。真实镜头上的误差与可区分候选数量由 RQ8 检验。
 
+<a id="zero-trace"></a>
+### 尺度校正后的二阶矩迹差为零时，增加到六阶有用吗？
+
+**当 $E=0$ 且两次物距不同时，在连续像面上，完整图像能排除任意固定有限阶矩仍然允许的部分运动。** [第 6.2 节定理 1](sections/gaps.tex)以完整入镜、有余量的等深纯平移为前提。两次调焦均未知，实际参数在可行域内部，允许自由变化的非零、非负、紧支撑可积纹理。仍要求总量非零、主轴二阶矩不等，曝光及入瞳固定，核为理想居中均匀圆盘。$E=0$ 表示 $r_2=Lr_1$，两帧可以都失焦。
+
+| 已知观测 | 可行机身向量 | 方向与边界 |
+|---|---|---|
+| $E\ne0$，四阶及以下矩 | 命题 6 给出与完整图像相同的集合。物距改变时至多四解。 | 目标类须容许物面尺度和整体辐亮度变换。 |
+| $E=0$，$\lambda\ne1$，任一固定有限阶 $k\ge2$ | 每个有限阶均容许连续多解，严格多于完整图像。 | 有横移时方向集合也严格分离。纯轴向须另查符号。 |
+| $E=0$，$\lambda\ne1$，完整连续图像 | 至多可数，可以唯一、有限多解或可数无限多解。 | 每个正半径至多四组符号解，另查双合焦解。 |
+| $E=0$，$\lambda=1$ | 无额外行程限制时，六矩与完整图像允许相同的向量集合。 | $\rho\ne1$ 时仍可连续多解。$\rho=1$ 时只可能横移或静止。 |
+| 同一候选匹配所有阶矩 | 紧支撑下等价于完整图像。 | 允许每个 $k$ 另选纹理时，不能直接交换量词。 |
+| 固定 $N\times M$ 像素阵列 | 精确算术下，两个轴分别取 $p<N,q<M$，最高总阶 $N+M-2$ 已足够复原全部读数。 | 不保证复原采样前的连续图像，也不保证抗噪性。 |
+
+**证明的关键。** 迹差为零时，第二帧满足 $g_2(\mathbf x)=\rho^{-2}g_1(\mathbf x/L+\mathbf p)$。增加跨帧矩差无法分开两个半径。对固定的 $k$，逆解三角卷积矩方程，再对清晰目标作保持非负的多项式重加权，可以精确补偿微小的半径变化。沿两条光学分支，机身向量确实改变。反过来，若半径 $r>0$ 可生成整幅图像，其频谱必在角频率 $j_{1,1}/r$ 的圆上为零。固定方向上的频谱是非零整函数，故远离零的候选半径只有有限个。取一列可求和的小半径，将任一圆盘因子作为镜头核、其余因子并入纹理，还能实现可数无限多个不同方向。
+
+**本文构造的两组反例（式（60）、（61）和表 8）。** 均取 $f=30$、$R=3$，长度以毫米计。实际清晰像选非圆均匀椭圆，未给候选加入椭圆模板先验。
+
+- **反例七，全图唯一。** 取 $\lambda=2,\rho=3/4,L=3/2$，$\mathbf p=(5/12,0)$。两核半径为 $3/4,9/8$。物理约束要求首帧半径大于 $1/2$，除真实半径外，频谱允许的值均小于 $0.409629$。唯一向量为 $(1,0,72.5)$，任意固定有限阶仍有连续多解。
+- **反例八，恰好五解。** 取 $\lambda=\rho=2,L=4$，$\mathbf p=(1,0)$。首帧半径 $3/16$ 对应四种可行符号，再加双合焦解。五个方向的 $B_z/B_x$ 为 $45/16,-45/16,-315/32,225/32,0$。完整零圆序列要求 $j_{1,k_n}=c j_{1,n}$ 对每个正整数 $n$ 成立。由零点渐近式比较主项和逆一次项，得 $c=1$，排除其他正半径。若不限制生成纹理的零圆，只能保证这五组解可实现。
+
+**文献依据与原创性边界。** Ambrozie 的[期刊版引理 2.3](https://jot.theta.ro/jot/archive/2014-071-001/2014-071-001-005.pdf)（[预印本引理 4](https://arxiv.org/pdf/1111.6555#page=3)）及 Henrion 等的[预印本命题 1](https://optimization-online.org/wp-content/uploads/2012/08/3585.pdf#page=8)支持截断矩扰动和多项式重加权，见 282、283。卷积矩、热核、模糊不变量与离散重建参见 280、284、285、281。圆盘公共零点与椭圆性质见 Brown 等 291 的定理 4.4、4.5、5.1。频谱测量与零点展开见 286、287、288、[NIST 式 10.21.19](https://dlmf.nist.gov/10.21.E19)（293）。无模糊解和焦前焦后歧义已有先例 187、292。
+
+已有专利分别讨论倍率归一化、等模糊物距、暗环估计及镜位标定，见 277、278、289、290、279。同名的佳能专利 274 与 278 是不同申请。273 图 8 的标定轨迹交点不足以证明 $E=0$ 或逐点同图。本文将这些数学与光学条件用于机身向量及方向集合，严格分离、基数分类和两个反例均为本文综合推导，检索未确立首创权。
+
+[零迹差复算](tools/check_zero_trace.py)检查两例分支、贝塞尔零点区间、五个不同方向、两帧截至六阶的 56 个原点矩、等物距分支及离散重建。有限项复算不替代全阶证明。实测核能否排除符号解、暗环超出采样带宽时估计精度如何变化，均是 RQ8 的待验证假设。
+
 ### 图像矩的五个待验证问题
 
 [第 6.5 节的研究问题与受控对照](sections/proposal.tex)延续 RQ1–5 的编号。下表均为计划检验的预测。
@@ -319,14 +346,14 @@ $$
 |---|---|
 | **RQ6** 失焦下哪些低阶矩仍能保持？ | 改变核宽、窗口边界、空间变化、采样、量化和噪声，分别测总对比度、原点矩和质心偏差。 |
 | **RQ7** 哪些统计量足以唯一恢复运动？ | 逐步加入未知旋转、斜面和多深度，比较全局矩与分区矩，分清同矩异图和完全同图。 |
-| **RQ8** 调焦如何影响视点方向与机身位移？ | 比较固定曝光、逐帧归一化和未知增益。按首帧间距是否已知分组，改变主轴二阶矩之差、$\Delta$ 和 $E$。比较每帧六矩、十五矩和全图的角度与位移误差、候选覆盖率和唯一输出时的误选率。 |
+| **RQ8** 调焦如何影响视点方向与机身位移？ | 比较固定曝光、逐帧归一化和未知增益。按首帧间距是否已知分组，改变主轴二阶矩之差、$\Delta$ 和 $E$。比较每帧截至二阶、四阶、六阶的矩与全图。改变采样间距、相位和可测频带，比较方向与位移误差、候选覆盖率和唯一输出时的误选率。 |
 | **RQ9** ON/OFF 编码保留哪些运动信息？ | 对比理想分路、抑制、空间汇聚和阈值读出，区分报警、差分矩和航向。 |
 | **RQ10** 图像矩法和光流法何者先失效？ | 在相同输入和预算下按预定容限比较中心偏差、方向角误差、覆盖率和耗时。只输出方向的方法单独计分。 |
 
 ## 论文版本与摘要修订
 
-- **[摘要审阅稿](main.tex)** 对照[修订前的中英文摘要](https://github.com/ncut-d1z/Bioinspired-Egomotion-Estimation-from-Degraded-Visual-Signals/blob/d778fa1418cfc4696effd0ad73b53e5422534628/sections/abstract.tex)，五轮修改共用同一基线。红色删除线表示删减，绿色下划线表示新增。正文、关键词和书目不加修订标记。
-- **[投稿清稿](clean.tex)** 接受全部摘要改动，使用常规黑色正文。中英文摘要和关键词之后共七节。正文内含四幅矢量图和九张三线表，公开实现的证据链接直接写入论文。采用通用中文单栏综述体例，未指定投稿期刊或会议。
+- **[摘要审阅稿](main.tex)** 对照[修订前的中英文摘要](https://github.com/ncut-d1z/Bioinspired-Egomotion-Estimation-from-Degraded-Visual-Signals/blob/d778fa1418cfc4696effd0ad73b53e5422534628/sections/abstract.tex)，历次修改共用同一基线。红色删除线表示删减，绿色下划线表示新增。正文、关键词和书目不加修订标记。
+- **[投稿清稿](clean.tex)** 接受全部摘要改动，使用常规黑色正文。中英文摘要和关键词之后共七节。正文内含 4 幅矢量图和 11 张三线表，公开实现的证据链接直接写入论文。采用通用中文单栏综述体例，未指定投稿期刊或会议。
 - **[开题版](opening.tex)** 保留学术型硕士封面、引言和主体结构。三个入口共享正文、图表与文后书目，分别控制层级、引文样式与研究方案的语气。
 
 [全篇框架图与符号表](sections/framework.tex)区分生物启发、成像退化与几何求解。[代表性方法对照表](sections/comparison.tex)记录输入模态、退化或假设、清晰复原、稠密光流或位移场、时间窗、地图和运动自由度。完整二维速度与稠密覆盖是两个维度。稀疏 LK 也可以提供每点的二维位移。
@@ -344,14 +371,15 @@ $$
 | 调焦时二阶矩能分开哪两种倍率？ | [第 6.2 节](sections/gaps.tex) · [六矩复算](tools/check_thin_lens.py) | 文献 262、264、268、257、256、155 |
 | 未知目标深度与第二帧调焦位置时，机身方向和绝对位移能否同时恢复？ | [推导与反例](#body-motion) · [第 6.2 节](sections/gaps.tex) | 文献 158、160、162、269、166、专利 273 |
 | 两次镜片间距都未知时，用完整图像能否排除四阶矩的多解？ | [等价证明与反例](#unknown-focus) · [独立检验](sections/proposal.tex) | 文献 170、272、160、专利 273、175 |
+| 迹差为零时，任意有限阶矩能保留完整图像的运动约束吗？ | [严格分离与两例](#zero-trace) · [数值核查](tools/check_zero_trace.py) | 文献 282、283、291、281、293 |
 | 只保留沿梯度方向的速度，正深度能否保证解唯一？哪些场景只能输出旋转？ | [运动几何](sections/geometry.tex) · [研究缺口](sections/gaps.tex) | 文献 10、218、230、6、231 |
-| 如何在相同帧对上比较精度、有效输出率与计算成本？ | [统一评测协议](sections/proposal.tex) · [总结](sections/conclusion.tex) | 文献 222、279 |
+| 如何在相同帧对上比较精度、有效输出率与计算成本？ | [统一评测协议](sections/proposal.tex) · [总结](sections/conclusion.tex) | 文献 222、297 |
 
 **建议从 Orchard 与 Etienne-Cummings 的 [Bioinspired Visual Motion Estimation](https://doi.org/10.1109/JPROC.2014.2346763) 开始。** 这篇综述比较了延迟相关、方向抑制与时空能量模型，并追溯了相应的传感器实现（[开放稿](https://arxiv.org/pdf/1511.00096)）。阅读时先记录每种检测器实际输出的量，再读文献 67 的神经群体解码和文献 90 的匹配滤波。局部方向选择性与单目相机五自由度恢复之间，还要检验跨视场汇聚、深度约束和退化下的可辨识性。
 
 ## 文献范围与证据
 
-截至 2026 年 12 月 31 日，本叙述性综述收录 **282 条文献**（含 **8 项专利**），其中 **89 条**列入精读表。人类知觉与多感官整合、昆虫视觉、仿生计算三个方向共 **97 篇**。其中第一类也收录了用于解释感知机制的灵长类神经生理研究。按正式卷年、报告年份、所引专利文本的公布年份或预印本首发年份计，2022—2026 年有 **83 条**，全部条目中有 **272 条**以外文题名著录。投稿版各节源文件含 **49367 个汉字**，包括接受修订后的中文摘要、小标题、图注和表格，不含封面与文后书目。
+本轮于 2027 年 1 月 2 日补核截至 2026 年 12 月的资料。本叙述性综述收录 **300 条文献**（含 **13 项专利**），其中 **100 条**列入精读表。人类知觉与多感官整合、昆虫视觉、仿生计算三个方向共 **97 篇**。其中第一类也收录了用于解释感知机制的灵长类神经生理研究。按正式卷年、报告、章节或数据库版本年份、所引专利文本的公布年份或预印本首发年份计，2022—2026 年有 **87 条**，全部条目中有 **288 条**以外文题名著录。投稿版各节源文件含 **53214 个汉字**，包括接受修订后的中文摘要、小标题、图注和表格，不含封面与文后书目。
 
 | 研究方向（每条只计入主类） | 条数 | 2022—2026 年 |
 |---|---:|---:|
@@ -360,14 +388,14 @@ $$
 | 仿生计算、机器人和神经形态视觉 | 34 | 18 |
 | 局部特征、跟踪与匹配 | 34 | 7 |
 | 稠密光流与评价 | 14 | 4 |
-| 模糊建模与图像复原 | 48 | 7 |
+| 模糊建模与图像复原 | 58 | 9 |
 | 增强、去模糊与定位 | 21 | 12 |
-| 自运动几何与法向光流 | 47 | 8 |
+| 自运动几何与法向光流 | 52 | 9 |
 | 导航、里程计与系统实现 | 13 | 5 |
-| 统计误差与评测基准 | 8 | 1 |
-| **合计** | **282** | **83** |
+| 统计误差与评测基准 | 11 | 2 |
+| **合计** | **300** | **87** |
 
-检索围绕模糊视野与航向判断、昆虫宽场运动神经元、局部特征抗退化性、失焦与曝光积分、法向光流及自运动估计展开。围绕两篇碰撞检测论文追踪作者与合作团队的研究，并交叉检索视觉伺服、模糊不变矩、跨焦点配准、薄透镜调焦、辐射度学与光强测距文献。对机身位移问题还追溯了尺度校正、双像素三维重建、镜头视点标定、未标定失焦的逆深度等价类、圆盘核的四阶频谱系数以及相关专利申请和授权文本。通过出版方、PubMed、Europe PMC、CVF、arXiv 和机构库查找文献并追溯引文。优先比较同一研究中控制了输入、后端和评价单位的实验。正文区分原文实验、本文推导和拟验证的假设。书目收录量不代表全文精读量。
+检索围绕模糊视野与航向判断、昆虫宽场运动神经元、局部特征抗退化性、失焦与曝光积分、法向光流及自运动估计展开。围绕两篇碰撞检测论文追踪作者与合作团队的研究，并交叉检索视觉伺服、模糊不变矩、跨焦点配准、薄透镜调焦、辐射度学与光强测距文献。对机身位移问题还追溯了尺度校正、双像素三维重建、镜头视点标定、未标定失焦的逆深度等价类、圆盘核的四阶频谱系数以及相关专利申请和授权文本。对零迹差另查截断矩问题、热核、盲反卷积、Pompeiu 问题与贝塞尔零点。通过出版方、PubMed、Europe PMC、CVF、arXiv 和机构库查找文献并追溯引文。优先比较同一研究中控制了输入、后端和评价单位的实验。正文区分原文实验、本文推导和拟验证的假设。书目收录量不代表全文精读量。
 
 ### 文献版本核查
 
@@ -384,13 +412,13 @@ Myles 与 da Vitoria Lobo 的[会议版](https://doi.org/10.1109/CVPR.1996.51715
 
 ### 全文获取
 
-两表共用文后书目编号。**262 条附 DOI，243 条附 PDF 入口**。专利题名链接至所引公开或授权文本。核实到对应授权公告的申请另列授权号。未确认的 DOI 标为“未核实”，每个题名均链接到书目或出版记录。
+两表共用文后书目编号。**273 条附 DOI，258 条附 PDF 入口**。专利题名链接至所引公开或授权文本。核实到对应授权公告的申请另列授权号。未确认的 DOI 标为“未核实”，每个题名均链接到书目或出版记录。
 
 | 末列标记 | 条数 | 访问情况 |
 |---|---:|---|
 | PDF | 140 | 请求返回 PDF 文件头。部分是作者稿，页码和终版可能不同。 |
-| PDF 入口 | 103 | 有文献库、作者或出版方提供的 PDF 地址，检查时未取得 PDF 文件头。可能需登录、订阅或手动验证。 |
-| 阅读器、出版页等 | 39 | 未核实下载直链，保留 IEEE 阅读器、期刊下载区或出版页入口。 |
+| PDF 入口 | 118 | 有文献库、作者或出版方提供的 PDF 地址，检查时未取得 PDF 文件头。可能需登录、订阅或手动验证。 |
+| 阅读器、出版页等 | 42 | 未核实下载直链，保留 IEEE 阅读器、期刊下载区或出版页入口。 |
 
 原有链接的文件头检查截至 2026 年 12 月 30 日。新增文献中未单独核验文件头的直链均记作“PDF 入口”。文件头检查只验证响应类型，不能保证其他网络环境可下载，也不能代替全文审读。
 
@@ -428,11 +456,11 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error opening.tex
 
 也可以用 `tectonic --keep-intermediates main.tex`、`tectonic --keep-intermediates clean.tex` 和 `tectonic --keep-intermediates opening.tex`。首次运行可能下载宏包。三个入口各自生成同名的 PDF 和辅助文件。缺少宋体或黑体时会选用 Noto CJK 或 Fandol 字体，分页可能改变。
 
-中英文标题在 [main.tex](main.tex) 中统一设置。脚本从正文入口读取标题并更新本页，PDF 元数据与正文共用中文标题和关键词。投稿版使用行内顺序编码，开题版使用上标顺序编码。书目采用中文数值引文体例，按文献类型区分期刊、会议、报告、学位论文及预印本。标题可点击。选定目标刊会后，可在 [main.tex](main.tex) 的导言区调整引用外观，在 [书目生成函数](tools/sync.py) 调整著录标点，无需修改正文引用键。
+中英文标题在 [main.tex](main.tex) 中统一设置。脚本从正文入口读取标题并更新本页，PDF 元数据与正文共用中文标题和关键词。投稿版使用行内顺序编码，开题版使用上标顺序编码。书目采用中文数值引文体例，按文献类型区分期刊、会议、书章、报告、学位论文、预印本、专利及在线数据库。标题可点击。选定目标刊会后，可在 [main.tex](main.tex) 的导言区调整引用外观，在 [书目生成函数](tools/sync.py) 调整著录标点，无需修改正文引用键。
 
 开题版保留小二号黑体题目、四号宋体加粗一级标题、小四号宋体加粗二三级标题和小四号宋体单倍行距正文。封面字段留空。可在 Git 已忽略的 `personal.tex` 中用 `\renewcommand{\studentName}{…}` 等命令设置个人信息，或写入 `\coverfalse` 隐藏封面。投稿版不读取该文件。
 
-[文献数据](literature.json)保存书目信息、研究方向、引用目的和精读问题。增删文献时同时改动数据和正文中的 `\cite{...}`，README 说明文字在[模板](tools/README.in.md)中维护。[同步脚本](tools/sync.py)使用 Python 3.9 及以上版本的标准库，按正文首次引用顺序生成 [references.tex](references.tex) 与本页两张文献表，并检查重复题名、重复 DOI、缺失条目、未引用条目及正文中缺少引用的图表。论文与本页区分“运动场”和“光流场”，保留“法向光流”全称。摘要修订使用 `\reviewDel{原文}` 与 `\reviewAdd{新文}`，无需另存两份摘要。两种标记内使用纯文本，不嵌套命令。同步脚本检查三个 LaTeX 入口、各节正文和生成的书目与 README，遇到旧称或简称时报告文件名。英文文献题名保留原拼写。
+[文献数据](literature.json)保存书目信息、研究方向、引用目的和精读问题。增删文献时同时改动数据和正文中的 `\cite{...}`，README 说明文字在[模板](tools/README.in.md)中维护。[同步脚本](tools/sync.py)使用 Python 3.9 及以上版本的标准库，按正文首次引用顺序生成 [references.tex](references.tex) 与本页两张文献表，并检查非专利文献重复题名、重复专利号、重复 DOI、缺失条目、未引用条目及正文中缺少引用的图表。论文与本页区分“运动场”和“光流场”，保留“法向光流”全称。摘要修订使用 `\reviewDel{原文}` 与 `\reviewAdd{新文}`，无需另存两份摘要。两种标记内使用纯文本，不嵌套命令。同步脚本检查三个 LaTeX 入口、各节正文和生成的书目与 README，遇到旧称或简称时报告文件名。英文文献题名保留原拼写。
 
 ```sh
 python3 tools/sync.py
@@ -443,13 +471,14 @@ python3 tools/check_tables.py
 python3 tools/check_expansion.py
 python3 tools/check_moments.py
 python3 tools/check_thin_lens.py
+python3 tools/check_zero_trace.py
 ```
 
 <a id="core"></a>
 
 ## 核心文献精读表
 
-共 89 条，按建议阅读顺序排列。序号沿用[总表](#all)，第五列给出回到原文时最值得核查的问题。
+共 100 条，按建议阅读顺序排列。序号沿用[总表](#all)，第五列给出回到原文时最值得核查的问题。
 
 | 序号 | 文献题名 | 作者或发明人 | 出版信息或申请人 | 精读目的与核查重点 | DOI 或专利号 | PDF 下载链接 |
 |---:|---|---|---|---|---|---|
@@ -469,8 +498,8 @@ python3 tools/check_thin_lens.py
 | 227 | [Direct Perception of Three-Dimensional Motion from Patterns of Visual Motion](https://doi.org/10.1126/science.270.5244.1973) | Cornelia Fermüller；Yiannis Aloimonos | Science, 1995, 270(5244), 1973–1976 | **自运动几何与法向光流**<br>第 1975 页图 5 的 97% 分母是什么？第 1976 页注 2 指出哪个运动参数仍缺少幅值？ | [10.1126/science.270.5244.1973](https://doi.org/10.1126/science.270.5244.1973) | [PDF 入口](https://users.umiacs.umd.edu/~fermulcm/postscript/science-fermuller-1995.pdf) |
 | 220 | [Qualitative egomotion](https://doi.org/10.1007/bf01450848) | Cornelia Fermüller；Yiannis Aloimonos | International Journal of Computer Vision, 1995, 15(1–2), 7-29 | **自运动几何与法向光流**<br>哪些阶段只用法向光流的正负号？何处重新引入幅值？候选区域收缩能否保证解唯一？ | [10.1007/bf01450848](https://doi.org/10.1007/bf01450848) | [PDF](https://users.umiacs.umd.edu/~fermulcm/postscript/qualitative-egomotion.pdf) |
 | 228 | [Directions of Motion Fields Are Hardly Ever Ambiguous](https://doi.org/10.1007/3-540-61123-1_132) | Tomas Brodsky；Cornelia Fermüller；Yiannis Aloimonos | Computer Vision — ECCV '96, LNCS 1065, Springer, 1996, 119–128 | **自运动几何与法向光流**<br>核对全视球、正深度与运动轴条件。完整二维方向、法向光流符号和零点类型分别保留多少信息？ | [10.1007/3-540-61123-1\_132](https://doi.org/10.1007/3-540-61123-1_132) | [PDF 入口](https://link.springer.com/content/pdf/10.1007/3-540-61123-1_132.pdf) |
-| 276 | [Inherent Ambiguities in Recovering 3-D Motion and Structure from a Noisy Flow Field](https://doi.org/10.1109/34.24780) | Gilad Adiv | IEEE Transactions on Pattern Analysis and Machine Intelligence, 1989, 11(5), 477–489 | **自运动几何与法向光流**<br>比较两个候选场的差异与测量噪声。什么条件下难以区分候选运动？这与无噪声下的严格多解有何差别？ | [10.1109/34.24780](https://doi.org/10.1109/34.24780) | [IEEE 阅读器](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=24780)<br>未核实直链 |
-| 277 | [Statistical Analysis of Inherent Ambiguities in Recovering 3-D Motion from a Noisy Flow Field](https://doi.org/10.1109/34.159903) | Gem-Sun Jason Young；Rama Chellappa | IEEE Transactions on Pattern Analysis and Machine Intelligence, 1992, 14(10), 995–1013 | **自运动几何与法向光流**<br>比较不同运动和表面朝向下的 Cramér–Rao 下界。为什么无偏估计的方差下界不能决定解是否唯一？ | [10.1109/34.159903](https://doi.org/10.1109/34.159903) | [IEEE 阅读器](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=159903)<br>未核实直链 |
+| 294 | [Inherent Ambiguities in Recovering 3-D Motion and Structure from a Noisy Flow Field](https://doi.org/10.1109/34.24780) | Gilad Adiv | IEEE Transactions on Pattern Analysis and Machine Intelligence, 1989, 11(5), 477–489 | **自运动几何与法向光流**<br>比较两个候选场的差异与测量噪声。什么条件下难以区分候选运动？这与无噪声下的严格多解有何差别？ | [10.1109/34.24780](https://doi.org/10.1109/34.24780) | [IEEE 阅读器](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=24780)<br>未核实直链 |
+| 295 | [Statistical Analysis of Inherent Ambiguities in Recovering 3-D Motion from a Noisy Flow Field](https://doi.org/10.1109/34.159903) | Gem-Sun Jason Young；Rama Chellappa | IEEE Transactions on Pattern Analysis and Machine Intelligence, 1992, 14(10), 995–1013 | **自运动几何与法向光流**<br>比较不同运动和表面朝向下的 Cramér–Rao 下界。为什么无偏估计的方差下界不能决定解是否唯一？ | [10.1109/34.159903](https://doi.org/10.1109/34.159903) | [IEEE 阅读器](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=159903)<br>未核实直链 |
 | 10 | [Direct methods for recovering motion](https://doi.org/10.1007/bf00836281) | Berthold K. P. Horn；E. J. Weldon Jr. | International Journal of Computer Vision, 1988, 2(1), 51-76 | **自运动几何与法向光流**<br>在原推导中标明哪些量已知，避免把受限运动结论推广到一般五自由度。 | [10.1007/bf00836281](https://doi.org/10.1007/bf00836281) | [PDF](https://people.csail.mit.edu/bkph/papers/Direct_Methods-OPT.pdf) |
 | 6 | [Joint direct estimation of 3D geometry and 3D motion using spatio temporal gradients](https://doi.org/10.1016/j.patcog.2020.107759) | Francisco Barranco；Cornelia Fermüller；Yiannis Aloimonos；Eduardo Ros | Pattern Recognition, 2021, 113, 107759 | **自运动几何与法向光流**<br>检查正深度相容性、结构细化和 KITTI 帧插值三个环节，区分各环节对运动恢复的贡献。 | [10.1016/j.patcog.2020.107759](https://doi.org/10.1016/j.patcog.2020.107759) | [PDF](https://arxiv.org/pdf/1805.06641) |
 | 215 | [Image as an IMU: Estimating Camera Motion From a Single Motion-Blurred Image](https://doi.org/10.1109/ICCV51701.2025.00016) | Jerred Chen；Ronald Clark | IEEE/CVF International Conference on Computer Vision (ICCV), 2025, 90–99 | **增强、去模糊与定位**<br>核对第 4.3 节如何用前后两帧联合定号，区分单帧曝光内位移场预测与三帧方向判定。 | [10.1109/ICCV51701.2025.00016](https://doi.org/10.1109/ICCV51701.2025.00016) | [PDF](https://arxiv.org/pdf/2503.17358) |
@@ -516,6 +545,10 @@ python3 tools/check_thin_lens.py
 | 264 | [Invariants to convolution with circularly symmetric PSF](https://doi.org/10.1109/ICPR.2004.1333967) | Jan Flusser；Barbara Zitová | 17th International Conference on Pattern Recognition (ICPR), Vol. 2, 2004, 11–14 | **模糊建模与图像复原**<br>由式（1）展开二阶复矩，对照定理 1 后的二阶例子与第 4 节末的归一化方法。改用质心坐标并除以零阶矩后，复矩的模对应哪个矩阵量？ | [10.1109/ICPR.2004.1333967](https://doi.org/10.1109/ICPR.2004.1333967) | [PDF 入口](https://library.utia.cas.cz/prace/20040111.pdf) |
 | 265 | [Projection operators and moment invariants to image blurring](https://doi.org/10.1109/TPAMI.2014.2353644) | Jan Flusser；Tomáš Suk；Jiří Boldyš；Barbara Zitová | IEEE Transactions on Pattern Analysis and Machine Intelligence, 2015, 37(4), 786–802 | **模糊建模与图像复原**<br>在式（12）中取两个指标为 2 和 0，检查旋转对称阶数为 2 和大于 2 时求和项的差异。再核对配准实验如何从控制点对应估计尺度。 | [10.1109/TPAMI.2014.2353644](https://doi.org/10.1109/TPAMI.2014.2353644) | [PDF 入口](https://library.utia.cas.cz/separaty/2014/ZOI/flusser-0434521.pdf) |
 | 268 | [Combined invariants to similarity transformation and to blur using orthogonal Zernike moments](https://doi.org/10.1109/TIP.2010.2062195) | Beijing Chen；Huazhong Shu；Hui Zhang；Gouenou Coatrieux；Limin Luo；Jean-Louis Coatrieux | IEEE Transactions on Image Processing, 2011, 20(2), 345–360 | **模糊建模与图像复原**<br>核对定理 2、注 3 与附录 B，再将式（23）和（24）中的径向求和上限取零，比较角频率为 2 和 0 时的尺度幂次。 | [10.1109/TIP.2010.2062195](https://doi.org/10.1109/TIP.2010.2062195) | [PDF 入口](https://pmc.ncbi.nlm.nih.gov/articles/PMC3286441/pdf/) |
+| 280 | [Degraded Image Analysis: An Invariant Approach](https://doi.org/10.1109/34.683773) | Jan Flusser；Tomáš Suk | IEEE Transactions on Pattern Analysis and Machine Intelligence, 1998, 20(6), 590–603 | **模糊建模与图像复原**<br>对照引理 1 和 3 的多重指标及傅里叶变换约定，区分有限阶导数和全阶展开。 | [10.1109/34.683773](https://doi.org/10.1109/34.683773) | [PDF 入口](https://library.utia.cas.cz/prace/980022.pdf) |
+| 281 | [Image Deconvolution in the Moment Domain](https://doi.org/10.15579/gcsr.vol1.ch5) | Barmak Honarvar Shakibaei；Jan Flusser | Papakostas G A, ed. Moments and Moment Invariants: Theory and Applications. Xanthi: Science Gate Publishing, 2014, 111–125 | **模糊建模与图像复原**<br>第 5.2 节以高斯核为例。检查第 5.3 节式（5.9）的双指标上界，区分像素值的可恢复性与连续像面纹理的可恢复性。 | [10.15579/gcsr.vol1.ch5](https://doi.org/10.15579/gcsr.vol1.ch5) | [PDF 入口](https://library.utia.cas.cz/separaty/2014/ZOI/flusser-0429812.pdf) |
+| 285 | [Blur Invariants for Image Recognition](https://doi.org/10.1007/s11263-023-01798-7) | Jan Flusser；Matěj Lébl；Filip Šroubek；Matteo Pedone；Jitka Kostková | International Journal of Computer Vision, 2023, 131(9), 2298–2315 | **模糊建模与图像复原**<br>核对期刊版定理 4。均匀圆盘核族对卷积不封闭，不能直接据此定理判断机身向量是否唯一。 | [10.1007/s11263-023-01798-7](https://doi.org/10.1007/s11263-023-01798-7) | [PDF 入口](https://library.utia.cas.cz/separaty/2023/ZOI/flusser-0573978.pdf) |
+| 288 | [“Spectral Method” for Determining a Kernel of the Fredholm Integral Equation of the First Kind of Convolution Type and Suppressing the Gibbs Effect](https://doi.org/10.3390/math12010013) | Valery Sizikov；Nina Rushchenko | Mathematics, 2024, 12(1), 13 | **模糊建模与图像复原**<br>核对第 5 节定理 2 及式（22）—（26）。由已知级次的零点估计半径，与枚举全部可行半径需要的条件不同。 | [10.3390/math12010013](https://doi.org/10.3390/math12010013) | [PDF 入口](https://www.mdpi.com/2227-7390/12/1/13/pdf) |
 | 211 | [MBA-VO: Motion Blur Aware Visual Odometry](https://doi.org/10.1109/ICCV48922.2021.00550) | Peidong Liu；Xingxing Zuo；Viktor Larsson；Marc Pollefeys | IEEE/CVF International Conference on Computer Vision (ICCV), 2021, 5530–5539 | **增强、去模糊与定位**<br>分别检查关键帧复原、曝光内轨迹和后端几何的作用。 | [10.1109/ICCV48922.2021.00550](https://doi.org/10.1109/ICCV48922.2021.00550) | [PDF](https://arxiv.org/pdf/2103.13684) |
 | 155 | [Focal Flow: Velocity and Depth from Differential Defocus Through Motion](https://doi.org/10.1007/s11263-017-1051-5) | Emma Alexander；Qi Guo；Sanjeev Koppal；Steven J. Gortler；Todd Zickler | International Journal of Computer Vision, 2018, 126(10), 1062–1083 | **自运动几何与法向光流**<br>对照式（5）、（6）与式（17）至（19）。固定且已标定的镜头为何能借助倍率与失焦的联合变化区分焦平面两侧？放开调焦位置后哪些已知量会改变？ | [10.1007/s11263-017-1051-5](https://doi.org/10.1007/s11263-017-1051-5) | [PDF 入口](https://vision.seas.harvard.edu/focalflow/Focal_Flow_IJCV.pdf) |
 | 165 | [Absolute Scale from Varifocal Monocular Camera through SfM and Defocus Combined](https://doi.org/10.5244/C.35.77) | Nao Mishima；Akihito Seki；Shinsaku Hiura | 32nd British Machine Vision Conference (BMVC), 2021, 1–14 | **自运动几何与法向光流**<br>对照式（1）至（3），列出回归所需的相对深度、失焦半径与相机信息。哪些参数允许逐帧变化，哪些参数由所有视图共享？ | [10.5244/C.35.77](https://doi.org/10.5244/C.35.77) | [PDF](https://www.bmva-archive.org.uk/bmvc/2021/assets/papers/0287.pdf) |
@@ -539,9 +572,16 @@ python3 tools/check_thin_lens.py
 | 273 | [Method, system and apparatus for determining distance to an object in a scene](https://patents.google.com/patent/US20160321819A1/en) | David Peter Morgan-Mar；Matthew Raphael Arnison | Canon Kabushiki Kaisha，申请公开日 2016-11-03 | **自运动几何与法向光流**<br>对照图 4 和第 [0089] 至 [0093] 段，区分尺度补偿、频谱比和标定表的作用。再由第 [0116] 和 [0119] 段检查深度比及引入第三帧的理由。 | [US20160321819A1](https://patents.google.com/patent/US20160321819A1/en)<br>[US10026183B2](https://patents.google.com/patent/US10026183B2/en) | [PDF](https://patentimages.storage.googleapis.com/23/1e/ef/be46f45b7c7210/US20160321819A1.pdf) |
 | 274 | [Determining a depth map from images of a scene](https://patents.google.com/patent/US20130266210A1/en) | David Peter Morgan-Mar；Kieran Gerard Larkin；Matthew Raphael Arnison；Peter Alleine Fletcher；Tuan Quang Pham | Canon Kabushiki Kaisha，申请公开日 2013-10-10 | **自运动几何与法向光流**<br>比较第 [0068] 段的单帧歧义与第 [0074] 至 [0079] 段的双帧观测。第 [0098] 至 [0100] 段讨论频谱比拟合，未构造两帧完全相同且平移方向不同的情形。 | [US20130266210A1](https://patents.google.com/patent/US20130266210A1/en)<br>[US9117277B2](https://patents.google.com/patent/US9117277B2/en) | [PDF](https://patentimages.storage.googleapis.com/4a/c9/10/2dd902eeae542d/US20130266210A1.pdf) |
 | 275 | [System and method for determining a camera pose](https://patents.google.com/patent/US20190073792A1/en) | Peter Alleine Fletcher；David Peter Morgan-Mar；Matthew Raphael Arnison；Timothy Stephen Mason | Canon Kabushiki Kaisha，申请公开日 2019-03-07 | **自运动几何与法向光流**<br>追踪 Morgan-Mar 与 Arnison 参与的后续位姿研究，区分由高度图建立像素映射的输入条件与仅有两幅失焦灰度图的输入条件。 | [US20190073792A1](https://patents.google.com/patent/US20190073792A1/en)<br>[US10916033B2](https://patents.google.com/patent/US10916033B2/en) | [PDF](https://patentimages.storage.googleapis.com/82/dc/17/e5ab1b710129ab/US20190073792A1.pdf) |
+| 277 | [Blur equalization for auto-focusing](https://patents.google.com/patent/US20080075444A1/en) | Murali Subbarao；Tao Xian | The Research Foundation of State University of New York，申请公开日 2008-03-27 | **自运动几何与法向光流**<br>对照式（4）、（11）和（12），核对像距归一化与跨帧投影倍率校正的区别。权利要求 1 使用不同的相机参数记录同一目标。 | [US20080075444A1](https://patents.google.com/patent/US20080075444A1/en) | [PDF 入口](https://patentimages.storage.googleapis.com/79/ec/f9/2b54920ff8b0e6/US20080075444A1.pdf) |
+| 278 | [Determining a depth map from images of a scene](https://patents.google.com/patent/US9836855B2/en) | David Morgan-Mar；Tuan Quang Pham；Matthew R. Arnison；Kieran Gerard Larkin | Canon Kabushiki Kaisha，授权公告日 2017-12-05 | **自运动几何与法向光流**<br>核对权利要求 1 和说明书图 15 附近的运动与倍率处理。两幅原图的模糊程度相等，不必然意味着按投影倍率归一化后相等。 | [US9836855B2](https://patents.google.com/patent/US9836855B2/en) | [PDF 入口](https://patentimages.storage.googleapis.com/5f/d7/8e/bf128f8e9b24e3/US9836855.pdf) |
+| 291 | [Spectral synthesis and the Pompeiu problem](https://doi.org/10.5802/aif.474) | Leon Brown；Bertram M. Schreiber；B. Alan Taylor | Annales de l’Institut Fourier, 1973, 23(3), 125–154 | **自运动几何与法向光流**<br>分别核对定理 4.4、4.5、5.1。两圆盘的例外半径比、给定图像允许的半径和给定图像对允许的机身向量是三个不同的集合。 | [10.5802/aif.474](https://doi.org/10.5802/aif.474) | [PDF 入口](https://www.numdam.org/article/AIF_1973__23_3_125_0.pdf) |
+| 293 | [Bessel Functions, §10.21 Zeros](https://dlmf.nist.gov/10.21) | F. W. J. Olver；L. C. Maximon | NIST Digital Library of Mathematical Functions, 2026, Version 1.2.9 (2026-12-15), Eq. (10.21.19) [2027-01-02] | **自运动几何与法向光流**<br>将式（10.21.19）的阶数设为 1，保留首项及首个反比项。只看相邻零点的极限间距不足以排除整数倍率。 | 未核实 | [公式原文](https://dlmf.nist.gov/10.21.E19)<br>未核实直链 |
 | 258 | [3D Visible Light Indoor Positioning by Bokeh Based Optical Intensity Measurement in Smartphone Camera](https://doi.org/10.1109/ACCESS.2019.2927356) | Joon-Woo Lee；Sung-Jin Kim；Sang-Kook Han | IEEE Access, 2019, 7, 91399–91406 | **导航、里程计与系统实现**<br>对照式（6）、（7）和图 5、6，区分定位光斑的相关峰值与测距所用的像素总和。核查一米参考功率的作用及信标测距与相机自运动估计的区别。 | [10.1109/ACCESS.2019.2927356](https://doi.org/10.1109/ACCESS.2019.2927356) | [公开全文](https://www.researchgate.net/publication/334314059_3D_Visible_Light_Indoor_Positioning_by_Bokeh_Based_Optical_Intensity_Measurement_in_Smartphone_Camera)<br>未核实直链 |
 | 222 | [The Statistics of Optical Flow](https://doi.org/10.1006/cviu.2000.0900) | Cornelia Fermüller；David Shulman；Yiannis Aloimonos | Computer Vision and Image Understanding, 2001, 82(1), 1-32 | **统计误差与评测基准**<br>沿梯度法和相关法的噪声模型比较偏差，核对独立同分布假设的适用条件。 | [10.1006/cviu.2000.0900](https://doi.org/10.1006/cviu.2000.0900) | [PDF](https://users.umiacs.umd.edu/~fermulcm/postscript/Statistics-of-optical-flow.pdf) |
-| 279 | [Scalable Benchmarking and Robust Learning for Noise-Free Ego-Motion and 3D Reconstruction from Noisy Video](https://openreview.net/forum?id=Pz9zFea4MQ) | Xiaohao Xu；Tianyi Zhang；Shibo Zhao；Xiang Li；Sibo Wang；Yongqi Chen；Ye Li；Bhiksha Raj；Matthew Johnson-Roberson；Sebastian Scherer；Xiaonan Huang | International Conference on Learning Representations (ICLR), 2025 | **统计误差与评测基准**<br>核对退化生成顺序、时序模式和失败样本处理，设计单目逐帧对评测。 | 未核实 | [PDF](https://arxiv.org/pdf/2501.14319) |
+| 282 | [A Riesz–Haviland type result for truncated moment problems with solutions in L¹](https://doi.org/10.7900/jot.2011nov06.1952) | Călin-Grigore Ambrozie | Journal of Operator Theory, 2014, 71(1), 85–93 | **统计误差与评测基准**<br>核对期刊版引理 2.3 的支撑和密度条件。定理 2.5 还要求支撑及指标集正则，使用局部结论时应区分这些条件。 | [10.7900/jot.2011nov06.1952](https://doi.org/10.7900/jot.2011nov06.1952) | [PDF 入口](https://jot.theta.ro/jot/archive/2014-071-001/2014-071-001-005.pdf) |
+| 283 | [Mean Squared Error Minimization for Inverse Moment Problems](https://doi.org/10.1007/s00245-013-9235-z) | Didier Henrion；Jean B. Lasserre；Martin Mevissen | Applied Mathematics & Optimization, 2014, 70(1), 83–110 | **统计误差与评测基准**<br>对照 2012 年预印本命题 1 式（6）—（7），将清晰纹理用作参考测度。本文另用紧支撑和权重趋于 1 保证非负性。 | [10.1007/s00245-013-9235-z](https://doi.org/10.1007/s00245-013-9235-z) | [PDF 入口](https://optimization-online.org/wp-content/uploads/2012/08/3585.pdf) |
+| 284 | [Time-Dependent Moments from the Heat Equation and a Transport Equation](https://doi.org/10.1093/imrn/rnac244) | Raúl E. Curto；Philipp J. di Dio | International Mathematics Research Notices, 2023, 2023(17), 14955–14990 | **统计误差与评测基准**<br>核对 2021 年预印本定理 2.10 的高斯热核假设，辨明可行时间与圆盘失焦半径、机身平移的区别。 | [10.1093/imrn/rnac244](https://doi.org/10.1093/imrn/rnac244) | [PDF 入口](https://arxiv.org/pdf/2108.03505) |
+| 297 | [Scalable Benchmarking and Robust Learning for Noise-Free Ego-Motion and 3D Reconstruction from Noisy Video](https://openreview.net/forum?id=Pz9zFea4MQ) | Xiaohao Xu；Tianyi Zhang；Shibo Zhao；Xiang Li；Sibo Wang；Yongqi Chen；Ye Li；Bhiksha Raj；Matthew Johnson-Roberson；Sebastian Scherer；Xiaonan Huang | International Conference on Learning Representations (ICLR), 2025 | **统计误差与评测基准**<br>核对退化生成顺序、时序模式和失败样本处理，设计单目逐帧对评测。 | 未核实 | [PDF](https://arxiv.org/pdf/2501.14319) |
 
 [回到阅读路线](#阅读路线) · [进入总表](#all)
 
@@ -549,7 +589,7 @@ python3 tools/check_thin_lens.py
 
 ## 参考文献总表
 
-共 282 条，按正文首次引用排序。第五列说明所属领域和该文献在综述中的具体作用。[返回精读表](#core)
+共 300 条，按正文首次引用排序。第五列说明所属领域和该文献在综述中的具体作用。[返回精读表](#core)
 
 | 序号 | 文献题名 | 作者或发明人 | 出版信息或申请人 | 引用目的 | DOI 或专利号 | PDF 下载链接 |
 |---:|---|---|---|---|---|---|
@@ -828,12 +868,30 @@ python3 tools/check_thin_lens.py
 | 273 | [Method, system and apparatus for determining distance to an object in a scene](https://patents.google.com/patent/US20160321819A1/en) | David Peter Morgan-Mar；Matthew Raphael Arnison | Canon Kabushiki Kaisha，申请公开日 2016-11-03 | **自运动几何与法向光流**<br>用图块配准估计尺度变化，以频谱比表征模糊变化，结合标定求两帧深度与相对轴向位移。该专利申请后获授权，授权公告号为 US10026183B2。 | [US20160321819A1](https://patents.google.com/patent/US20160321819A1/en)<br>[US10026183B2](https://patents.google.com/patent/US10026183B2/en) | [PDF](https://patentimages.storage.googleapis.com/23/1e/ef/be46f45b7c7210/US20160321819A1.pdf) |
 | 274 | [Determining a depth map from images of a scene](https://patents.google.com/patent/US20130266210A1/en) | David Peter Morgan-Mar；Kieran Gerard Larkin；Matthew Raphael Arnison；Peter Alleine Fletcher；Tuan Quang Pham | Canon Kabushiki Kaisha，申请公开日 2013-10-10 | **自运动几何与法向光流**<br>用模糊圆盘说明单幅图像中纹理与失焦的歧义，再以不同调焦位置的图块频谱比估计深度。授权号为 US9117277B2。 | [US20130266210A1](https://patents.google.com/patent/US20130266210A1/en)<br>[US9117277B2](https://patents.google.com/patent/US9117277B2/en) | [PDF](https://patentimages.storage.googleapis.com/4a/c9/10/2dd902eeae542d/US20130266210A1.pdf) |
 | 275 | [System and method for determining a camera pose](https://patents.google.com/patent/US20190073792A1/en) | Peter Alleine Fletcher；David Peter Morgan-Mar；Matthew Raphael Arnison；Timothy Stephen Mason | Canon Kabushiki Kaisha，申请公开日 2019-03-07 | **自运动几何与法向光流**<br>利用两幅图像对应的高度图、初始相机位姿和正射影像配准结果修正位姿。授权号为 US10916033B2。 | [US20190073792A1](https://patents.google.com/patent/US20190073792A1/en)<br>[US10916033B2](https://patents.google.com/patent/US10916033B2/en) | [PDF](https://patentimages.storage.googleapis.com/82/dc/17/e5ab1b710129ab/US20190073792A1.pdf) |
-| 276 | [Inherent Ambiguities in Recovering 3-D Motion and Structure from a Noisy Flow Field](https://doi.org/10.1109/34.24780) | Gilad Adiv | IEEE Transactions on Pattern Analysis and Machine Intelligence, 1989, 11(5), 477–489 | **自运动几何与法向光流**<br>含噪运动恢复。不同运动和结构可产生十分接近的场，限制从有限精度观测中区分运动的能力。 | [10.1109/34.24780](https://doi.org/10.1109/34.24780) | [IEEE 阅读器](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=24780)<br>未核实直链 |
-| 277 | [Statistical Analysis of Inherent Ambiguities in Recovering 3-D Motion from a Noisy Flow Field](https://doi.org/10.1109/34.159903) | Gem-Sun Jason Young；Rama Chellappa | IEEE Transactions on Pattern Analysis and Machine Intelligence, 1992, 14(10), 995–1013 | **自运动几何与法向光流**<br>运动参数的统计精度。以平面场景下的估计方差下界说明视场、采样与运动条件如何影响误差。 | [10.1109/34.159903](https://doi.org/10.1109/34.159903) | [IEEE 阅读器](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=159903)<br>未核实直链 |
-| 278 | [Robust SLAM Systems: Are We There Yet?](https://doi.org/10.1109/iros51168.2021.9636814) | Mihai Bujanca；Xuesong Shi；Matthew Spear；Pengpeng Zhao；Barry Lennox；Mikel Luján | IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2021, 5320-5327 | **统计误差与评测基准**<br>SLAM 扰动评测。采用独立与组合扰动的比较思路，区分鲁棒性与标准场景的平均精度。 | [10.1109/iros51168.2021.9636814](https://doi.org/10.1109/iros51168.2021.9636814) | [PDF](https://robustslam.github.io/evaluation/resources/paper.pdf) |
-| 279 | [Scalable Benchmarking and Robust Learning for Noise-Free Ego-Motion and 3D Reconstruction from Noisy Video](https://openreview.net/forum?id=Pz9zFea4MQ) | Xiaohao Xu；Tianyi Zhang；Shibo Zhao；Xiang Li；Sibo Wang；Yongqi Chen；Ye Li；Bhiksha Raj；Matthew Johnson-Roberson；Sebastian Scherer；Xiaonan Huang | International Conference on Learning Representations (ICLR), 2025 | **统计误差与评测基准**<br>退化基准。以静态、时变与复合扰动构建配对测试，辨别任务和传感器数量造成的差异。 | 未核实 | [PDF](https://arxiv.org/pdf/2501.14319) |
-| 280 | [The EuRoC micro aerial vehicle datasets](https://doi.org/10.1177/0278364915620033) | Michael Burri；Janosch Nikolic；Pascal Gohl；Thomas Schneider；Joern Rehder；Sammy Omari；Markus W Achtelik；Roland Siegwart | The International Journal of Robotics Research, 2016, 35(10), 1157-1163 | **统计误差与评测基准**<br>微型飞行器数据。规定单相机时间戳、外参和机体真值的处理，用于真实运动测试。 出版商 PDF 可能需要订阅。 | [10.1177/0278364915620033](https://doi.org/10.1177/0278364915620033) | [PDF 入口](https://journals.sagepub.com/doi/pdf/10.1177/0278364915620033) |
-| 281 | [Are we ready for autonomous driving? The KITTI vision benchmark suite](https://doi.org/10.1109/CVPR.2012.6248074) | A. Geiger；P. Lenz；R. Urtasun | IEEE Conference on Computer Vision and Pattern Recognition, 2012, 3354-3361 | **统计误差与评测基准**<br>道路基准。检验远景、前向运动和动态目标对平移方向估计的共同影响。 | [10.1109/CVPR.2012.6248074](https://doi.org/10.1109/CVPR.2012.6248074) | [PDF](https://www.cvlibs.net/publications/Geiger2012CVPR.pdf) |
-| 282 | [A benchmark for the evaluation of RGB-D SLAM systems](https://doi.org/10.1109/iros.2012.6385773) | Jürgen Sturm；Nikolas Engelhard；Felix Endres；Wolfram Burgard；Daniel Cremers | IEEE/RSJ International Conference on Intelligent Robots and Systems, 2012, 573-580 | **统计误差与评测基准**<br>室内 RGB-D 基准。将深度只用于生成或核验可见性标签，区分相对位姿与全程漂移。 | [10.1109/iros.2012.6385773](https://doi.org/10.1109/iros.2012.6385773) | [PDF](https://www.ipb.uni-bonn.de/projects/MoD/literatur/pdf/p5-Sturm-2012-Benchmark.pdf) |
+| 276 | [A moment-preserving approach for depth from defocus](https://doi.org/10.1016/S0031-3203%2897%2900068-X) | Du-Ming Tsai；Chin-Tun Lin | Pattern Recognition, 1998, 31(5), 551–560 | **模糊建模与图像复原**<br>据摘要，在给定相机设置下用矩保持方法估计失焦程度并测距，为比较测距与未知调焦下的运动反演提供先例。 | [10.1016/S0031-3203(97)00068-X](https://doi.org/10.1016/S0031-3203%2897%2900068-X) | [出版页](https://www.sciencedirect.com/science/article/pii/S003132039700068X)<br>未核实直链 |
+| 277 | [Blur equalization for auto-focusing](https://patents.google.com/patent/US20080075444A1/en) | Murali Subbarao；Tao Xian | The Research Foundation of State University of New York，申请公开日 2008-03-27 | **自运动几何与法向光流**<br>以点扩散函数的二阶中心矩刻画模糊程度，对弥散圆半径进行倍率归一化，再由两次观测测距和调焦。 | [US20080075444A1](https://patents.google.com/patent/US20080075444A1/en) | [PDF 入口](https://patentimages.storage.googleapis.com/79/ec/f9/2b54920ff8b0e6/US20080075444A1.pdf) |
+| 278 | [Determining a depth map from images of a scene](https://patents.google.com/patent/US9836855B2/en) | David Morgan-Mar；Tuan Quang Pham；Matthew R. Arnison；Kieran Gerard Larkin | Canon Kabushiki Kaisha，授权公告日 2017-12-05 | **自运动几何与法向光流**<br>以图块的复频谱关系估计深度，讨论两个调焦位置下的等模糊现象及配准。与佳能同名的 US9117277B2 为不同申请。 | [US9836855B2](https://patents.google.com/patent/US9836855B2/en) | [PDF 入口](https://patentimages.storage.googleapis.com/5f/d7/8e/bf128f8e9b24e3/US9836855.pdf) |
+| 279 | [Image breathing correction systems and related methods](https://patents.google.com/patent/US20170134620A1/en) | Jonathan Michael Stern | Semiconductor Components Industries, LLC，申请公开日 2017-05-11 | **自运动几何与法向光流**<br>依据镜片位置传感器读数和标定图像建立焦点呼吸校正映射，提供外部镜位信息的工程对照。 | [US20170134620A1](https://patents.google.com/patent/US20170134620A1/en)<br>[US10127474B2](https://patents.google.com/patent/US10127474B2/en) | [PDF 入口](https://patentimages.storage.googleapis.com/66/ab/a7/20ec5f46889c7b/US20170134620A1.pdf) |
+| 280 | [Degraded Image Analysis: An Invariant Approach](https://doi.org/10.1109/34.683773) | Jan Flusser；Tomáš Suk | IEEE Transactions on Pattern Analysis and Machine Intelligence, 1998, 20(6), 590–603 | **模糊建模与图像复原**<br>给出二维卷积矩恒等式与傅里叶变换的矩展开，为递推清晰矩和由全部阶矩确定紧支撑图像提供依据。 | [10.1109/34.683773](https://doi.org/10.1109/34.683773) | [PDF 入口](https://library.utia.cas.cz/prace/980022.pdf) |
+| 281 | [Image Deconvolution in the Moment Domain](https://doi.org/10.15579/gcsr.vol1.ch5) | Barmak Honarvar Shakibaei；Jan Flusser | Papakostas G A, ed. Moments and Moment Invariants: Theory and Applications. Xanthi: Science Gate Publishing, 2014, 111–125 | **模糊建模与图像复原**<br>分析矩域反卷积的三角关系，给出有限像素阵列由有限组几何矩精确重建的公式。 | [10.15579/gcsr.vol1.ch5](https://doi.org/10.15579/gcsr.vol1.ch5) | [PDF 入口](https://library.utia.cas.cz/separaty/2014/ZOI/flusser-0429812.pdf) |
+| 282 | [A Riesz–Haviland type result for truncated moment problems with solutions in L¹](https://doi.org/10.7900/jot.2011nov06.1952) | Călin-Grigore Ambrozie | Journal of Operator Theory, 2014, 71(1), 85–93 | **统计误差与评测基准**<br>有限组单项式矩经充分小的扰动，仍可由正密度精确实现。这为失焦半径变化后的纹理补偿提供依据。 | [10.7900/jot.2011nov06.1952](https://doi.org/10.7900/jot.2011nov06.1952) | [PDF 入口](https://jot.theta.ro/jot/archive/2014-071-001/2014-071-001-005.pdf) |
+| 283 | [Mean Squared Error Minimization for Inverse Moment Problems](https://doi.org/10.1007/s00245-013-9235-z) | Didier Henrion；Jean B. Lasserre；Martin Mevissen | Applied Mathematics & Optimization, 2014, 70(1), 83–110 | **统计误差与评测基准**<br>以参考测度的矩矩阵求多项式权重，匹配给定的截断矩。一般解不保证权重非负。 | [10.1007/s00245-013-9235-z](https://doi.org/10.1007/s00245-013-9235-z) | [PDF 入口](https://optimization-online.org/wp-content/uploads/2012/08/3585.pdf) |
+| 284 | [Time-Dependent Moments from the Heat Equation and a Transport Equation](https://doi.org/10.1093/imrn/rnac244) | Raúl E. Curto；Philipp J. di Dio | International Mathematics Research Notices, 2023, 2023(17), 14955–14990 | **统计误差与评测基准**<br>研究热方程作用下截断矩与全阶矩的可行时间区间及端点，为比较卷积参数可行集提供先例。 | [10.1093/imrn/rnac244](https://doi.org/10.1093/imrn/rnac244) | [PDF 入口](https://arxiv.org/pdf/2108.03505) |
+| 285 | [Blur Invariants for Image Recognition](https://doi.org/10.1007/s11263-023-01798-7) | Jan Flusser；Matěj Lébl；Filip Šroubek；Matteo Pedone；Jitka Kostková | International Journal of Computer Vision, 2023, 131(9), 2298–2315 | **模糊建模与图像复原**<br>在满足封闭性等条件的核类上研究模糊等价类和不变量的完备性，帮助区分图像识别与运动可辨识性。 | [10.1007/s11263-023-01798-7](https://doi.org/10.1007/s11263-023-01798-7) | [PDF 入口](https://library.utia.cas.cz/separaty/2023/ZOI/flusser-0573978.pdf) |
+| 286 | [Determination of optical transfer function by inspection of frequency-domain plot](https://doi.org/10.1364/JOSA.63.001571) | Donald B. Gennery | Journal of the Optical Society of America, 1973, 63(12), 1571–1577 | **模糊建模与图像复原**<br>通过图像频谱的零点结构辨识光学传递函数，提供从频谱分析模糊的早期先例。 | [10.1364/JOSA.63.001571](https://doi.org/10.1364/JOSA.63.001571) | [出版页](https://opg.optica.org/josa/abstract.cfm?uri=josa-63-12-1571)<br>未核实直链 |
+| 287 | [Removal of Complex Image Distortions via Solving Integral Equations Using the “Spectral Method”](https://ceur-ws.org/Vol-2893/paper_2.pdf) | Valery Sizikov；Polina Loseva；Egor Medvedev；Daniil Sharifullin；Aleksandra Dovgan；Nina Rushchenko | 12th Majorov International Conference on Software Engineering and Computer Systems (MICSECS 2020), CEUR Workshop Proceedings, Vol. 2893, 2021, paper 2 | **模糊建模与图像复原**<br>利用一阶贝塞尔函数的多级零点估计失焦圆盘半径。会议于 2020 年召开，论文集于 2021 年上线。 | 未核实 | [PDF 入口](https://ceur-ws.org/Vol-2893/paper_2.pdf) |
+| 288 | [“Spectral Method” for Determining a Kernel of the Fredholm Integral Equation of the First Kind of Convolution Type and Suppressing the Gibbs Effect](https://doi.org/10.3390/math12010013) | Valery Sizikov；Nina Rushchenko | Mathematics, 2024, 12(1), 13 | **模糊建模与图像复原**<br>由均匀圆盘传递函数的贝塞尔零点与观测频率反推失焦半径。 | [10.3390/math12010013](https://doi.org/10.3390/math12010013) | [PDF 入口](https://www.mdpi.com/2227-7390/12/1/13/pdf) |
+| 289 | [一种基于中频的离焦模糊图像盲复原方法](https://patents.google.com/patent/CN104299202A/zh) | 罗一涵；付承毓 | 中国科学院光电技术研究所，申请公开日 2015-01-21 | **模糊建模与图像复原**<br>在频谱中频域估计第一暗环位置并计算失焦半径。专利中的椭圆采样轨迹涉及离散频率坐标的归一化。 | [CN104299202A](https://patents.google.com/patent/CN104299202A/zh)<br>[CN104299202B](https://patents.google.com/patent/CN104299202B/zh) | [PDF 入口](https://patentimages.storage.googleapis.com/08/58/36/ed0ec0a58310c8/CN104299202A.pdf) |
+| 290 | [基于一维频谱曲线的散焦点扩散函数估计方法](https://patents.google.com/patent/CN107545549A/zh) | 陈春晓；李东升；李建飞 | 南京航空航天大学，申请公开日 2018-01-05 | **模糊建模与图像复原**<br>用一维频谱曲线的极小值估计暗环半径，再由一阶贝塞尔函数的零点计算失焦半径。 | [CN107545549A](https://patents.google.com/patent/CN107545549A/zh)<br>[CN107545549B](https://patents.google.com/patent/CN107545549B/zh) | [PDF 入口](https://patentimages.storage.googleapis.com/49/a0/6a/1199abeca2c453/CN107545549A.pdf) |
+| 291 | [Spectral synthesis and the Pompeiu problem](https://doi.org/10.5802/aif.474) | Leon Brown；Bertram M. Schreiber；B. Alan Taylor | Annales de l’Institut Fourier, 1973, 23(3), 125–154 | **自运动几何与法向光流**<br>由贝塞尔零点研究两圆盘变换的公共零点，并证明非圆椭圆的傅里叶变换无完整零圆。 | [10.5802/aif.474](https://doi.org/10.5802/aif.474) | [PDF 入口](https://www.numdam.org/article/AIF_1973__23_3_125_0.pdf) |
+| 292 | [Coded Aperture Pairs for Depth from Defocus and Defocus Deblurring](https://doi.org/10.1007/s11263-010-0409-8) | Changyin Zhou；Stephen Lin；Shree K. Nayar | International Journal of Computer Vision, 2011, 93(1), 53–72 | **模糊建模与图像复原**<br>分析对称孔径下焦前、焦后模糊可能相同的歧义，并考察非对称编码孔径的作用。 | [10.1007/s11263-010-0409-8](https://doi.org/10.1007/s11263-010-0409-8) | [PDF 入口](https://cave.cs.columbia.edu/Statics/publications/pdfs/Zhou_IJCV11.pdf) |
+| 293 | [Bessel Functions, §10.21 Zeros](https://dlmf.nist.gov/10.21) | F. W. J. Olver；L. C. Maximon | NIST Digital Library of Mathematical Functions, 2026, Version 1.2.9 (2026-12-15), Eq. (10.21.19) [2027-01-02] | **自运动几何与法向光流**<br>提供贝塞尔正零点的 McMahon 渐近展开，用于检验候选圆盘的全部零圆能否同时出现。 | 未核实 | [公式原文](https://dlmf.nist.gov/10.21.E19)<br>未核实直链 |
+| 294 | [Inherent Ambiguities in Recovering 3-D Motion and Structure from a Noisy Flow Field](https://doi.org/10.1109/34.24780) | Gilad Adiv | IEEE Transactions on Pattern Analysis and Machine Intelligence, 1989, 11(5), 477–489 | **自运动几何与法向光流**<br>含噪运动恢复。不同运动和结构可产生十分接近的场，限制从有限精度观测中区分运动的能力。 | [10.1109/34.24780](https://doi.org/10.1109/34.24780) | [IEEE 阅读器](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=24780)<br>未核实直链 |
+| 295 | [Statistical Analysis of Inherent Ambiguities in Recovering 3-D Motion from a Noisy Flow Field](https://doi.org/10.1109/34.159903) | Gem-Sun Jason Young；Rama Chellappa | IEEE Transactions on Pattern Analysis and Machine Intelligence, 1992, 14(10), 995–1013 | **自运动几何与法向光流**<br>运动参数的统计精度。以平面场景下的估计方差下界说明视场、采样与运动条件如何影响误差。 | [10.1109/34.159903](https://doi.org/10.1109/34.159903) | [IEEE 阅读器](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=159903)<br>未核实直链 |
+| 296 | [Robust SLAM Systems: Are We There Yet?](https://doi.org/10.1109/iros51168.2021.9636814) | Mihai Bujanca；Xuesong Shi；Matthew Spear；Pengpeng Zhao；Barry Lennox；Mikel Luján | IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2021, 5320-5327 | **统计误差与评测基准**<br>SLAM 扰动评测。采用独立与组合扰动的比较思路，区分鲁棒性与标准场景的平均精度。 | [10.1109/iros51168.2021.9636814](https://doi.org/10.1109/iros51168.2021.9636814) | [PDF](https://robustslam.github.io/evaluation/resources/paper.pdf) |
+| 297 | [Scalable Benchmarking and Robust Learning for Noise-Free Ego-Motion and 3D Reconstruction from Noisy Video](https://openreview.net/forum?id=Pz9zFea4MQ) | Xiaohao Xu；Tianyi Zhang；Shibo Zhao；Xiang Li；Sibo Wang；Yongqi Chen；Ye Li；Bhiksha Raj；Matthew Johnson-Roberson；Sebastian Scherer；Xiaonan Huang | International Conference on Learning Representations (ICLR), 2025 | **统计误差与评测基准**<br>退化基准。以静态、时变与复合扰动构建配对测试，辨别任务和传感器数量造成的差异。 | 未核实 | [PDF](https://arxiv.org/pdf/2501.14319) |
+| 298 | [The EuRoC micro aerial vehicle datasets](https://doi.org/10.1177/0278364915620033) | Michael Burri；Janosch Nikolic；Pascal Gohl；Thomas Schneider；Joern Rehder；Sammy Omari；Markus W Achtelik；Roland Siegwart | The International Journal of Robotics Research, 2016, 35(10), 1157-1163 | **统计误差与评测基准**<br>微型飞行器数据。规定单相机时间戳、外参和机体真值的处理，用于真实运动测试。 出版商 PDF 可能需要订阅。 | [10.1177/0278364915620033](https://doi.org/10.1177/0278364915620033) | [PDF 入口](https://journals.sagepub.com/doi/pdf/10.1177/0278364915620033) |
+| 299 | [Are we ready for autonomous driving? The KITTI vision benchmark suite](https://doi.org/10.1109/CVPR.2012.6248074) | A. Geiger；P. Lenz；R. Urtasun | IEEE Conference on Computer Vision and Pattern Recognition, 2012, 3354-3361 | **统计误差与评测基准**<br>道路基准。检验远景、前向运动和动态目标对平移方向估计的共同影响。 | [10.1109/CVPR.2012.6248074](https://doi.org/10.1109/CVPR.2012.6248074) | [PDF](https://www.cvlibs.net/publications/Geiger2012CVPR.pdf) |
+| 300 | [A benchmark for the evaluation of RGB-D SLAM systems](https://doi.org/10.1109/iros.2012.6385773) | Jürgen Sturm；Nikolas Engelhard；Felix Endres；Wolfram Burgard；Daniel Cremers | IEEE/RSJ International Conference on Intelligent Robots and Systems, 2012, 573-580 | **统计误差与评测基准**<br>室内 RGB-D 基准。将深度只用于生成或核验可见性标签，区分相对位姿与全程漂移。 | [10.1109/iros.2012.6385773](https://doi.org/10.1109/iros.2012.6385773) | [PDF](https://www.ipb.uni-bonn.de/projects/MoD/literatur/pdf/p5-Sturm-2012-Benchmark.pdf) |
 
 [回到阅读路线](#阅读路线) · [返回精读表](#core)

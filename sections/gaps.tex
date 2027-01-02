@@ -32,7 +32,7 @@
 \reviewtopic{未知调焦下的平移可辨识性与其他退化因素}
 \label{sec:breathing}
 
-本节逐步减少可用的调焦信息。命题~\ref{prop:thin-lens} 和~\ref{prop:body-motion} 在首帧间距已知时分别求视点方向和机身向量。命题~\ref{prop:blind-local} 和~\ref{prop:blind-equal} 撤去该读数，比较二阶及以下矩、四阶及以下矩和逐像素观测允许的运动集合。最后再考察其他退化参数对局部亮度约束的影响。
+本节逐步减少可用的调焦信息。命题~\ref{prop:thin-lens} 和~\ref{prop:body-motion} 在首帧间距已知时分别求视点方向和机身向量。撤去该读数后，命题~\ref{prop:blind-local} 和~\ref{prop:blind-equal} 分析六矩的局部多解及非零迹差时四阶矩的作用。定理~\ref{thm:zero-strict} 处理零迹差，比较有限阶矩、全部阶矩与完整图像，并区分连续像面和有限像素阵列。最后再考察其他退化参数对局部亮度约束的影响。
 
 \textbf{已有的镜头标定证据。} 调焦除了改变点扩散函数，还可能改变成像倍率和视场，这种现象称为焦点呼吸效应（focus breathing）。Willson 与 Shafer 用标定点的相对间距和平均位置求放大中心\cite{mg03}。其表~1 中，同一装置的调焦中心为 $(324.2,164.8)$ 像素，变焦中心为 $(310.7,182.3)$ 像素。两个中心不能当然地视为同一点。Mannan 与 Langer 在标定失焦核之前，先根据圆盘阵列的质心估计仿射变换以校正倍率变化\cite{mb09}。Maximov 等在多焦点深度估计的补充材料第~1 节中也讨论了调焦引起的尺度变化\cite{mb10}。
 
@@ -412,7 +412,7 @@ Yang 与 Schonfeld 的式（20）至（21）给出圆盘核的二次系数 $-(R_
 若第二帧多出未知正增益 $\gamma$，式~\eqref{eq:lens-scale} 给出的 $L$ 不变，按固定曝光反演却得到 $\widehat\lambda=\sqrt{\gamma}\lambda$、$\widehat\rho=\rho/\sqrt{\gamma}$。这是代入可得的偏差，单凭它不能判定整幅图像是否多解。当 $|M_i|$、$\|D_1\|_{\mathrm F}$ 或 $\|\mathbf w\|$ 很小时，分母或归一化对误差敏感。
 
 \ifproposal\pdfbookmark[4]{两次调焦位置均未知时的机身平移}{bothfocus}\else\pdfbookmark[3]{两次调焦位置均未知时的机身平移}{bothfocus}\fi
-\textbf{两次调焦位置均未知时的观测条件。} 命题~\ref{prop:body-motion} 使用首帧镜片到传感器的间距 $s_1$。现在撤去这一读数，保留其余成像条件。镜头参数只给定焦距 $f$ 和圆孔半径 $R$。仍以主点为原点，在传感器物理长度坐标中计算矩。即使额外给出主点与像元间距，下述多解也成立。目标实际尺寸、辐亮度分布和绝对深度未知。每组候选各用一个静止目标解释两帧，同一候选内不允许更换纹理或调整曝光。以下先问六矩能否确定机身运动，再问增加到四阶以及保留全部像素分别能排除哪些运动。
+\textbf{两次调焦位置均未知时的观测条件。} 命题~\ref{prop:body-motion} 使用首帧镜片到传感器的间距 $s_1$。现在撤去这一读数，保留其余成像条件。镜头参数只给定焦距 $f$ 和圆孔半径 $R$。仍以主点为原点，在传感器物理长度坐标中计算矩。即使额外给出主点与像元间距，下述多解也成立。目标实际尺寸、辐亮度分布和绝对深度未知。每组候选各用一个静止目标解释两帧，同一候选内不允许更换纹理或调整曝光。以下先问六矩能否确定机身运动，再问增加矩的阶数或保留完整图像能排除哪些运动。
 
 \textbf{本文综合推导。由六矩确定的比值。} 式~\eqref{eq:lens-flux} 和~\eqref{eq:lens-scale} 的推导均未用到 $s_1$ 的数值。只要 $M_i\ne0$、$D_1\ne0$，就能求出
 \[
@@ -647,9 +647,182 @@ $\Sigma[H_t]=P(t)S(t_0)P(t)^{\mathsf T}=S(t)$。这一构造保持非负亮目�
 \end{equation}
 这是 Lou 等逆深度仿射关系在固定 $f$ 下的一种形式\cite{mu01}。若还要保持物距比 $\lambda$，则须有 $1/Z'_2=\lambda/Z'_1$。代入式~\eqref{eq:blind-affine} 即得 $(1-1/c)(1-\lambda)=0$。因此非平凡的保符号变换要求 $\lambda=1$，这也解释了反例六为何选取相等的物距。该推论只讨论保持两次有符号失焦量的分支。
 
-投影中心的轴向修正、四种失焦符号的枚举、逆深度仿射变换以及分离圆盘半径的频域系数均有先例\cite{mu02,mu01,ms03}。佳能专利已讨论标定观测的多解\cite{mm06}。本文把上述关系用于两次镜片间距都未知的机身平移问题，分别证明了邻近六矩解的可实现性、四阶矩与完整图像的运动集合等价性，并给出四解上界可达及连续同图的构造。检索所及尚未见在同一观测条件下合并给出这些结论的工作，不能据此确立首创权。
+投影中心的轴向修正、四种失焦符号的枚举、逆深度仿射变换以及分离圆盘半径的频域系数均有先例\cite{mu02,mu01,ms03}。佳能专利已讨论标定观测的多解\cite{mm06}。本文把上述关系用于两次镜片间距都未知的机身平移问题，分别证明了邻近六矩解的可实现性、$E\ne0$ 时四阶矩与完整图像的运动集合等价性，并给出四解上界可达及连续同图的构造。检索所及尚未见在同一观测条件下合并给出这些结论的工作，不能据此确立首创权。
 
-\textbf{待验证的研究假设。} 当 $|E|$ 很小时，式~\eqref{eq:blind-radii} 中的比值可能使四阶矩法比使用全图的估计更早超出误差容限。若实测核能区分焦平面两侧的像差，保留完整图像还可能排除部分符号候选。实际镜头中，校正曝光和入瞳变化后能否降低机身方向与绝对位移误差，接近圆对称时六矩法是否比光流法更早超出容限，仍需按第~\ref{sec:moment-questions} 节的方案检验。
+\ifproposal\pdfbookmark[4]{迹差为零时的有限阶矩与完整图像}{zerotrace}\else\pdfbookmark[3]{迹差为零时的有限阶矩与完整图像}{zerotrace}\fi
+\textbf{迹差为零时，第二帧还提供什么信息？} 命题~\ref{prop:blind-equal} 用 $J/E$ 分开两个半径。若 $E=0$，比值无定义，但仍须分别回答两个问题。校正倍率后，两帧的相对模糊还能否测出？固定一幅图像，它本身允许哪些绝对失焦半径？后一个问题决定了完整图像能比有限阶矩多排除哪些运动。
+
+\textbf{已有光学研究与专利。} 由模糊圆估计距离的矩保持方法\cite{ez12}、模糊图像的仿射运动与配准方法\cite{mb04,mb05,mb06}已有较早研究。专利 US20080075444A1 式（4）、（11）和（12）用点扩散函数的二阶中心矩描述扩散程度，并按倍率归一化弥散圆半径\cite{ep01}。佳能的两项同名专利讨论不同焦位下出现相同模糊程度的物距\cite{mp02,ep02}。若倍率也变化，需将两核放在同一坐标系中比较\cite{ms03,ms04}。另一类呼吸校正方案直接使用镜位传感器及标定数据\cite{ep05}。佳能 US10026183B2 的图~8 中，尺度和频谱比形状参数相同的候选可对应不同物距\cite{mm06}。图中交点是否满足本文的 $E=0$、两个候选的整幅图像是否相同，都不能仅由该图判定。
+
+\textbf{本文换算。} 取首帧清晰投影 $H$，记 $h_r$ 为单位积分的均匀圆盘核，$h_0$ 为单位点质量。由式~\eqref{eq:blind-cumulants}，$E=0$ 当且仅当 $r_2=Lr_1$。对 $r>0$ 有 $h_{Lr}(L\mathbf x)=L^{-2}h_r(\mathbf x)$。把第二帧卷积变量换成 $L\mathbf y$，得
+\begin{equation}
+ \begin{aligned}
+ g_1&=h_{r_1}*H,\\
+ g_2(\mathbf x)
+ &=\rho^{-2}\!\int h_{r_1}(\mathbf y)
+ H(\mathbf x/L+\mathbf p-\mathbf y)\,\mathrm d\mathbf y
+ =\rho^{-2}g_1(\mathbf x/L+\mathbf p).
+ \end{aligned}
+ \label{eq:zero-pair}
+\end{equation}
+两帧合焦时等式也成立。积分给出 $M_2/M_1=L^2/\rho^2=\lambda^2$。归一化后，第二帧的居中坐标是第一帧的 $L$ 倍，任一 $n$ 阶中心混合矩及同阶累积量都乘 $L^n$。即使增加到六阶或更高阶，校正后的跨帧差仍为零。更强的是，式~\eqref{eq:zero-pair} 右端的仿射换元保持多项式次数，首帧截至 $k$ 阶的矩相同就保证第二帧截至 $k$ 阶的矩相同，只须共用 $\rho,L,\mathbf p$。
+
+\textbf{两条光学分支。} 以下先取 $\lambda\ne1$，于是 $L-\rho\ne0$。式~\eqref{eq:blind-trace} 给出
+\begin{equation}
+ \begin{aligned}
+ \delta_2= L\delta_1 &: \quad t=(L-1)/(L-\rho),\\
+ \delta_2=-L\delta_1 &: \quad m=at-b_0,\qquad
+ a=(\rho+L)/(2L),\quad b_0=(1+L)/(2L).
+ \end{aligned}
+ \label{eq:zero-branches}
+\end{equation}
+第一支固定 $t$，第二支使 $m$ 随 $t$ 线性变化。两支相交处两帧均合焦。只保留式~\eqref{eq:blind-param} 后的物理可行域。沿任一支，若某个半径 $r=R|t-1-m|$ 配有清晰投影 $H_r$，令 $F(\mathbf X)=(ft)^2 H_r(m\mathbf X)/K$、$\mathbf T_{xy}=\mathbf p/m$，即可由同一静止物面生成该候选的两帧。因而首帧纹理的可实现性需要与光学分支一起检验。
+
+\textbf{已有矩理论。} Flusser 和 Suk 的引理~1、3 给出二维卷积矩公式和傅里叶矩展开\cite{ez05}。Honarvar Shakibaei 和 Flusser 在第~5.2 节将矩域反卷积写成三角方程\cite{ez06}。Ambrozie 的期刊版引理~2.3（预印本引理~4） 证明，非零非负可积密度的有限组矩经充分小的扰动后仍可由正密度实现\cite{ez01}。Henrion 等在逆矩问题中给出了用矩矩阵的逆求多项式权重并精确匹配截断矩的公式（预印本命题~1，式（6）和（7））\cite{ez02}。Curto 和 di Dio 还比较了热核卷积下截断矩与完整矩序列允许的演化时间\cite{ez04}。热核与此处的圆盘核有不同的频谱。模糊不变量的完备性研究则用卷积封闭的核类定义图像等价关系\cite{ez10}，两个正半径均匀圆盘的卷积已不再是均匀圆盘。
+
+\begin{theorem}[有限阶矩与完整图像的严格分离，本文综合推导]
+\label{thm:zero-strict}
+沿用命题~\ref{prop:blind-equal} 的两帧光学及光度模型，改取 $E=0$、$\lambda\ne1$，保持 $M_i\ne0$、$D_1\ne0$。在连续像面上，允许任意非零、非负、紧支撑的 $L^1$ 清晰纹理，物面尺寸与辐亮度未知。真值位于物理参数及镜片行程限制的内部，目标连同失焦支撑有入镜余量。则对每个固定有限整数 $k\ge2$，
+\begin{equation}
+ |\mathcal B_{\rm full}|\le\aleph_0,\qquad
+ |\mathcal B_{\le k}|=\mathfrak c,\qquad
+ \mathcal B_{\rm full}\subsetneq\mathcal B_{\le k}.
+ \label{eq:zero-strict}
+\end{equation}
+这里 $\aleph_0$ 和 $\mathfrak c$ 分别为自然数集与实数集的基数。对每个观测层次，将非零向量单位化所得集合记作 $\mathcal D$。若 $\mathbf p\ne\mathbf0$，式~\eqref{eq:zero-strict} 中把 $\mathcal B$ 换成 $\mathcal D$ 同样成立。
+\end{theorem}
+
+\begin{proof}
+\textbf{固定有限阶并构造纹理。} 记 $r_0$ 和 $H_0$ 为实际首帧半径和清晰投影，$\mathbf M_k$ 收集总次数至多 $k$ 的原点矩。以多重指标 $\alpha$ 记次数，对卷积积分展开二项式\cite{ez05,ez06}，
+\begin{equation}
+ m_\alpha(h_r*H)=
+ \sum_{\beta\le\alpha}\binom{\alpha}{\beta}
+ m_{\alpha-\beta}(h_r)m_\beta(H),\qquad
+ \mathbf v(r)=T_k(r)^{-1}\mathbf M_k(g_1).
+ \label{eq:zero-triangular}
+\end{equation}
+$T_k(r)$ 为左式按总次数递增排列的矩变换。因 $m_0(h_r)=1$，它为单位下三角矩阵。核矩随 $r$ 连续，包括 $r=0$，故所需的清晰矩 $\mathbf v(r)$ 连续，且 $\mathbf v(r_0)=\mathbf M_k(H_0)$。
+
+为同时控制纹理符号与支撑，采用上述多项式重加权\cite{ez01,ez02}。令 $\mathbf z$ 为对应的单项式列向量，取
+\begin{equation}
+ \begin{aligned}
+ G&=\int H_0(\mathbf x)\mathbf z(\mathbf x)\mathbf z(\mathbf x)^{\mathsf T}\,\mathrm d\mathbf x,\\
+ H_r(\mathbf x)&=H_0(\mathbf x)
+ \left\{1+\mathbf z(\mathbf x)^{\mathsf T}G^{-1}
+ [\mathbf v(r)-\mathbf v(r_0)]\right\}.
+ \end{aligned}
+ \label{eq:zero-gram}
+\end{equation}
+非零多项式的零集面积为零，而 $H_0>0$ 的集合有正面积，故 $G$ 正定。积分即得 $\mathbf M_k(H_r)=\mathbf v(r)$。紧支撑上花括号内的权重一致趋于 1，故邻近的 $H_r$ 非负，支撑不变，且在 $L^1$ 中趋于 $H_0$。缩小邻域可保持完整入镜。结合式~\eqref{eq:zero-pair} 和前述物面换元，这些候选逐帧保持全部指定矩。邻域可以依赖 $k$。若允许有符号对比度，可改用 $|H_0|$ 构造 $G$，并把 $H_r$ 写成 $H_0$ 加上 $|H_0|$ 乘以花括号内的扰动项，结论相同。
+
+\textbf{验证机身运动随参数变化。} 在式~\eqref{eq:zero-branches} 第一支，改变 $m$ 即改变 $\delta_1$。该支可行时 $h\ne0$，否则 $t=1$。于是 $K_B=ft(A-hm)$ 斜率非零，$B_z=ft(A/m-h)$ 也因 $A\ne0$ 而变化。在第二支，$\delta_1$ 对 $t$ 的斜率为 $(L-\rho)/(2L)\ne0$，且
+\[
+ K_B=f[(A+hb_0)t-hat^2],\qquad
+ B_z=ft\{A/(at-b_0)-h\}.
+\]
+若 $h\ne0$，前式有非零二次项，后式通分后的分子为二次、分母为一次。若 $h=0$，由 $A\ne0$、$b_0>0$ 知两式仍非常数。故经过真值的任一可行小区间均产生连续统多个向量，双合焦处可取单侧。由 $m\mathbf B=(\mathbf p^{\mathsf T},K_B)^{\mathsf T}$，有横移时不同的 $K_B$ 给出不同方向。纯轴向时只可依 $A-hm$ 的符号判断方向，静止时不定义方向。
+
+\textbf{完整图像对半径的限制。} Gennery 研究由频谱零点辨认传递函数\cite{ez07}。Sizikov 等给出由圆盘频谱暗环求失焦半径的公式\cite{ez08,ez09}，相关专利使用第一暗环或一维频谱的多级极小值估计半径\cite{ep03,ep04}。以下只取理想零点的必要条件，不假设每个暗环都来自镜头。
+
+固定实际首帧，记 $\mathcal R(g_1)=\{r\ge0:\exists H,\ g_1=h_r*H\}$，其中 $H$ 是允许的清晰投影。记 $J_1$ 的正零点依次为 $j_n$。若 $r>0$ 可行，则在角频率坐标中
+\begin{equation}
+ \widehat g_1(\boldsymbol\omega)
+ =\frac{2J_1(r\|\boldsymbol\omega\|)}{r\|\boldsymbol\omega\|}\,
+ \widehat H(\boldsymbol\omega),\qquad
+ \widehat g_1(\boldsymbol\omega)=0
+ \quad\text{当}\quad \|\boldsymbol\omega\|=j_n/r,\ n\ge1 .
+ \label{eq:zero-rings}
+\end{equation}
+固定实单位向量 $\mathbf n$。紧支撑使 $\phi(z)=\int g_1(\mathbf x)e^{-iz\mathbf n^{\mathsf T}\mathbf x}\,\mathrm d\mathbf x$ 在复平面上为整函数，且 $\phi(0)=M_1\ne0$。每个正候选均强迫 $\phi(j_1/r)=0$。任给 $\varepsilon>0$，$r\ge\varepsilon$ 对应的零点只落在紧区间 $[0,j_1/\varepsilon]$ 内，因此只有有限个。取 $\varepsilon=1/n$ 再并入 $r=0$，知 $\mathcal R(g_1)$ 至多可数，正半径只能在零处聚集。某个零圆也可能来自目标，故一个零圆不能单独证明分解存在。
+
+每个 $r$ 固定了 $(r_1,r_2)=(r,Lr)$。由 $\rho-L\ne0$ 和式~\eqref{eq:blind-signs}，每组失焦符号至多给出一对 $(t,m)$，每个半径至多给出四个向量。零半径只需检查一次。反过来，若 $r\in\mathcal R(g_1)$ 且符号解通过物理筛选，按式~\eqref{eq:zero-branches} 后的换元即可复现两幅图像。故完整图像的向量集及方向集均至多可数。与有限阶的连续统基数比较即得严格包含。
+\end{proof}
+
+\textbf{等物距例外及可数上界的可达性。} 若 $\lambda=1$、$L=\rho\ne1$，由式~\eqref{eq:blind-continuum} 和 $E=0$ 得
+\[
+ \delta_1=\frac{1-L}{2L},\qquad
+ \delta_2=\frac{L-1}{2},\qquad m=t-\frac{L+1}{2L}.
+\]
+六矩已经固定两核，任一可行的 $t$ 均可由式~\eqref{eq:blind-rescale} 复现原图，故 $\mathcal B_{\le2}=\mathcal B_{\rm full}$。由反例六的同一参数化，改变 $t$ 使 $B_z=-ft(L-1)$ 连续变化，有横移时方向也变化。若 $\lambda=\rho=1$，则 $\mathbf B=(\mathbf p^{\mathsf T}/m,0)^{\mathsf T}$。在只要求式~\eqref{eq:blind-param} 后所列严格不等式的模型中，任意 $m>0$ 均可取 $t=1+m$，以 $g_1$ 为清晰投影使两帧合焦。故六矩与完整图像的向量集仍相同，非零横移的方向已定、长度任意。若 $\mathbf p=\mathbf0$ 则机身静止。
+
+回到 $\lambda\ne1$。若可行正半径有正下界，则向量集有限。若可趋于零，则可能恰为可数无限集。取 $\lambda=\rho=2$、$L=4$、$t=3/2$、$\mathbf p\ne\mathbf0$，选一列互异的 $0<r_j<R/8$ 且 $\sum_j r_j<\infty$。令独立随机向量 $U_j$ 的密度为 $h_{r_j}$。因 $\|U_j\|\le r_j$，和几乎处处绝对收敛且有界。用其分布卷积一个非圆均匀亮椭圆得到 $g_1$，再按式~\eqref{eq:zero-pair} 生成 $g_2$。卷积只增加各向同性方差，故 $D_1\ne0$。将任一 $U_j$ 单独取出作失焦核，剩余和的分布卷积椭圆给出非负、紧支撑的可积清晰像。取 $m_j=1/2-r_j/R$，则 $\delta_1=r_j/R$、$\delta_2=4r_j/R$，且 $0<m_j<t/2$。此时 $K_B=3fr_j/(2R)$ 各异。因而同一对完整图像至少容许可数无限多个方向，定理~\ref{thm:zero-strict} 又给出相同的上界。以上为存在性构造。
+
+\ifproposal\pdfbookmark[4]{完整图像的唯一解与恰好五解}{zeroexamples}\else\pdfbookmark[3]{完整图像的唯一解与恰好五解}{zeroexamples}\fi
+\textbf{两例共用的频谱依据。} Brown、Schreiber 和 Taylor 的定理~4.4、4.5 用贝塞尔零点比和零点孤立性研究圆盘的 Pompeiu 问题，定理~5.1 的证明给出非圆椭圆的傅里叶性质\cite{ez03}。前者讨论不同圆盘变换的公共零点。这里要求候选核的\textbf{每一条}零圆都出现在同一幅观测图像中。令 $H$ 为半轴 $u\ne v$ 的均匀亮椭圆，中心在原点。线性换元得
+\[
+ \widehat H(\xi,\eta)/\widehat H(0,0)=2J_1(w)/w,\qquad
+ w=\sqrt{u^2\xi^2+v^2\eta^2}.
+\]
+在任一正半径频率圆上，$w$ 遍历非退化区间，$J_1$ 不能在整个区间恒为零。因此 $g_1=h_r*H$ 的完整零圆恰为式~\eqref{eq:zero-rings} 中的各圆。两例均取 $f=30$、$R=3$，长度以毫米计，按式~\eqref{eq:zero-pair} 确定第二帧。椭圆仅用于生成实际观测，候选纹理仍然自由。
+
+\textbf{本文反例七。完整图像唯一，任意固定有限阶矩均有连续多解。}
+取 $\lambda=2$、$\rho=3/4$、$L=3/2$、$\mathbf p=(5/12,0)^{\mathsf T}$，两帧半径为 $3/4$ 和 $9/8$。同号分支要求 $t=2/3$，故连双合焦也不可行。异号分支令 $d=\delta_1$，得 $t=2/3+4d$、$m=-1/3+3d$。由 $\rho t>1$ 及 $0<m<t/2$ 得 $1/6<d<2/3$。候选半径 $q=3d$ 必大于 $1/2$。其第一条零圆必须落在观测的某条零圆上，故
+\begin{equation}
+ q=\frac34\,\frac{j_1}{j_n},\qquad
+ n\ge2\ \Longrightarrow\ q\le\frac34\,\frac{j_1}{j_2}
+ \simeq0.40963<\frac12 .
+ \label{eq:zero-unique}
+\end{equation}
+这里 $j_1\simeq3.831706$、$j_2\simeq7.015587$。只剩 $n=1$，即 $d=1/4$、$t=5/3$、$m=5/12$。取 $(s_1,s_2)=(50,37.5)$、$(Z_1,Z_2)=(120,60)$ 即实现原图，唯一机身向量为 $(1,0,72.5)^{\mathsf T}$。此解在可行域内部，故定理~\ref{thm:zero-strict} 同时给出每个有限阶的连续多解。以半轴 $(1,1/2)$ 为例，取 $d=1/4\pm10^{-6}$，式~\eqref{eq:zero-gram} 可保持两帧截至六阶的全部 56 个矩，附带脚本用有理数核对这两个样本。
+
+\textbf{本文反例八。同一对完整图像恰有五个机身方向。}
+取 $\lambda=\rho=2$、$L=4$、$\mathbf p=(1,0)^{\mathsf T}$、$r=3/16$。对 $(r,4r)$ 枚举式~\eqref{eq:blind-signs} 的四组符号，以同一 $H$ 作清晰首帧。另取 $t=3/2$、$m=1/2$，以 $g_1$ 为清晰首帧，两帧均合焦。把观测图像直接解释为清晰纹理是盲反卷积的已知解\cite{d21}，对称孔径的焦前焦后歧义也已有研究\cite{ez13}。这里需要再验证五个候选都能实现同一对图像。表~\ref{tab:zero-five} 各行均有 $t>1$、$0<m<t/2$，按行取 $F(\mathbf X)=(ft)^2 H_r(m\mathbf X)/K$，其中前四行 $H_r=H$，末行 $H_r=g_1$。各行均给出同一 $g_1$，式~\eqref{eq:zero-pair} 保证 $g_2$ 也相同。
+
+\begin{table}[!htbp]
+ \centering\small
+ \caption{迹差为零时恰好五个机身平移向量及方向（本文反例八）}
+ \label{tab:zero-five}
+ \renewcommand{\arraystretch}{1.18}
+ \begin{tabular}{@{}cccccc@{}}
+ \toprule
+ 失焦符号 & $t$ & $m$ & $B_x$（mm） & $B_z$（mm） & $B_z/B_x$\\
+ \midrule
+ $(+,+)$ & $3/2$ & $7/16$  & $16/7$  & $45/7$    & $45/16$\\
+ $(-,-)$ & $3/2$ & $9/16$  & $16/9$  & $-5$      & $-45/16$\\
+ $(+,-)$ & $7/4$ & $11/16$ & $16/11$ & $-315/22$ & $-315/32$\\
+ $(-,+)$ & $5/4$ & $5/16$  & $16/5$  & $45/2$    & $225/32$\\
+ 双合焦 & $3/2$ & $1/2$ & $2$ & $0$ & $0$\\
+ \bottomrule
+ \end{tabular}
+ \par\smallskip
+ \begin{minipage}{.92\linewidth}\small
+ $B_y=0$，$B_x=1/m>0$，$B_z=30t[1/(2m)-1]$。末列各异，因而方向两两不同。这里未另设镜片行程上限。
+ \end{minipage}
+\end{table}
+
+\textbf{排除第六解。} 若另有正半径 $q$，则每个 $n$ 都有正整数 $k_n$ 使 $j_{k_n}=c j_n$，其中 $c=r/q>0$。由 McMahon 展开\cite{ez11}（式 10.21.19，阶数取 1），令 $x_n=\pi(n+1/4)$，有
+\begin{equation}
+ j_n=x_n-\frac{3}{8x_n}+O(n^{-3}).
+ \label{eq:zero-mcmahon}
+\end{equation}
+先由首项知 $k_n/n\to c$，继而 $k_n+1/4-c(n+1/4)=O(1/n)$。相邻两式相减得 $k_{n+1}-k_n\to c$，故 $c$ 为正整数。整数列 $k_n-cn$ 收敛至 $(c-1)/4$，从某项起必恒等于该值。因此 $x_{k_n}=cx_n$ 最终精确成立。代回 $j_{k_n}=cj_n$，消去首项并乘 $x_n$ 取极限，得 $1/c=c$，故 $q=r$。正半径仅此一个，零半径只给表中末行，故向量与方向各恰有五个。若实际清晰像也有完整零圆，上述五解仍成立，但不能据此排除其他解。
+
+\ifproposal\pdfbookmark[4]{全部阶矩与有限像素阵列}{allorders}\else\pdfbookmark[3]{全部阶矩与有限像素阵列}{allorders}\fi
+\textbf{全部阶矩等价于完整图像。} 定义 $\mathcal B_\infty$ 时要求同一组光学参数和同一个候选物面同时匹配两帧的所有原点矩。在紧支撑连续模型中，无论 $E$ 取何值，都有
+\begin{equation}
+ \mathcal B_\infty=\mathcal B_{\rm full}.
+ \label{eq:zero-infinite}
+\end{equation}
+逐帧取候选图像与实际图像之差 $w$。其支撑仍紧，且所有 $m_{pq}(w)=0$。在该支撑上，对任一固定频率，指数级数绝对一致收敛，可逐项积分\cite{ez05}，故
+\[
+ \widehat w(\xi,\eta)=
+ \sum_{p,q\ge0}\frac{(-i)^{p+q}}{p!\,q!}
+ m_{pq}(w)\,\xi^p\eta^q=0 .
+\]
+傅里叶变换的唯一性给出 $w=0$ 几乎处处。由图像相同推得各阶矩相同则直接成立。注意 $\bigcap_{k\ge2}\mathcal B_{\le k}$ 允许为同一向量随 $k$ 更换纹理，不能仅凭上式便把这个交集等同于 $\mathcal B_\infty$。即便同一候选匹配所有阶，反例八的五重歧义仍然存在。
+
+\textbf{有限像素的适用边界。} 令 $P$ 为固定 $N\times M$ 网格上的像素读数矩阵，$x_i,y_j$ 在各自轴上互异。对像素值作加权幂和，取 $0\le p<N$、$0\le q<M$，有
+\begin{equation}
+ [m^{\rm pix}_{pq}]=V_x P V_y^{\mathsf T},\qquad
+ (V_x)_{pi}=x_i^p,\quad (V_y)_{qj}=y_j^q,\qquad
+ \mathcal B^{\rm pix}_{\le N+M-2}=\mathcal B_{\rm pixels}.
+ \label{eq:zero-pixels}
+\end{equation}
+两个 Vandermonde 矩阵均可逆，所取矩的最高总阶为 $N+M-2$，故在精确算术下足以逐帧重建全部读数，亦见文献~\cite{ez06} 第~5.3 节式（5.9）。该阶数是充分上界。即使像素值来自面积积分，重建的也只是这些读数，不能由此推出采样前的连续辐照度唯一。有限网格上的频谱采样通常不穿过精确零圆，高阶矩反演还可能病态。因此定理~\ref{thm:zero-strict} 不直接适用于有限像素阵列。
+
+\textbf{证据与原创性边界。} 倍率归一化、卷积矩反演、截断矩局部可实现性、多项式重加权、贝塞尔零点和椭圆频谱性质均有上述先例。全部阶矩的等价性是紧支撑矩唯一性的推论。半径至多可数来自圆盘零环和整函数零点孤立性。本文综合推导将这些条件与两条光学分支、镜片行程修正和同一静止物面的可实现性结合，比较消去纹理后机身向量及方向集合的基数，给出严格分离和反例七、八。所查论文与专利中尚未见在相同条件下给出这组结论，检索结果不足以认定首创。
+
+\textbf{待验证的研究假设。} 在真实镜头上，若采样带宽覆盖首个暗环且纹理有足够的频率成分，全图估计在 $|E|$ 很小时可能比四阶矩反演更少误选候选。若核随失焦符号呈现可测的不对称像差，也可能排除部分同图分支。需按第~\ref{sec:moment-questions} 节分层改变采样、曝光和入瞳，比较方向、绝对位移和候选覆盖率。上述无噪声集合关系不预言估计误差的排序。
 
 \textbf{局部亮度约束中的干扰量。}
 

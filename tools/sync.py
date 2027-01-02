@@ -80,7 +80,10 @@ def cited():
     uncited = {k for k in labels if k.startswith(('fig:', 'tab:'))} - refs
     if uncited:
         raise ValueError(f'图表未在正文中引用 {sorted(uncited)}')
-    return list(dict.fromkeys(keys)), len(re.findall(r'[\u4e00-\u9fff]', plain))
+    counts = {'HAN': len(re.findall(r'[\u4e00-\u9fff]', plain)),
+              'FIGURES': sum(k.startswith('fig:') for k in labels),
+              'TABLES': sum(k.startswith('tab:') for k in labels)}
+    return list(dict.fromkeys(keys)), counts
 
 
 def validate(rows, keys):
@@ -91,7 +94,7 @@ def validate(rows, keys):
         for field in ('key', 'title', 'authors', 'venue', 'note', 'year', 'kind', 'url'):
             if not row[field]:
                 raise ValueError(f'{k} missing {field}')
-        if row['group'] not in GROUPS or row['kind'] not in {'J','C','D','R','P','EB/OL'}:
+        if row['group'] not in GROUPS or row['kind'] not in {'J','C','M','D','R','P','EB/OL','DB/OL'}:
             raise ValueError(f'{k} 分类或文献类型无效')
         if not re.fullmatch(KEY, k):
             raise ValueError(f'无效引用键 {k}')
@@ -131,6 +134,10 @@ def validate(rows, keys):
             value = row[field].casefold()
             if field == 'title':
                 value = re.sub(r'\W+', '', unicodedata.normalize('NFKC', value))
+                # Distinct applications can share a title. Both publication and grant
+                # numbers are checked independently against patent_ids above.
+                if row['kind'] == 'P':
+                    value = (value, row['patent_number'])
             if value and value in seen[field]:
                 raise ValueError(f'{k} 重复 {field} {value}')
             seen[field].add(value)
@@ -149,8 +156,8 @@ def name(full):
         return full
     p = full.split()
     suffix = ' ' + p.pop() if p[-1].strip('.').lower() in {'jr', 'sr', 'ii', 'iii'} else ''
-    # Retain both family names as credited in the contour-based zoom paper.
-    if full in {'Elisa Martínez Marroquín', 'Carme Torras Genís'}:
+    # Retain compound family names as credited in the publications.
+    if full in {'Elisa Martínez Marroquín', 'Carme Torras Genís', 'Barmak Honarvar Shakibaei'}:
         return ' '.join(p[1:]).upper() + ' ' + p[0][0]
     last = [p.pop()]
     while p and p[-1].lower() in {'da','de','der','den','del','van','von','la','di','dos','do','du'}:
@@ -174,14 +181,14 @@ def bibliography(rows):
         kind = r['kind']
         # Only convert standalone page ranges. Article and report IDs keep their hyphens.
         det = r['details']
-        if kind in {'J', 'C'}:
+        if kind in {'J', 'C', 'M'}:
             det = re.sub(r'(^|, )(\d+)-(\d+)$', r'\1\2–\3', det)
         venue = r['venue']
         year = r['year']
         if kind == 'J':
             det = det.replace(', ', ': ', 1)
             imprint = f'. {venue}, {year}, {det}'
-        elif kind == 'C':
+        elif kind in {'C', 'M'}:
             imprint = f'// {venue}, {year}' + (f': {det}' if det else '')
         elif kind == 'D':
             imprint = f". {r['place']}: {venue}, {year}. {det}"
@@ -242,7 +249,7 @@ def table(pairs, core=False):
     return '\n'.join(buff)
 
 
-def readme(rows, count):
+def readme(rows, counts_in_text):
     numbered = list(enumerate(rows,1))
     first = ['b30','h01','h03','h30','h31','h29','b01','b10','b36','f44','g33','g35','g36','g34','g24','g39','g37','g38','g19','g16','d39','d28','f28']
     rank = {key:i for i,key in enumerate(first)}
@@ -264,7 +271,7 @@ def readme(rows, count):
              'TESTED':sum(r.get('pdf_status')=='signature' for r in rows),
              'RESTRICTED':sum(bool(r['pdf']) and r.get('pdf_status')!='signature' for r in rows),
              'NOFILE':sum(not r['pdf'] for r in rows),
-             'HAN':count, 'BIO':ct['human']+ct['insect']+ct['bionic'],
+             **counts_in_text, 'BIO':ct['human']+ct['insect']+ct['bionic'],
              'E':sum(not re.search(r'[\u4e00-\u9fff]', r['title']) for r in rows),
              'COUNTS':counts,'PRECISION':table(core,True),'ALL':table(numbered)}
     text = (ROOT/'tools/README.in.md').read_text(encoding='utf-8')
@@ -284,7 +291,7 @@ def main():
     parser.add_argument('--aux', type=Path, nargs='+', help='check one or more compiled .aux files')
     args=parser.parse_args()
     data=json.loads((ROOT/'literature.json').read_text(encoding='utf-8'))
-    keys, count=cited()
+    keys, counts_in_text=cited()
     validate(data,keys)
     by_key={r['key']:r for r in data}
     rows=[by_key[k] for k in keys]
@@ -295,7 +302,7 @@ def main():
         order = list(dict.fromkeys(k.strip() for group in groups for k in group.split(',')))
         if compiled != [(k,str(i)) for i,k in enumerate(keys,1)] or order != keys:
             sys.exit(f'{aux} 的引用顺序、编号或覆盖范围不符，请重新生成书目并编译')
-    files={'references.tex':bibliography(rows), 'README.md':readme(rows,count)}
+    files={'references.tex':bibliography(rows), 'README.md':readme(rows,counts_in_text)}
     for path, text in files.items():
         check_terminology(path, text)
     for core, section in [(True, 'core'), (False, 'all')]:
@@ -319,7 +326,7 @@ def main():
                 sys.exit(f'{fn} 已过期，请运行 python3 tools/sync.py')
         else:
             path.write_text(body,encoding='utf-8')
-    print(f'{len(rows)} 条文献，{count} 个正文源文件汉字。编号按首次引用顺序。')
+    print(f"{len(rows)} 条文献，{counts_in_text['HAN']} 个正文源文件汉字。编号按首次引用顺序。")
 
 
 if __name__ == '__main__':
