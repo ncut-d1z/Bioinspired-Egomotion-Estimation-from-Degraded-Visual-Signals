@@ -1,7 +1,8 @@
 """Section 6.2: exact regression cases for E = 0 (Python 3.9+, lengths in mm).
 
-Run python tools/check_zero_trace.py from the repository root. The text proves
-the all-orders, zero-circle, jump and cardinality statements analytically.
+Run python tools/check_zero_trace.py from the repository root. These checks
+cover finite identities. The text proves the weak-limit, regularity, all-orders,
+zero-circle, jump and cardinality statements analytically.
 """
 from fractions import Fraction as Q
 from itertools import product
@@ -257,6 +258,111 @@ def check_intersection():
         assert integral_over(sharp)/integral_over(area) <= atom/eps**2
 
 
+def check_strict_defocus():
+    """Example 10. Check the physical branch, both motions and the control."""
+    lam, rho, p = Q(2), Q(3, 4), Q(5, 12)
+    scale = lam*rho
+    # For equal signs t=t0 is forbidden. For opposite signs, t=t0+t1*d,
+    # m=m0+m1*d. Enforce rho*t > 1, m > 0 and t > lambda*m.
+    t0, t1 = (1-scale)/(rho-scale), 2*scale/(scale-rho)
+    m0, m1 = t0-1, t1-1
+    assert t0 == Q(2, 3) < 1 and lam*m1 > t1 > 0 and m1 > 0
+    lower = max((1/rho-t0)/t1, -m0/m1)
+    upper = (t0-lam*m0)/(lam*m1-t1)
+    assert (lower, upper) == (Q(1, 6), Q(2, 3))
+    for d in (lower, upper):
+        assert not list(candidates(lam, rho, p, 3*d))
+    # Positive linear and quadratic coefficients give a strictly increasing slope.
+    z0, z1 = 1-1/lam+(1-rho)*m0, (1-rho)*m1
+    slope = tuple(30*c/p for c in (t0*z0, t0*z1+t1*z0, t1*z1))
+    assert slope == (20, 156, 216)
+    # Check just the rectangular background in the convolution identity:
+    # sharp profiles h_2*Z and h_1*Z, with length unit 3/4 mm.
+    r, q = Q(3, 4), Q(3, 2)
+    cases = (
+        (Q(1, 4), (50, Q(75, 2)), (120, 60), (r, Q(9, 8)), (1, Q(145, 2)), q),
+        (Q(1, 2), (80, 60), (Q(480, 7), Q(240, 7)), (q, Q(9, 4)),
+         (Q(5, 14), Q(380, 7)), r),
+    )
+    indices = [(n-j, j) for n in range(7) for j in range(n+1)]
+    # Z has mass 48 on [-4,4] x [-3,3] before the 3/4 mm pushforward.
+    base = {(i, j): 48*3**i*Q(9, 2)**j*rectangle(i, j) for i, j in indices}
+    assert (base[0, 0], base[2, 0], base[0, 2]) == (48, 144, 81)
+    pairs = []
+    for d, spacings, depths, radii, body, other_radius in cases:
+        (signs, (t, m), motion, profiles), = candidates(lam, rho, p, 3*d)
+        assert signs == (1, -1) and (t, m) == (t0+t1*d, m0+m1*d)
+        assert (30*t, 30*rho*t) == spacings and (30*t/m, 30*t/(lam*m)) == depths
+        assert tuple(frame[-1] for frame in profiles) == radii
+        assert motion == body and motion[1]/motion[0] == sum(c*d**j for j, c in enumerate(slope))
+        sharp = blur(base, other_radius)
+        pairs.append((blur(sharp, radii[0]), second_frame(sharp, t, m)))
+    assert pairs[0] == pairs[1]
+
+    # Control H(x,y)=x^(-1/2) on the unit square, in dimensionless coordinates.
+    control = [Q(2, (2*i+1)*(j+1)) for i, j in indices[:6]]
+    mass, mx, my, mxx, mxy, myy = control
+    assert mass == 2 and mxy*mass == mx*my
+    assert mxx/mass-(mx/mass)**2 == Q(4, 45)
+    assert myy/mass-(my/mass)**2 == Q(1, 12)
+
+
+def check_quadratic_phases():
+    """Check all modes of one finite three-prime packet without floating point."""
+    primes, peaks = (7, 11, 13), (-2, 1, -3)
+    shifts = [sign*a-1 for a in (1, 2) for sign in (1, -1)]
+    assert shifts == [0, *peaks]
+    modulus = primes[0]*primes[1]*primes[2]
+    steps = [modulus//p for p in primes]
+    modes, gamma = [], Q(1, 2)
+    for p, d, peak in zip(primes, steps, peaks):
+        m = (p+1)//2
+        modes.append(range(1-m, m))
+        energy = sum((1-Q(abs(n), m))**2 for n in modes[-1])/p
+        assert energy == Q(2*m*m+1, 3*m*p)
+        gamma *= energy
+        for t in shifts:
+            c = (t-peak)*d % p
+            assert (c == 0) == (t == peak)
+            if c:
+                # Count phase differences in the squared Gauss sum. The equal
+                # counts on all roots cancel, leaving p copies of the unit root.
+                for b in range(p):
+                    phases = [(c*n*n+b*n) % p for n in modes[-1]]
+                    counts = [0]*p
+                    for x, y in product(phases, repeat=2):
+                        counts[(x-y) % p] += 1
+                    assert counts == [2*p-1] + [p-1]*(p-1)
+    assert gamma >= Q(1, 54)
+    frequencies = set()
+    for mode in product(*modes):
+        terms = [d*n for d, n in zip(steps, mode)]
+        frequency = sum(terms)
+        frequencies.add(frequency % modulus)
+        # The input phase at -1 acquires sign*a*S^2/D turns, i.e. (t+1)
+        # times the sum of the three separate phases d_j*n_j^2/p_j mod 1.
+        assert (frequency**2-sum(x*x for x in terms)) % modulus == 0
+    assert len(frequencies) == modulus
+
+
+def check_compensation():
+    """Double the complex coefficients so both components are integers."""
+    u = [(2, 0), (2, 1), (2, 2), (0, 2), (0, 1)]
+    expected = {
+        1: [(2, 0), (2, -1), (3, 0), (2, 0), (2, 1), (1, 0)],
+        2: [(2, 0), (2, 1), (2, 0), (1, 0), (2, -1), (2, 0), (1, 0)],
+    }
+    for a in (1, 2):
+        pad = [(0, 0)]*a
+        # u_j - i*u_(j-a) belongs to the same sector for both disk radii.
+        coeffs = [(x+v, y-z) for (x, y), (z, v) in zip(u+pad, pad+u)]
+        assert coeffs == expected[a]
+        assert all(x > 0 and x >= 2*abs(y) for x, y in coeffs)
+    # Uniform margin in the high-frequency test. The tail after step j
+    # equals delta_j, whose largest value occurs at j=1.
+    assert Q(1, 432)-Q(3, 2)*Q(1, 2**15) > Q(1, 500)
+
+
 def check_boundaries():
     for rho in (Q(6, 5), Q(1)):
         motions, profiles = [], []
@@ -282,6 +388,9 @@ if __name__ == "__main__":
     check_five()
     check_gram()
     check_intersection()
+    check_strict_defocus()
+    check_quadratic_phases()
+    check_compensation()
     for b in range(13):
         check_peak_polynomial(b)
     check_boundaries()
@@ -289,3 +398,5 @@ if __name__ == "__main__":
           "compensation, equal depths and discrete reconstruction.")
     print("Intersection example: four extra motions, both frames at orders "
           "2, 6 and 10, jump coefficient, linear and quadratic peak bounds verified.")
+    print("Strict defocus: optical branch, slopes, background moments, control "
+          "variances, 7/11/13 Gauss and CRT identities and compensation coefficients verified.")

@@ -151,6 +151,13 @@ def tex(s):
     return ''.join(special.get(ch, ch) for ch in s)
 
 
+def tex_title(title):
+    # Keep searchable plain-text titles in the metadata and typeset function spaces.
+    value = tex(title)
+    value = re.sub(r'\b([LH])p\b', r'$\1^p$', value)
+    return value.replace('C0,1 coefficients', r'$C^{0,1}$ coefficients')
+
+
 def name(full):
     if re.search(r'[\u4e00-\u9fff]', full):
         return full
@@ -177,7 +184,7 @@ def bibliography(rows):
         if len(people) > 3:
             a += ', 等' if re.search(r'[\u4e00-\u9fff]', a) else ', et al'
         link = r['url'] if r['kind'] == 'EB/OL' or not r['doi'] else 'https://doi.org/' + r['doi']
-        title = r'\href{' + link.replace('%',r'\%').replace('#',r'\#') + '}{' + tex(r['title']) + '}'
+        title = r'\href{' + link.replace('%',r'\%').replace('#',r'\#') + '}{' + tex_title(r['title']) + '}'
         kind = r['kind']
         # Only convert standalone page ranges. Article and report IDs keep their hyphens.
         det = r['details']

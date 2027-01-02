@@ -32,7 +32,7 @@
 \reviewtopic{未知调焦下的平移可辨识性与其他退化因素}
 \label{sec:breathing}
 
-本节逐步减少可用的调焦信息。命题~\ref{prop:thin-lens} 和~\ref{prop:body-motion} 在首帧间距已知时分别求视点方向和机身向量。撤去该读数后，命题~\ref{prop:blind-local} 和~\ref{prop:blind-equal} 分析六矩的局部多解及非零迹差时四阶矩的作用。迹差为零时，定理~\ref{thm:zero-strict} 比较任一固定有限阶与完整图像，定理~\ref{thm:intersection} 再问哪些运动能通过每一阶的检验。反例九和推论~\ref{cor:intersection-bound} 说明物面辐亮度的约束为何会改变答案。最后再考察其他退化参数对局部亮度约束的影响。
+本节逐步减少可用的调焦信息。命题~\ref{prop:thin-lens} 和~\ref{prop:body-motion} 在首帧间距已知时分别求视点方向和机身向量。撤去该读数后，命题~\ref{prop:blind-local} 和~\ref{prop:blind-equal} 分析六矩的局部多解及非零迹差时四阶矩的作用。迹差为零时，定理~\ref{thm:zero-strict} 比较任一固定有限阶与完整图像，定理~\ref{thm:intersection} 再问哪些运动能通过每一阶的检验。反例九、反例十与推论~\ref{cor:intersection-bound} 分别考察真实合焦、严格失焦和统一限制辐亮度的情形。定理~\ref{thm:strict-critical} 给出双帧严格失焦时真实清晰纹理的临界可积指数。最后再考察其他退化参数对局部亮度约束的影响。
 
 \textbf{已有的镜头标定证据。} 调焦除了改变点扩散函数，还可能改变成像倍率和视场，这种现象称为焦点呼吸效应（focus breathing）。Willson 与 Shafer 用标定点的相对间距和平均位置求放大中心\cite{mg03}。其表~1 中，同一装置的调焦中心为 $(324.2,164.8)$ 像素，变焦中心为 $(310.7,182.3)$ 像素。两个中心不能当然地视为同一点。Mannan 与 Langer 在标定失焦核之前，先根据圆盘阵列的质心估计仿射变换以校正倍率变化\cite{mb09}。Maximov 等在多焦点深度估计的补充材料第~1 节中也讨论了调焦引起的尺度变化\cite{mb10}。
 
@@ -945,7 +945,7 @@ $G_k$ 正定。固定 $k$ 时，$\mathbf e_k\to0$，方括号在矩形上一致�
  \end{aligned}
  \label{eq:intersection-five}
 \end{equation}
-这里不另限镜片行程。反例八的五组运动都能复现完整图像。反例九中，仅双合焦行能用普通纹理复现全图。真实两帧均严格失焦时能否同样分离，尚不能由该例判定。
+这里不另限镜片行程。反例八的五组运动都能复现完整图像。反例九中，仅双合焦行能用普通纹理复现全图。反例十将改用无原子的奇异成分，处理两帧均严格失焦的情形。
 
 \ifproposal\pdfbookmark[4]{统一辐亮度上界与错误候选的峰值}{intersectionbound}\else\pdfbookmark[3]{统一辐亮度上界与错误候选的峰值}{intersectionbound}\fi
 \textbf{文献中的有界密度判据。} Lasserre 研究了紧基本半代数集上的有界密度矩问题\cite{mcap03}。在紧盒上以面积测度 $\eta$ 为参考，给定有限正测度 $\mu$，存在满足 $0\le\mathrm d\mu/\mathrm d\eta\le C$ 的密度，当且仅当 $G_d(\mu)\preceq C G_d(\eta)$ 对所有 $d$ 同时成立，见文献~\cite{mcap02} 的预印本定理~2.4。紧盒上的 $\eta$ 满足该定理要求的 Carleman 条件。该判据要求各阶共用一个 $C$。
@@ -996,9 +996,340 @@ $G_k$ 正定。固定 $k$ 时，$\mathbf e_k\to0$，方括号在矩形上一致�
 \end{equation}
 两界可取较大者，未证明最优。给定容纳真值的统一物面上限，反例九的四个固定错误向量各自在有限阶后即被排除。此结论不保证在某个统一有限阶就能排除所有其他运动。
 
-\textbf{证据与原创性边界。} 倍率校正、卷积矩反演、截断矩可实现性、混合测度、多项式重加权、贝塞尔零点和椭圆频谱性质均有先例。逐阶有密度而全阶只有含原子测度的现象可由既有矩理论推出。统一上界下的等价性应用了经典紧性与有界密度理论。本文把这些结果与两条光学分支、镜片行程修正和同一物面的要求结合，推导定理~\ref{thm:zero-strict}、\ref{thm:intersection} 及推论~\ref{cor:intersection-bound}，以反例七至九区分固定有限阶、逐阶求交和同一候选匹配全阶。反例九的圆周跳变证明及错误候选峰值下界均为本文推导。所查论文与专利中尚未见在相同模型下给出这一组集合关系和精确计数，检索结果不能确立首创权。
+\ifproposal\pdfbookmark[4]{双帧严格失焦与圆盘反卷积的正则性}{strictdisks}\else\pdfbookmark[3]{双帧严格失焦与圆盘反卷积的正则性}{strictdisks}\fi
+\textbf{双帧严格失焦时，交集还能严格扩大吗？}
+沿用定理~\ref{thm:intersection}，要求真实两帧均有 $r_i>0$，并在各个集合中对候选施加同一严格失焦条件。仍取 $E=0$、$\lambda\ne1$、$D_1\ne0$，比较方向时另取 $\mathbf p\ne\mathbf0$。由式~\eqref{eq:zero-pair}，两帧在共同坐标中只有一种有效模糊。若首帧真半径为 $r$，交集中的另一半径为 $q$，现在要判断
+\begin{equation}
+ h_q*\mu=h_r*H,\qquad r,q>0,\quad H\in\mathcal H,\quad
+ \mu\in\mathcal M_{\rm nd}
+ \label{eq:strict-compat}
+\end{equation}
+能否迫使 $\mu$ 具有可积密度。卷积等式按测度相等理解，若两边均为函数则指几乎处处相等。以下先给出一个保证存在密度的条件，再构造它的临界反例。
 
-\textbf{待验证的研究假设。} 在真实镜头上，若采样带宽覆盖首个暗环且纹理有足够的频率成分，全图估计在 $|E|$ 很小时可能比四阶矩反演更少误选候选。若核随失焦符号呈现可测的不对称像差，也可能排除部分同图分支。Mannan 和 Langer 研究了实测核与理想核的差异\cite{mb09}。在有限精度下，已标定的峰值上限能否减少误选，仍需按第~\ref{sec:moment-questions} 节分层改变采样、曝光和入瞳，比较方向、绝对位移和候选覆盖率。上述无噪声集合关系不预言估计误差的排序。
+\textbf{已有光学研究与专利。}
+Schechner 和 Kiryati 讨论了圆盘传递函数的非单调性与周期纹理下的匹配歧义\cite{pos01}。Deschênes 等在已知内参时用广义矩展开联合估计失焦差和空间位移\cite{d02}。这些估计问题与式~\eqref{eq:intersection-order} 中可否逐阶换用不同物面有别。即使实际半径不同，换回首帧尺度仍有 $r_2/L=r_1$，不满足 Favaro 等命题~6 的互异条件\cite{mcap04}。Pedone 等指出频域相除定义的规范图像未必以普通函数存在\cite{pos02}。Flusser 等的定理~2 用两个普通图像函数在某对对称核下具有相同卷积像，刻画全套模糊不变量一致\cite{mi05}。后续定理用对卷积和相关封闭的线性核空间，定义图像时采用紧支撑的 $L^1\cap L^2$ 函数，另约定允许狄拉克元\cite{ez10}。式~\eqref{eq:strict-compat} 固定两个圆盘，并允许一侧为待判定的正测度。
+
+专利 US8358833B2 权利要求~1 根据逐像素视差、模糊参数和后验能量校正深度\cite{sp01}。US8644697B1 权利要求~1、12 融合历次失焦测量的深度、歧义信息和置信度\cite{sp02}。申请公开文本 US20140022350A1 权利要求~1 在每个时刻获取多幅失焦影像，用至少三个目标特征的三维位置及跨时刻对应求传感器位姿变化\cite{sp03}。US20260253240A1 权利要求~1 比较两个失焦状态的边界图块信息以测距\cite{sp04}。再对照 EP0466252A2 的核矩、CN104299202A 权利要求~1、5 的第一暗环和佳能 US10026183B2 的尺度与模糊标定\cite{ip01,ep03,mm06}，各项观测与先验均不同。所核文本均未给出式~\eqref{eq:strict-compat} 的密度判据。
+
+\textbf{已有数学研究。}
+多通道反卷积已有用两个圆孔测量同一信号并构造显式逆的研究\cite{pos03,pos04}。Wang 等的 Euler--Poisson--Darboux 方程预印本\cite{pos05}更直接。式（6.1）取空间维数 $n=2$、参数 $\alpha=1$ 时就是双圆盘交叉卷积方程。其定理~6.4、6.5 讨论两幅光滑数据满足该条件时，半径比与贝塞尔零点的关系怎样影响共同光滑初值的存在及唯一性。本文问的是同一卷积像的两种非负解释能有多大正则性差异。交叉方程和共同输入的思路均已有先例。
+
+\begin{lemma}[正半径圆盘之间的有限能量传递，经典结果的应用]
+\label{lem:strict-transfer}
+设 $r,q>0$，$H\in L_c^2(\mathbb R^2)$，$\mu$ 为紧支撑有限测度。若 $h_q*\mu=h_r*H$，则 $\mu=v\,\mathrm d\mathbf x$，$v\in L_c^2$。这里下标 $c$ 表示紧支撑。本引理不要求正性。
+\end{lemma}
+\begin{proof}
+采用 $\widehat v(\xi)=\int e^{-\mathrm i\xi\cdot\mathbf x}v(\mathbf x)\,\mathrm d\mathbf x$。由圆盘积分和大参数展开\cite{pos06}（式 10.17.3），固定 $a>0$，记 $c_a=\sqrt{2/\pi}\,a^{-3/2}$、$s=|\xi|$，则
+\begin{equation}
+ \widehat h_a(\xi)=\frac{2J_1(as)}{as}
+ =c_a s^{-3/2}\sum_{\sigma=\pm1}e^{\mathrm i\sigma(as-3\pi/4)}+O_a(s^{-5/2}).
+ \label{eq:strict-disk}
+\end{equation}
+取充分大的 $S$，置 $T=\{\xi:s\ge S,\ |\cos(qs-3\pi/4)|\ge1/2\}$。在 $T$ 上 $s^{3/2}|\widehat h_q|$ 有正下界，$s^{3/2}|\widehat h_r|$ 有上界，故 $|\widehat h_r/\widehat h_q|\le C_{q,r}$。这里仅在 $T$ 上相除。
+
+集合 $T$ 是厚集，即存在固定边长的正方形，使每个平移方块内 $T$ 的面积比例均有同一正下界。从任意中心沿径向向外走（原点任选方向），先使半径至少为 $S+1$，再走到下一处余弦绝对值为 1 的点。总路程至多 $S+1+\pi/q$。以该点为中心，半径 $\min(1/2,\pi/(4q))$ 的球包含于 $T$，也包含于上述中心处边长足够大的方块中。
+
+令 $\phi_\epsilon$ 为单位质量非负光滑近似恒等核，支撑在半径 $\epsilon\le1$ 的球内，置 $V_\epsilon=\widehat{\mu*\phi_\epsilon}$。则 $V_\epsilon\in L^2$，对 $\xi$ 再作傅里叶变换，支撑在与 $\epsilon$ 无关的矩形中。由 Kovrijkine 给出的多维 Logvinenko--Sereda 定理\cite{pos07}（作者稿式（16）、定理~3）和 $|\widehat\phi_\epsilon|\le1$，
+\begin{equation}
+ \|V_\epsilon\|_2\le C\|V_\epsilon\|_{L^2(T)}
+ =C\left\|\frac{\widehat h_r}{\widehat h_q}\widehat H\widehat\phi_\epsilon\right\|_{L^2(T)}
+ \le C'\|\widehat H\|_2 .
+ \label{eq:strict-ls}
+\end{equation}
+常数可依赖支撑和半径。令 $\epsilon\downarrow0$，$V_\epsilon$ 逐点趋于 $\widehat\mu$。Fatou 引理给出 $\widehat\mu\in L^2$，再由 Plancherel 定理与傅里叶变换唯一性得结论。
+\end{proof}
+
+同一证明对固定紧支撑的 $v\in L^2$ 给出 $\|v\|_2\asymp\|h_q*v\|_{H^{3/2}}$。上界用式~\eqref{eq:strict-disk} 的衰减，下界在 $T$ 上用加权乘子的正下界和厚集估计。这里 $H^{3/2}$ 范数在频域乘以 $(1+|\xi|^2)^{3/4}$ 后取 $L^2$ 范数。因此观测图像的普通平方误差小，还不足以保证反卷积后误差小。
+
+\textbf{为什么还需要构造反例？}
+若 $1<p<2$，用同一厚集定理及 Hausdorff--Young 不等式只能在此论证中得到 $\widehat\mu\in L^{p/(p-1)}$。Krogstad 的定理~3.3 已给出正奇异测度，其频谱同时属于全部洛伦兹空间 $L^{2,s}$（$s>2$）\cite{pos08}。结合有限测度的频谱有界性和弱 $L^2$ 界，这样的频谱属于每个 $L^{2+\varepsilon}$（$\varepsilon>0$）。因此上述频谱估计不足以证明密度存在。空间维数为 $n$、$1<p<\infty$ 时固定时间半波传播的导数损失 $(n-1)|1/p-1/2|$ 及一般傅里叶积分算子的正则性已有研究\cite{pos09,pos17,pos10,pos11}。Stefanov 和 Uhlmann 的定理~10.2 及注~10.1 讨论圆周平均的局部奇性抵消和全局恢复\cite{pos12}，其乘子涉及 $J_0$。Banica 和 Burq 的作者稿定理~1.5 及注~1.7 研究经典伪微分算子下的测度正则性\cite{pos13}，圆盘乘子的商在零圆上可能有极点，不能直接当作全局经典零阶符号。这些工作均不能仅凭估计失效推出式~\eqref{eq:strict-compat} 有所需的非负解。
+
+\ifproposal\pdfbookmark[4]{反例十：双帧严格失焦时的两解与唯一解}{strictcounter}\else\pdfbookmark[3]{反例十：双帧严格失焦时的两解与唯一解}{strictcounter}\fi
+\textbf{本文反例十。两帧均严格失焦，逐阶求交恰两解，全阶匹配唯一。}
+下例允许真实清晰投影属于每个 $1\le p<2$ 的 $L_c^p$。虽然观测图像有界且连续，逐阶更换物面仍可多保留一个固定方向。先说明需要什么样的卷积表示，再给出它的构造和解数证明。
+
+\textbf{光学分支与方向。}
+沿用反例七的几何，取 $f=30$、$R=3$、$\lambda=2$、$\rho=3/4$、$L=3/2$、$\mathbf p=(5/12,0)^{\mathsf T}$，长度以毫米计。由式~\eqref{eq:zero-branches}，同号支要求 $t=2/3$，违反 $s_1>f$。异号支令 $d=\delta_1$，解得 $t=2/3+4d$、$m=3d-1/3$。由 $\rho t>1$ 及 $0<m<t/2$ 得 $1/6<d<2/3$，故 $r_1=3d$、$r_2=3r_1/2$，所有候选均严格失焦。扣除镜片行程后，由式~\eqref{eq:blind-motion}，
+\begin{equation}
+ \begin{aligned}
+ B_x&=5/(12m),\quad B_y=0,\quad B_z=30t[1/(2m)+1/4],\\
+ B_z/B_x&=72t(1/2+m/4)=20+156d+216d^2 .
+ \end{aligned}
+ \label{eq:strict-motion}
+\end{equation}
+$B_x$ 严格递减且为正，斜率严格递增。给定向量或方向都唯一确定 $d$。表~\ref{tab:strict-two} 的两组斜率分别为 $145/2$ 和 $152$。不另加镜片行程限制，取足够大的像面容纳下述紧支撑目标和全部扩散范围。
+\begin{table}[htbp]
+ \centering\small
+ \caption{双帧严格失焦时逐阶求交的两个机身运动（本文反例十，单位为毫米）}
+ \label{tab:strict-two}
+ \setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+分支 & $d$ & $(s_1,s_2)$ & $(Z_1,Z_2)$ & $(r_1,r_2)$ & $\mathbf B^{\mathsf T}$\\
+\midrule
+真实 & $1/4$ & $(50,75/2)$ & $(120,60)$ & $(3/4,9/8)$ & $(1,0,145/2)$\\
+逐阶替代 & $1/2$ & $(80,60)$ & $(480/7,240/7)$ & $(3/2,9/4)$ & $(5/14,0,380/7)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{将运动问题化为正测度的构造。}
+以 $a_0=3/4$ 毫米为长度单位，表中首帧的两个半径为 1 和 2。记二维面积测度为 $\mathrm dA$。需要非负紧支撑密度 $H\in\bigcap_{1\le s<2}L^s$ 和紧支撑有限正测度 $\mu$，使
+\begin{equation}
+ G=h_1*H=h_2*\mu,\quad
+ \mu\not\ll\,\mathrm dA,\quad \mu\ge c\mathbf1_U\,\mathrm dA
+ \quad(c>0,\ U\text{ 为非空开集}),
+ \label{eq:strict-joint}
+\end{equation}
+并要求 $G$ 的主轴二阶矩不等。若 $r>0$ 且 $H\in L^1$，记 $\tau_z$ 为平移算子，则 $\|\tau_z(h_r*H)-h_r*H\|_\infty\le\|h_r\|_\infty\|\tau_z H-H\|_1\to0$。因此实际图像有连续代表。若正半径解释的测度含有原子，将该点平移到原点，引理~\ref{lem:circle-jump} 就会强制非零本质跳变。故式~\eqref{eq:strict-joint} 中的奇异部分必须无原子，即为奇异连续部分。
+
+把两边的清晰对象按 $\mathbf x\mapsto a_0\mathbf x$ 作保质量推前，分别记为 $H_0$ 和 $\mu_0$。例如 $H_0(\mathbf x)=a_0^{-2}H(\mathbf x/a_0)$。令
+\begin{equation}
+ g_1=h_{3/4}*H_0=h_{3/2}*\mu_0,\qquad
+ g_2(\mathbf x)=\rho^{-2}g_1(\mathbf x/L+\mathbf p).
+ \label{eq:strict-pair}
+\end{equation}
+第二式来自 $r_2=Lr_1$ 和 $h_{Lr}(L\mathbf x)=L^{-2}h_r(\mathbf x)$。它给出 $M_2=\lambda^2M_1$、$\mathbf q_2=L(\mathbf q_1-\mathbf p)$ 和 $\Sigma_2=L^2\Sigma_1$。真实物面为
+$F(\mathbf X)=s_1^2H_0(m\mathbf X)/K$，$K>0$ 为公共光度常数。共用该物面和表~\ref{tab:strict-two} 中的真实参数，按 $\mathbf T_{xy}=\mathbf p/m$ 横移即可得到两帧。
+
+\textbf{每一有限阶的替代纹理。}
+固定 $k$。令 $\mathbf z_k$ 为总次数不超过 $k$ 的单项式列向量，$\mathbf M_k$ 为其积分。用小圆盘卷积 $\mu_0$ 得 $V_\varepsilon=h_\varepsilon*\mu_0$，并取
+\begin{equation}
+ \begin{aligned}
+ G_\varepsilon&=\int\mathbf z_k\mathbf z_k^{\mathsf T} V_\varepsilon\,\mathrm d A,\\
+ H_{k,\varepsilon}&=V_\varepsilon
+ \left[1+\mathbf z_k^{\mathsf T}G_\varepsilon^{-1}
+  \big(\mathbf M_k(\mu_0)-\mathbf M_k(V_\varepsilon)\big)\right].
+ \end{aligned}
+ \label{eq:strict-moments}
+\end{equation}
+因 $\mu_0$ 支配一块正的面积密度，极限矩阵对每个非零多项式的平方给出正积分，故正定。支撑有共同紧邻域，括号一致趋于 1。充分小的 $\varepsilon$ 保证非负和完整入镜。积分直接给出 $\mathbf M_k(H_{k,\varepsilon})=\mathbf M_k(\mu_0)$。卷积矩的二项式展开及第二帧仿射换元只用本阶及更低阶矩。故用表~\ref{tab:strict-two} 第二行参数和 $F_k(\mathbf X)=s_1^2H_{k,\varepsilon}(m\mathbf X)/K$，同一物面生成的两帧矩都精确匹配。$\mu_0$ 本身始终没有当作真实纹理或有限阶物面。
+
+\textbf{全阶排除第二行。}
+由式~\eqref{eq:strict-motion}，该向量或方向只能用首帧半径 $3/2$。由式~\eqref{eq:zero-infinite}，全阶匹配须复现全图。若存在普通紧支撑密度 $H'$ 复现全图，则 $h_{3/2}*(H'\,\mathrm dA-\mu_0)=0$。核的傅里叶变换在零频附近非零，故差测度的傅里叶变换在该邻域消失。由紧支撑，它是实解析函数，只能恒为零。于是 $H'\,\mathrm dA=\mu_0$，矛盾。只要证明式~\eqref{eq:strict-joint}，严格包含即成立。
+
+\ifproposal\pdfbookmark[5]{两种半径的非负余量与奇异极限}{strictstep}\else\pdfbookmark[4]{两种半径的非负余量与奇异极限}{strictstep}\fi
+\textbf{构造共同卷积像。}
+对任意实值光滑紧支撑函数 $T$，都有 $h_2*(h_1*T)=h_1*(h_2*T)$。允许这个辅助输入取负值。让 $h_1*T$ 在一个位置产生有界振荡，同时使它在该主项以外的余量和 $h_2*T$ 都非负且在指定的 $L^s$ 中足够小。逐步累加时，振荡项使一侧产生奇异成分，另一侧始终收敛到普通密度。以下单步结论中 $s$ 是可积指数，$p$ 用作素数，$t$ 是位置编号，均与光学参数无关。
+
+\begin{lemma}[两个圆盘卷积的非负余量，本文构造]
+\label{lem:strict-step}
+给定 $0\le w\in C_c^\infty((-1,1)^2)$、$1\le s<2$、$\epsilon>0$，存在一列实值 $T\in C_c^\infty(\mathbb R^2)$ 和振荡函数 $\Psi=\operatorname{Re}(e^{\mathrm iNx}U(y))$，$|U|\le1$，$N\to\infty$，使
+\begin{equation}
+ h_1*T=\tfrac12w\,\Psi+e_1,\qquad h_2*T=e_2,\qquad
+ e_a\ge0,\quad \|e_a\|_s<\epsilon,\quad a=1,2 .
+ \label{eq:strict-step}
+\end{equation}
+各输出均支撑在与上述选择无关的固定紧集上。对任意 $L^1$ 测试函数，$\Psi$ 与 $\Psi^2$ 分别弱星收敛到 0 和常数 $\gamma\ge1/54$。
+\end{lemma}
+\begin{proof}
+\textbf{第一步，分离三个非目标位置。}
+有理 Talbot 距离处的二次相位和高斯和已有研究\cite{pos14,pos15}。这里借用相位求和方法，物理成像仍由几何光学圆盘核描述。
+令 $(t_1,t_2,t_3)=(-2,1,-3)$。取互异素数 $p_j>5$，$D=p_1p_2p_3$，$d_j=D/p_j$，$m_j=(p_j+1)/2$。这里 $m_j$ 仅是求和长度，与投影倍率无关。对整数 $t$ 定义
+\begin{equation}
+ P_{j,t}(z)=\frac1{\sqrt{p_j}}
+ \sum_{|n|<m_j}\left(1-\frac{|n|}{m_j}\right)
+ \exp\left(\mathrm i nz+\frac{2\pi\mathrm i(t-t_j)d_j n^2}{p_j}\right).
+ \label{eq:strict-poly}
+\end{equation}
+以下只在 $t\in\{0,-2,1,-3\}$ 时估计大小。记
+\[
+ K_m(z)=\frac1m\left|\sum_{u=0}^{m-1}e^{\mathrm i uz}\right|^2
+ =\sum_{|n|<m}(1-|n|/m)e^{\mathrm i nz}.
+\]
+若 $t=t_j$，则 $P_{j,t}=K_{m_j}/\sqrt{p_j}$。若 $t\ne t_j$，则 $|P_{j,t}|\le1$。为证后者，省略下标，令 $c=(t-t_j)d_j$，它不是 $p$ 的倍数。定义
+\[
+ G_b=p^{-1/2}\sum_{n=0}^{p-1}e^{2\pi\mathrm i(cn^2+bn)/p}.
+\]
+在 $|G_b|^2$ 的双和中按两指标差 $v$ 分组，内和 $\sum_n e^{2\pi\mathrm i(2cv)n/p}$ 仅当 $v=0\bmod p$ 时非零，故 $|G_b|=1$。有限傅里叶反演给出
+\[
+ P_{j,t}(z)=\frac1p\sum_{b=0}^{p-1}G_b K_m(z-2\pi b/p).
+\]
+这是凸组合，因为 $K_m\ge0$ 且 $m\le p$ 时各平移核之和为 $p$。所以在 $t=0$ 三个因子全有界，在每个非零 $t_i$ 只有第 $i$ 个因子可能有高峰。
+
+\textbf{第二步，计算四个传播位置。}
+对固定 $A\in C_c^\infty(\mathbb R^2)$，令 $|\mathbf k|\to\infty$ 且 $\mathbf k/|\mathbf k|\to v$。式~\eqref{eq:strict-disk} 给出一致渐近式
+\begin{equation}
+ \begin{aligned}
+ &|\mathbf k|^{3/2}h_a*(A e^{\mathrm i\mathbf k\cdot\mathbf x})\\
+ &\quad=c_a e^{\mathrm i\mathbf k\cdot\mathbf x}
+ \sum_{\sigma=\pm1}e^{\mathrm i\sigma(a|\mathbf k|-3\pi/4)}
+ A(\mathbf x+\sigma av)+o(1).
+ \end{aligned}
+ \label{eq:strict-packet}
+\end{equation}
+事实上在反演积分中令 $\xi=\mathbf k+\eta$。对固定 $\eta$，$|\mathbf k+\eta|-|\mathbf k|\to v\cdot\eta$。由 $|\widehat h_a(\xi)|\le C_a(1+|\xi|)^{-3/2}$，乘以 $|\mathbf k|^{3/2}$ 后的被积函数受 $C(1+|\eta|)^{3/2}|\widehat A(\eta)|$ 控制。控制收敛给出误差的频域 $L^1$ 范数趋零，故空间域一致收敛。
+
+固定三个素数，让正整数 $l\to\infty$。置
+\[
+ N=\pi l^2D,\qquad M_j=2\pi l d_j,\qquad
+ U_t(y)=\prod_{j=1}^3P_{j,t}(M_j y),\qquad
+ \Psi_l(x,y)=\operatorname{Re}\{e^{\mathrm i Nx}U_0(y)\}.
+\]
+定义实输入
+\[
+ T_l^0(x,y)=\frac{N^{3/2}}{2c_1}w(x-1,y)
+ \operatorname{Re}\{e^{\mathrm i N(x-1)+3\pi\mathrm i/4}U_{-1}(y)\}.
+\]
+展开有限和，每项的波向量为 $\mathbf k=(N,2\pi l S)$，$S=\sum_j d_jn_j$。有
+\[
+ |\mathbf k|=N+2\pi S^2/D+o(1),\qquad
+ S^2/D-\sum_j d_j n_j^2/p_j
+ =2\sum_{i<j}\frac{D}{p_ip_j}n_i n_j\in\mathbb Z .
+\]
+因 $a=1,2$ 为整数，交叉项的相位均为 $2\pi$ 的整数倍。将 $U_{-1}$ 的每一项代入式~\eqref{eq:strict-packet}。因 $|\mathbf k|/N\to1$，且 $-1+\sigma a=t_\sigma$，二次相位的编号从 $-1$ 变为 $t_\sigma$，故
+\begin{equation}
+ \begin{aligned}
+ h_a*T_l^0={}&\frac{c_a}{2c_1}\sum_{\sigma=\pm1}
+ w(x+t_\sigma,y)\\
+ &{}\times\operatorname{Re}\{e^{\mathrm i N(x+t_\sigma)+3\pi\mathrm i(1-\sigma)/4}U_{t_\sigma}(y)\}+o(1).
+ \end{aligned}
+ \label{eq:strict-four}
+\end{equation}
+$a=1,\sigma=1$ 恰给 $\tfrac12w\Psi_l$。其余三项分别在 $t_\sigma=-2,1,-3$。
+
+$\Psi_l$ 对任意 $L^1$ 测试函数弱星收敛至零。对固定素数，$\Psi_l^2$ 的弱星极限是常数
+\[
+ \gamma=\frac12\prod_{j=1}^3
+ \frac{2m_j^2+1}{3m_jp_j}\ \ge\ \frac1{54}.
+\]
+因为 $S$ 对求和指标单射（依次模 $p_j$ 即可还原 $n_j$），不同纵向频率的交叉项与横向 $2N$ 项均消失。剩余平方系数由 $1+2\sum_{n=1}^{m-1}(1-n/m)^2=(2m^2+1)/(3m)$ 得到。这里弱星极限对每个可积测试函数成立。
+
+\textbf{第三步，同时补偿两种半径的负值。}
+令 $\theta(z)=\operatorname{dist}(z,2\pi\mathbb Z)$。对任一 $p=p_j$、$M=M_j$、$m=(p+1)/2$，取解析函数的主支
+\[
+ Z_p(z)=\big(1-(1-1/p)e^{\mathrm i z}\big)^{-2/3}
+ =1+\sum_{n\ge1}b_n e^{\mathrm i nz}.
+\]
+实轴上 $|\arg Z_p|\le\pi/3$，$|Z_p(z)|\asymp(p^{-1}+\theta(z))^{-2/3}$。用 $K_m\le\min(m,C/(m\theta^2))$，分别考察 $\theta\le1/p$ 和 $\theta>1/p$ 得
+\begin{equation}
+ \frac{K_m(z)}{\sqrt p}\le C p^{-1/6}|Z_p(z)|,\qquad
+ p^{-1/6}\|Z_p\|_{L^s(0,2\pi)}\longrightarrow0
+ \quad(1\le s<2).
+ \label{eq:strict-cost}
+\end{equation}
+第二式直接积分可得。$s<3/2$ 时为 $O_s(p^{-1/6})$，$s=3/2$ 时多一个 $(\log p)^{2/3}$，$3/2<s<2$ 时为 $O_s(p^{1/2-1/s})$。因 $M$ 是 $2\pi$ 的整数倍，在固定有界矩形上将 $z$ 换成 $My$ 后仍有同样的界。
+令 $0\le\chi\in C_c^\infty((-6,6)^2)$，在 $[-5,5]^2$ 上等于 1。定义
+\[
+ (u_0,\ldots,u_4)=(1,1+\mathrm i/2,1+\mathrm i,\mathrm i,\mathrm i/2),\quad
+ A(x,y)=\sum_{j=0}^4 u_j\chi(x,y-2j),
+\]
+其余 $u_j=0$。取
+\[
+ W_{p,M}=\operatorname{Re}\left\{e^{3\pi\mathrm i/4} A(x,y)
+ \sum_{n\ge1} b_n(nM)^{3/2} e^{\mathrm i nMy}\right\}.
+\]
+固定 $p$ 时系数指数衰减，输入光滑紧支撑。式~\eqref{eq:strict-packet} 沿纵向应用，利用 $e^{\pm\mathrm i nMa}=1$，得
+\begin{align*}
+ h_a*W_{p,M}&=c_a\operatorname{Re}\{B_a(x,y)(Z_p(My)-1)\}+o(1),\\
+ B_a&=A(x,y+a)-\mathrm i A(x,y-a)
+     =\sum_j (u_j-\mathrm i u_{j-a})\chi(x,y+a-2j).
+\end{align*}
+误差对固定 $p$ 随 $l\to\infty$ 一致趋零，式~\eqref{eq:strict-packet} 的积分控制和 $\sum_n|b_n|<\infty$ 允许逐项取极限。两个半径对应的非零系数依次为
+\[
+ \begin{array}{cl}
+ a=1&1,\ 1-\mathrm i/2,\ 3/2,\ 1,\ 1+\mathrm i/2,\ 1/2\\
+ a=2&1,\ 1+\mathrm i/2,\ 1,\ 1/2,\ 1-\mathrm i/2,\ 1,\ 1/2 .
+ \end{array}
+\]
+故 $|\operatorname{Im} B_a|\le\operatorname{Re} B_a/2$，且三项所在的 $|x|\le4,|y|\le1$ 内 $\operatorname{Re} B_a\ge1$。因此
+\[
+ \operatorname{Re}(B_a Z_p)\ge(1/2-\sqrt3/4)(\operatorname{Re} B_a)|Z_p|.
+\]
+扇形界来自 $\cos(\pi/3)-\sin(\pi/3)/2>0$。这一步确保增补的正峰可以覆盖所有负峰。去掉零频只留下有界代价。
+在 $T_l^0$ 上加 $C_w\sum_{j=1}^3 p_j^{-1/6}W_{p_j,M_j}$。取 $C_w$ 大到足以用式~\eqref{eq:strict-cost} 和上述扇形界控制式~\eqref{eq:strict-four} 中三个非零 $t$ 项的绝对值。这个常数只依赖 $w$ 和固定窗。扣除主项后，两侧余量都支撑在固定矩形 $J=[-8,8]\times[-8,16]$ 中，逐点下界为 $-C'_w\sum_j p_j^{-1/6}-o(1)$，$L^s$ 范数至多为
+\[
+ C''_w\sum_j p_j^{-1/6}\big(1+\|Z_{p_j}\|_{L^s(0,2\pi)}\big)+o(1).
+\]
+先取素数充分大，再固定它们取 $l$ 充分大。给定任意小的 $\eta>0$，可使下界至少为 $-\eta$，范数小于 $\eta$。取固定非负光滑紧支撑函数 $\Phi$，在 $J$ 的闭 2 邻域上为 1，向输入再加 $\eta\Phi$。由于 $h_a*\Phi=1$ 于 $J$，两余量处处非负，范数不超过 $\eta(1+\|\Phi\|_s)$。取 $\eta<\epsilon/(1+\|\Phi\|_s)$ 即可。$e_a$ 是实际卷积减去主项所得的\textbf{精确余量}，所有近似误差已吸收在其中。
+\end{proof}
+
+\textbf{第四步，从有限次卷积得到含奇异成分的极限。}
+递推采用类似里斯乘积的正因子\cite{pos16}。为控制两种卷积，以下直接检验极限是否绝对连续。
+取 $0\le w_0\in C_c^\infty((-1,1)^2)$，$\int w_0\,\mathrm d A=1$。在第 $j\ge1$ 步用 $w=w_{j-1}$、$s_j=2-1/(j+1)$、$\epsilon_j=2^{-j}$。记所得为 $T_j,e_{a,j},\Psi_j$，定义
+\[
+ w_j=w_{j-1}(1+\Psi_j/2),\qquad \delta_j=2^{-j-14}.
+\]
+在引理~\ref{lem:strict-step} 中取 $l$ 足够大，令 $N_j\ge j$，并同时满足
+\begin{equation}
+ \begin{aligned}
+ \left|\int w_{j-1}\Psi_j V\,\mathrm d A\right|&<\delta_j
+ \quad(V=1,\Psi_1,\ldots,\Psi_{j-1}),\\
+ \int w_{j-1}\Psi_j^2\,\mathrm d A&\ge\frac1{108}\int w_{j-1}\,\mathrm d A .
+ \end{aligned}
+ \label{eq:strict-tests}
+\end{equation}
+每一步只有有限个测试。先固定 $w_{j-1}$ 及过去的检验函数，再选三个足够大的素数，最后令 $l$ 增大。引理中的弱星收敛足以满足上述条件，无需渐近式对所有素数同时一致。因为 $|\Psi_j|\le1$，$w_j$ 始终非负、光滑且支撑不变。每步质量变化小于 $\delta_j/2$，故质量在 $[1/2,2]$ 内。抽取子列使 $w_j\,\mathrm dA$ 弱收敛到正测度 $\omega$。固定 $j$，第 $j$ 步的平方项至少贡献 $(1/2)(1/108)(1/2)$，以后第 $i$ 步的贡献绝对值小于 $\delta_i/2$。由式~\eqref{eq:strict-tests}，
+\[
+ \int\Psi_j\,\mathrm d\omega\ge\frac1{432}-\delta_j-\frac12\sum_{i>j}\delta_i>\frac1{500}.
+\]
+而对任意 $v\in L^1(\mathbb R^2)$，$\int\Psi_j v\,\mathrm d A\to0$。因 $\Psi_j=\operatorname{Re}(e^{\mathrm i N_jx}U_{0,j}(y))$，$|U_{0,j}|\le1$，先对 $x$ 用 Riemann--Lebesgue 引理，再对 $y$ 用控制收敛即可。故 $\omega$ 不可能绝对连续。这只断言其奇异部分非零。
+
+令 $E_a=\sum_j e_{a,j}$。各项非负且有共同紧支撑，固定 $1\le s<2$，有限个初项均光滑，尾项有 $s_j\ge s$。由 Hölder 不等式与 $\sum_j2^{-j}<\infty$，该级数在每个 $1\le s<2$ 的 $L^s$ 中收敛。对每个有限步，$h_2*(h_1*T_j)=h_1*(h_2*T_j)$，而 $h_1*T_j=w_j-w_{j-1}+e_{1,j}$。求和并沿前述子列取弱极限，得
+\[
+ h_2*(\omega-w_0\,\mathrm dA+E_1\,\mathrm dA)=h_1*E_2 .
+\]
+可先用连续紧支撑函数测试，卷积后该测试函数仍然连续。此处无需 $\sum_jT_j$ 收敛。取 $Z=\mathbf1_{[-4,4]\times[-3,3]}$，令
+\begin{equation}
+ \mu=\omega+(E_1-w_0+C h_1*Z)\,\mathrm dA,\qquad H=E_2+C h_2*Z.
+ \label{eq:strict-positive}
+\end{equation}
+在 $w_0$ 的支撑上 $h_1*Z=1$，在其外 $w_0=0$，故 $C>\|w_0\|_\infty+1$ 即可保证非负并给 $\mu$ 一块正的面积密度。$\omega$ 的奇异部分保留，$H$ 为普通密度。再增大 $C$，观测 $G=h_1*H=h_2*\mu$ 的归一化协方差趋于矩形协方差加标量矩阵，故 $D_1\ne0$。式~\eqref{eq:strict-joint} 成立，严格分离至此已证。
+
+\textbf{第五步，排除两个指定半径以外的所有解释。}
+在 $\mu$ 上加 $\beta h_1(\cdot-(b,0))\,\mathrm dA$，在 $H$ 上加 $\beta h_2(\cdot-(b,0))$。选取充分小的 $\beta>0$，协方差的无迹部分仍非零，正性和奇异成分均保留。新观测的频谱为
+\[
+ \widehat G_\beta(\xi)=\widehat G(\xi)+\beta e^{-\mathrm i b\xi_1}\widehat h_1(\xi)\widehat h_2(\xi).
+\]
+取 $b$ 不等于 $G$ 的横纵质心之差。整函数 $F(z)=\widehat G(z,0)-e^{-\mathrm i bz}\widehat G(0,z)$ 在 $z=0$ 处的导数为 $-\mathrm i\widehat G(0,0)(\bar x-\bar y-b)\ne0$，其中 $(\bar x,\bar y)$ 为 $G$ 的质心。因此 $F$ 不恒为零，正实零点至多可数。若有额外整条零圆，半径 $z$ 须满足 $F(z)=0$，且 $\widehat h_1(0,z)\widehat h_2(0,z)\ne0$ 时纵轴方程最多允许一个 $\beta$。避开这可数多个值，零圆半径只可能为 $j_n$ 或 $j_n/2$，其中 $j_n$ 是 $J_1$ 的第 $n$ 个正零点。两组零圆都实际存在，因为卷积的两种表示都保留了各自核的全部零圆。
+
+若一个固定向量或方向在交集中，式~\eqref{eq:strict-motion} 已唯一固定其首帧半径。按 $a_0$ 归一化后记半径为 $q$。由定理~\ref{thm:intersection}，必有紧支撑正测度 $\nu$ 使 $h_q*\nu=G_\beta$。于是每个 $j_n/q$ 都是上述零圆的半径。
+给 $n$ 标上某个 $a\in\{1,2\}$ 使 $j_{k_n}=(a/q)j_n$。每三个连续整数中必有两个同标，故存在固定标记、固定间距 $s=1$ 或 2 的无穷多对。沿这样的指标对令 $c=a/q$、$x_n=\pi(n+1/4)$，由式~\eqref{eq:zero-mcmahon} 的 McMahon 展开 $j_n=x_n-3/(8x_n)+O(n^{-3})$，先得 $k_n=cn+(c-1)/4+O(n^{-1})$。再将此式代回 $1/x_{k_n}$，同标指标满足
+\[
+ k_n=cn+(c-1)/4+\frac{3(c^{-1}-c)}{8\pi^2(n+1/4)}+O(n^{-3}).
+\]
+对同标的一对 $n,n+s$，两式相减，整数差 $k_{n+s}-k_n$ 趋于 $cs$，故最终恒等于 $cs$。将差式扣除 $cs$ 后乘 $n^2$ 取极限，得 $-3s(c^{-1}-c)/(8\pi^2)=0$。故 $c=1$，只能有 $q=1,2$。两者各自对应表~\ref{tab:strict-two} 的一行，只有第一行能以普通密度匹配全图。对扰动后的对象仍按式~\eqref{eq:strict-pair} 换回毫米并生成两帧。由定理~\ref{thm:zero-strict} 及上述排除过程，
+\begin{equation}
+ \begin{aligned}
+ |\mathcal B_{\le k}|=|\mathcal D_{\le k}|&=\mathfrak c\quad(2\le k<\infty),\\
+ |\mathcal B_\cap|=|\mathcal D_\cap|&=2,\qquad
+ |\mathcal B_\infty|=|\mathcal D_\infty|=1 .
+ \end{aligned}
+ \label{eq:strict-counts}
+\end{equation}
+特别地，$\mathcal B_\infty=\mathcal B_{\rm full}\subsetneq\mathcal B_\cap$，$\mathcal D_\infty=\mathcal D_{\rm full}\subsetneq\mathcal D_\cap$。上式两项有限计数均指同一对观测。渐近式只用于控制每个有限步骤的误差，最终的共同卷积像满足精确等式。
+
+\ifproposal\pdfbookmark[4]{可积指数的临界值及唯一可辨识的对照例}{strictindex}\else\pdfbookmark[3]{可积指数的临界值及唯一可辨识的对照例}{strictindex}\fi
+\begin{theorem}[双帧严格失焦时的临界可积指数，本文综合推导]
+\label{thm:strict-critical}
+沿用定理~\ref{thm:intersection} 的连续模型，$E=0$，真实和候选两帧均严格失焦。对 $1\le p\le\infty$，令 $\mathsf P(p)$ 表示对上述模型中\textbf{所有}真实清晰投影 $H\in\mathcal H\cap L^p$，均有 $\mathcal B_\cap(\mathcal H)=\mathcal B_\infty(\mathcal H)=\mathcal B_{\rm full}(\mathcal H)$。候选类始终为 $\mathcal H$。则
+\begin{equation}
+ \mathsf P(p)\quad\Longleftrightarrow\quad p\ge2.
+ \label{eq:strict-critical}
+\end{equation}
+限定 $\mathbf p\ne\mathbf0$ 并对方向集合作相同定义，结论不变。
+\end{theorem}
+\begin{proof}
+若 $p\ge2$，真实清晰投影紧支撑，故属于 $L_c^2$。对交集中任一运动，由定理~\ref{thm:intersection} 可固定一组光学参数得到式~\eqref{eq:strict-compat}。引理~\ref{lem:strict-transfer} 使 $\mu$ 具有非负 $L_c^2$ 密度，因而属于允许的 $L^1$ 密度类。换回静止物面，式~\eqref{eq:zero-pair} 保证两帧同时复现，反向包含由定义成立。方向用定理~\ref{thm:intersection} 的方向分支单独处理。若 $1\le p<2$，反例十中同一真实投影同时属于所有这些 $L^p$，却满足式~\eqref{eq:strict-counts}。尺度变换和有限正增益不改变这些可积性，故物面辐亮度也具有同一临界指数。
+\end{proof}
+
+该定理只限制真实纹理，无需给候选统一峰值。真实物面有界且紧支撑时，交集必与全图集合相等，但可能同为多解。反例十的真实物面必不属于 $L^2$，观测仍有界且连续。双合焦的反例九不满足正半径前提。推论~\ref{cor:intersection-bound} 另对所有候选施加统一上界，适用于包括合焦在内的情形。
+
+\textbf{本文对照例。非平方可积的物面也可唯一辨识。}
+保持反例十的真实光学参数与长度单位，取 $H(x,y)=x^{-1/2}\mathbf1_{(0,1)^2}$。它属于每个 $1\le p<2$ 的 $L_c^p$，但 $\int_0^1 x^{-1}\,\mathrm dx$ 发散。归一化后横纵方差分别为 $1/5-(1/3)^2=4/45$ 与 $1/12$，故 $D_1\ne0$。对 $s>0$，用 $(1-\cos(sx))/s$ 作原函数分部积分，下端边界项趋于零，得
+\begin{equation}
+ \int_0^1 x^{-1/2}\sin(sx)\,\mathrm dx
+ =\frac{1-\cos s}{s}
+ +\frac1{2s}\int_0^1 x^{-3/2}(1-\cos(sx))\,\mathrm dx>0 .
+ \label{eq:strict-control}
+\end{equation}
+因此 $\widehat H(s,0)$ 的虚部严格为负。$h_1*H$ 的全部频谱零圆只能来自 $h_1$。若归一化半径 $q$ 属于交集中的某一运动，仍由定理~\ref{thm:intersection} 得出 $j_{k_n}=j_n/q$ 对每个 $n$ 成立。取第五步中的单一标记 $a=1$、间距 1，得到 $q=1$。由式~\eqref{eq:strict-motion}，交集与全阶集合均仅含真向量，对方向亦然。式~\eqref{eq:strict-critical} 中的全称量词因此不可省略。
+
+\textbf{证据与原创性边界。} 倍率校正、卷积矩反演、截断矩可实现性、混合测度、多项式重加权、贝塞尔零点和椭圆频谱性质均有先例。逐阶有密度而全阶只有含原子测度的现象可由既有矩理论推出。统一上界下的等价性应用了经典紧性与有界密度理论。本文把这些结果与两条光学分支、镜片行程修正和同一物面的要求结合，推导定理~\ref{thm:zero-strict}、\ref{thm:intersection} 及推论~\ref{cor:intersection-bound}，以反例七至九区分固定有限阶、逐阶求交和同一候选匹配全阶。反例九的圆周跳变证明及错误候选峰值下界均为本文推导。双圆盘兼容方程已有明确先例\cite{pos05}。正半径间的有限能量传递是厚集采样定理与圆盘乘子展开的直接推论\cite{pos06,pos07}。二次相位、里斯乘积以及指数 2 在半波估计中的特殊性也已有理论依据。
+
+\textbf{本文综合推导的范围。} 本文在引理~\ref{lem:strict-step} 中同时控制两个圆盘卷积的非负余量，利用式~\eqref{eq:strict-positive} 得到普通密度与含奇异连续部分的正测度所共有的精确卷积像，再由光学分支和零圆排除得到式~\eqref{eq:strict-counts}。定理~\ref{thm:strict-critical} 的必要性来自这个覆盖所有 $p<2$ 的例子，不能仅由已有估计在低指数下失效推出。在所核论文与专利中尚未见上述联合构造、机身运动解数及统一临界条件。检索结果不能确立首创权。
+
+\textbf{待验证的研究假设。} 在真实镜头上，若采样带宽覆盖首个暗环且纹理有足够的频率成分，全图估计在 $|E|$ 很小时可能比四阶矩反演更少误选候选。若核随失焦符号呈现可测的不对称像差，也可能排除部分同图分支。Mannan 和 Langer 研究了实测核与理想核的差异\cite{mb09}。在有限精度下，已标定的峰值上限能否减少误选，仍需按第~\ref{sec:moment-questions} 节分层改变采样、曝光和入瞳，比较方向、绝对位移和候选覆盖率。反例十的结论只涉及采样前的连续观测。实际镜头及有限像素下能否利用纹理能量约束缩小近似匹配的运动范围，须另行检验。上述无噪声集合关系不预言估计误差的排序。
 
 \textbf{局部亮度约束中的干扰量。}
 
